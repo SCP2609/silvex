@@ -5,17 +5,12 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.4.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.4.0"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/button-download.svg" height="44" alt="Download Silvex"></a>
 </p>
 
 <p align="center">
-<a href="https://pump.fun/coin/8Y67fGx18hnQV439YALb3G4TPqDp9GBuZKdiX2t8pump"><img src="https://img.shields.io/badge/Buy%20the%20coin%20on%20pump.fun-2FA56B?style=flat&logo=solana&logoColor=white" width="342" align="absmiddle" alt="Buy the coin on pump.fun"></a>
-<code>8Y67fGx18hnQV439YALb3G4TPqDp9GBuZKdiX2t8pump</code>
-</p>
-
-<p align="center">
-<a href="https://buymeacoffee.com/zidhuxd"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="143" alt="Buy me a coffee"></a>
-<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="https://img.shields.io/badge/Get%20help-1F7DB5?style=flat&logo=telegram&logoColor=white" width="150" alt="Get help on Telegram"></a>
+<a href="https://buymeacoffee.com/zidhuxd"><img src="docs/button-coffee.svg" height="44" alt="Buy me a coffee"></a>
+<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="docs/button-help.svg" height="44" alt="Get help on Telegram"></a>
 </p>
 
 <p align="center"><a href="#quick-start">Quick start</a> · <a href="#will-it-run-on-my-mac">Compatibility</a> · <a href="#picture-settings">Picture</a> · <a href="#controls">Controls</a> · <a href="#shaders">Shaders</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="https://github.com/zidhuship/silvex/releases">Releases</a></p>
@@ -325,13 +320,8 @@ The Silvex engine is open source under the same license, and its source code is 
 Silvex is an independent project. It is not affiliated with or endorsed by any game developer, publisher or platform holder. Trademarks belong to their owners.
 
 <p align="center">
-<a href="https://pump.fun/coin/8Y67fGx18hnQV439YALb3G4TPqDp9GBuZKdiX2t8pump"><img src="https://img.shields.io/badge/Buy%20the%20coin%20on%20pump.fun-2FA56B?style=flat&logo=solana&logoColor=white" width="342" align="absmiddle" alt="Buy the coin on pump.fun"></a>
-<code>8Y67fGx18hnQV439YALb3G4TPqDp9GBuZKdiX2t8pump</code>
-</p>
-
-<p align="center">
-<a href="https://buymeacoffee.com/zidhuxd"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="143" alt="Buy me a coffee"></a>
-<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="https://img.shields.io/badge/Get%20help-1F7DB5?style=flat&logo=telegram&logoColor=white" width="150" alt="Get help on Telegram"></a>
+<a href="https://buymeacoffee.com/zidhuxd"><img src="docs/button-coffee.svg" height="44" alt="Buy me a coffee"></a>
+<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="docs/button-help.svg" height="44" alt="Get help on Telegram"></a>
 </p>
 
 <p align="center"><a href="https://zidhuxd.com">zidhuxd.com</a></p>
