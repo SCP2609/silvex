@@ -288,6 +288,8 @@ enum Session {
         guard !locked else { return }
         let panel = NSOpenPanel()
         panel.title = tr("Add a Mod")
+        // Where a download is. The last folder used is often the game's.
+        panel.directoryURL = FileManager.default.urls(for:.downloadsDirectory,in:.userDomainMask).first
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
         if panel.runModal() == .OK { addMods(panel.urls) }
