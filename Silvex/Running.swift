@@ -67,6 +67,29 @@ enum Running {
             for pid in left() { kill(pid,SIGKILL) }
         }
     }
+    /// When Silvex starts: helpers from a session that Silvex itself did not see the end of, after a crash or a forced quit.
+    /// Not while anything there still runs a game, a shader build or a script, and never what began in the last minute.
+    static func idle(under folder: URL, in parents: [pid_t:pid_t], now: Date = Date()) -> [pid_t] {
+        let left = strays(under:folder,in:parents)
+        let busy = left.contains { pid in
+            var path = [CChar](repeating:0,count:4096)
+            guard proc_pidpath(pid,&path,UInt32(path.count)) > 0 else { return true }
+            let name = (String(cString:path) as NSString).lastPathComponent.lowercased()
+            return name.contains("winmac") || ["sh","bash","zsh"].contains(name) || (started(pid) ?? now) > now.addingTimeInterval(-60)
+        }
+        return busy ? [] : left
+    }
+    static func clean(under folder: URL = Installer.root) {
+        DispatchQueue.global(qos:.utility).async {
+            guard current() == 0 else { return }
+            let found = idle(under:folder,in:parents())
+            guard !found.isEmpty else { return }
+            for pid in found { kill(pid,SIGTERM) }
+            Thread.sleep(forTimeInterval:3)
+            let still = Set(idle(under:folder,in:parents()))
+            for pid in found where still.contains(pid) && current() == 0 { kill(pid,SIGKILL) }
+        }
+    }
     /// Asks all of them to end, and after eight seconds ends what is left.
     static func stop(under folder: URL = Library.directory) {
         let first = current()

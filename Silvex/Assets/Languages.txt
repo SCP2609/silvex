@@ -6631,3 +6631,183 @@ Ce n’est pas un code Silvex. Vérifiez chaque lettre et chiffre, puis réessay
 Silvex のコードではありません。文字と数字を確認して、もう一度試してください。
 Silvex 코드가 아닙니다. 글자와 숫자를 확인한 뒤 다시 시도하세요.
 Esto no es un código de Silvex. Revisa cada letra y número y prueba otra vez.
+
+The most real frames: the lightest world, and no effects
+真实帧最多：最轻的世界，没有特效
+Больше всего настоящих кадров: самый лёгкий мир и без эффектов
+أكبر عدد من الإطارات الحقيقية: أخف عالم وبلا مؤثرات
+Le plus d’images réelles : le monde le plus léger, sans effets
+सबसे ज़्यादा असली फ़्रेम: सबसे हल्की दुनिया, बिना इफ़ेक्ट
+実フレームが最多。最も軽いワールドで、効果なし
+실제 프레임이 가장 많음: 가장 가벼운 월드, 효과 없음
+El máximo de fotogramas reales: el mundo más ligero y sin efectos
+
+A finer picture in a light world. A little slower and warmer
+轻量世界中的更精细画面。稍慢、稍热
+Более чёткая картинка в лёгком мире. Чуть медленнее и теплее
+صورة أدق في عالم خفيف. أبطأ وأسخن قليلًا
+Une image plus fine dans un monde léger. Un peu plus lent et plus chaud
+हल्की दुनिया में ज़्यादा बारीक तस्वीर। थोड़ा धीमा और गर्म
+軽いワールドでより細かい画面。少し遅く、温かくなります
+가벼운 월드에서 더 고운 화면. 조금 느리고 따뜻함
+Una imagen más fina en un mundo ligero. Algo más lento y cálido
+
+Two sets made for a Mac without a fan
+为无风扇 Mac 准备的两套设置
+Два набора для Mac без вентилятора
+مجموعتان لأجهزة Mac بلا مروحة
+Deux réglages pour un Mac sans ventilateur
+बिना पंखे वाले Mac के लिए दो सेट
+ファンのない Mac 用の 2 つの設定
+팬 없는 Mac을 위한 두 가지 설정
+Dos ajustes para un Mac sin ventilador
+
+Performance
+性能
+Скорость
+الأداء
+Performances
+परफ़ॉर्मेंस
+パフォーマンス
+성능
+Rendimiento
+
+Quality
+画质
+Качество
+الجودة
+Qualité
+क्वालिटी
+画質
+품질
+Calidad
+
+Screen scaling
+屏幕缩放
+Масштабирование на экран
+تكبير الصورة للشاشة
+Mise à l’échelle de l’écran
+स्क्रीन स्केलिंग
+画面への拡大
+화면 확대 방식
+Escalado de pantalla
+
+Follows the edges in the picture. Half the graphics time of MetalFX
+沿画面边缘处理。图形耗时是 MetalFX 的一半
+Следует контурам картинки. Вдвое меньше работы для графики, чем MetalFX
+يتبع حواف الصورة. نصف وقت الرسومات مقارنة بـ MetalFX
+Suit les contours de l’image. Moitié moins de temps graphique que MetalFX
+तस्वीर के किनारों के साथ चलता है। MetalFX से आधा ग्राफ़िक्स समय
+画面の輪郭に沿って拡大します。GPU 時間は MetalFX の半分です
+화면의 윤곽을 따라 확대합니다. 그래픽 시간은 MetalFX의 절반
+Sigue los bordes de la imagen. La mitad de tiempo gráfico que MetalFX
+
+Apple's own. The most graphics time, on every frame you see
+Apple 自家方案。每个显示的帧都最耗图形时间
+От Apple. Больше всего работы для графики, на каждом кадре
+من Apple. أكثر وقت رسومات، في كل إطار تراه
+Celle d’Apple. Le plus de temps graphique, sur chaque image affichée
+Apple का अपना। हर दिखने वाले फ़्रेम पर सबसे ज़्यादा ग्राफ़िक्स समय
+Apple 純正。表示する全フレームで GPU 時間が最大です
+Apple의 방식. 보이는 모든 프레임에서 그래픽 시간이 가장 많음
+El de Apple. El mayor tiempo gráfico, en cada fotograma que ves
+
+The least graphics time, and softer
+图形耗时最少，但更柔和
+Меньше всего работы для графики, но мягче
+أقل وقت رسومات، لكن أنعم
+Le moins de temps graphique, mais plus doux
+सबसे कम ग्राफ़िक्स समय, पर थोड़ा नरम
+GPU 時間は最小で、少し柔らかくなります
+그래픽 시간이 가장 적지만 더 부드러움
+El menor tiempo gráfico, pero más suave
+
+Edge
+边缘
+По контурам
+الحواف
+Contours
+एज
+エッジ
+윤곽
+Bordes
+
+Simple
+简单
+Простое
+بسيط
+Simple
+सिंपल
+シンプル
+단순
+Simple
+
+AMD's upscaler in place of MetalFX. Steadier thin lines, and slower
+用 AMD 的放大器代替 MetalFX。细线更稳定，但更慢
+Апскейлер AMD вместо MetalFX. Тонкие линии стабильнее, но медленнее
+مكبّر AMD بدلًا من MetalFX. خطوط رفيعة أثبت، لكنه أبطأ
+L’upscaler d’AMD au lieu de MetalFX. Lignes fines plus stables, mais plus lent
+MetalFX की जगह AMD का अपस्केलर। पतली रेखाएँ ज़्यादा स्थिर, पर धीमा
+MetalFX の代わりに AMD のアップスケーラーを使います。細い線が安定しますが、遅くなります
+MetalFX 대신 AMD 업스케일러. 가는 선이 더 안정적이지만 느림
+El escalador de AMD en lugar de MetalFX. Líneas finas más estables, pero más lento
+
+ms to the screen
+毫秒到屏幕
+мс до экрана
+مللي ثانية إلى الشاشة
+ms jusqu’à l’écran
+स्क्रीन तक ms
+画面まで ms
+화면까지 ms
+ms hasta la pantalla
+
+{1} ms of graphics time for each frame
+每帧图形耗时 {1} 毫秒
+{1} мс работы графики на кадр
+{1} مللي ثانية من وقت الرسومات لكل إطار
+{1} ms de temps graphique par image
+हर फ़्रेम पर {1} ms ग्राफ़िक्स समय
+1 フレームの GPU 時間 {1} ms
+프레임당 그래픽 시간 {1} ms
+{1} ms de tiempo gráfico por fotograma
+
+No thermal pressure
+无散热压力
+Перегрева нет
+لا ضغط حراري
+Aucune pression thermique
+कोई थर्मल दबाव नहीं
+熱による制限なし
+발열 압박 없음
+Sin presión térmica
+
+Some thermal pressure
+有一定散热压力
+Небольшой перегрев
+بعض الضغط الحراري
+Légère pression thermique
+थोड़ा थर्मल दबाव
+熱による負荷が少しあります
+발열 압박 약간
+Algo de presión térmica
+
+High thermal pressure
+散热压力较高
+Сильный перегрев
+ضغط حراري مرتفع
+Forte pression thermique
+ज़्यादा थर्मल दबाव
+熱による負荷が高めです
+발열 압박 높음
+Mucha presión térmica
+
+macOS is slowing this Mac
+macOS 正在降低这台 Mac 的速度
+macOS замедляет этот Mac
+يبطئ macOS هذا الـ Mac
+macOS ralentit ce Mac
+macOS इस Mac को धीमा कर रहा है
+macOS がこの Mac を減速しています
+macOS가 이 Mac의 속도를 낮추는 중
+macOS está frenando este Mac

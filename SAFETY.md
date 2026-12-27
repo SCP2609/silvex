@@ -56,10 +56,10 @@ For Silvex 2.0.1 it should show:
 8523af60bbf39f6bb8b9d6db04602c22776403b81c3590c9d05a8041b7c4b78b
 ```
 
-For Silvex 2.2.0 it should show:
+For Silvex 2.3.0 it should show:
 
 ```
-972355c322b944da6e3c677d6cedc109f62a3b8a1f70207d40b32a7a5ac3377a
+34d379d673ebeff4462e55268dcbe0e9ca2da7c51101c9c8b05c748d63342089
 ```
 
 If it shows anything else, do not open the file. Other versions have their own checksum in `SHA256SUMS.txt` on the releases page.

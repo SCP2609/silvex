@@ -18,6 +18,7 @@ import Foundation
         longSessionTests()
         try rayTests()
         try shortCodeTests()
+        try airTests()
         try sweepTests(base)
         steadyTests()
         try pcProgramTests(base)
@@ -1038,7 +1039,7 @@ import Foundation
         g.sharpScreen = false; g.water = 2; g.viewDistance = 35; g.traffic = 0; g.crowds = 150; g.method = .motion
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
-        g.rayTracing = true; g.motionBlur = false; g.aimShade = true
+        g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1057,7 +1058,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D27","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D324","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1072,23 +1073,22 @@ import Foundation
             return writes
         }
         var p = plan()
-        precondition(p.file == "draw=0.35\ntraffic=0.15\ncrowd=0.10\nrate=12\nnote=Cool  Saver 1\n")
+        precondition(p.file == "draw=0.35\ntraffic=0.15\ncrowd=0.10\nrate=12\nfilter=edge\nnote=Cool  Saver 1\n")
         // Usual play on a warm Air: one new word for the counter, and no other change in ten minutes.
         precondition(feed(&p,600,9.5,.fair) == 1 && p.level == 1 && p.note == "Warm  Saver 1")
         // A real collapse: one step, and it stays there while speed goes up and down.
         feed(&p,60,6,.fair)
-        precondition(p.level == 2 && p.made == nil && !p.file.contains("made=") && p.world == .init(view:25,traffic:5,crowds:5))
+        precondition(p.level == 2 && p.made == nil && !p.file.contains("made=") && p.world == .init(view:30,traffic:10,crowds:10) && p.lighterScaling == .linear)
         for _ in 0..<20 { feed(&p,20,9.5,.fair); feed(&p,20,6,.fair) }
-        precondition(p.level == 2)
-        feed(&p,200,9.5,.fair)
-        precondition(p.level == 2)
-        feed(&p,100,9.5,.fair)
+        let deep = p.level
+        precondition(deep >= 2 && feed(&p,100,9.5,.fair) <= 1 && p.level == deep,"One good moment gives nothing back")
+        feed(&p,4000,9.5,.fair)
         precondition(p.level == 1)
         feed(&p,2000,12,.nominal)
         precondition(p.level == 1,"A Mac without a fan stays at level 1")
         // Memory: on below 7 %, off above 10 %, whatever the speed.
         feed(&p,30,12,.nominal,free:5)
-        precondition(p.memoryLow && p.level == 2 && p.note == "Memory low  Saver 2")
+        precondition(p.memoryLow && p.level == 2 && p.note == "Memory low  Saver 2","\(p.level) \(p.memoryLow)")
         feed(&p,30,12,.nominal,free:9)
         precondition(p.memoryLow)
         feed(&p,1,12,.nominal,free:11)
@@ -1111,8 +1111,55 @@ import Foundation
         precondition(plan(.coolest).made == 4)
         let low = SteadyPlay(mode:.balanced,own:.init(view:20,traffic:0,crowds:0),limit:10,fills:true,fanless:true)
         precondition(low.world == .init(view:20,traffic:0,crowds:0) && low.rate == 10 && !low.file.contains("draw") && !low.file.contains("rate"))
+        // The early signs: warm, a tenth behind, and each frame takes the graphics chip longer. The old rule waited for 7.2 of 12.
+        func early(_ p: inout SteadyPlay,_ seconds: Int,_ real: Double,_ ms: Double,pressure: Int = 1) {
+            for _ in 0..<seconds { _ = p.read(.init(real:real,heat:.nominal,free:13,gpuTime:ms,pressure:pressure)) }
+        }
+        p = plan(); early(&p,40,12,60); precondition(p.level == 1,"Holding its limit is no reason")
+        early(&p,60,10.4,72)
+        precondition(p.level == 2,"It steps in before the speed is gone")
+        p = plan(); early(&p,40,12,60); early(&p,60,10.4,60)
+        precondition(p.level == 1,"Slower without more graphics time: a scene or the processor, not heat")
+        p = plan(); early(&p,40,12,60,pressure:0); early(&p,60,10.4,72,pressure:0)
+        precondition(p.level == 1,"A heavier scene on a cool Mac")
+        // A step that does not help is not followed by more of them, except for memory.
+        p = plan(); early(&p,40,12,60); early(&p,250,6,90)
+        precondition(p.level == 2,"\(p.level)")
+        early(&p,200,6,90); precondition(p.level == 3)
+        feed(&p,30,6,.fair,free:5); precondition(p.level == 4 && p.world == .init(view:20,traffic:0,crowds:5))
+        feed(&p,200,6,.serious,free:5); precondition(p.level == SteadyPlay.highest && p.rate == 12)
+        // While the speed still falls, the next one comes after a minute.
+        p = plan(); early(&p,40,12,60); early(&p,20,10,75); early(&p,40,9,80); early(&p,40,7,95)
+        precondition(p.level == 3,"\(p.level)")
+        // Its own scaling is never replaced by a dearer one.
+        let simple = SteadyPlay(mode:.balanced,own:own,limit:15,fills:true,fanless:true,scaling:.linear)
+        precondition(simple.lighterScaling == nil && !simple.file.contains("filter"))
+        precondition((0...4).contains(Hardware.pressure()))
         precondition(plan().note.count <= 23 && p.note.count <= 23)
         print("PASS · steady play: starts light without a fan, one step at a time, gives back, never above the player's own")
+    }
+    static func airTests() throws {
+        let easy = Graphics.easy
+        defer { Graphics.easy = easy }
+        Graphics.easy = true
+        let fast = Graphics.air(fine:false), fine = Graphics.air(fine:true)
+        precondition(fast.render == "864 × 480" && fast.frames == 4 && fast.viewPercent == 30 && fast.trafficPercent == 10 && !fast.edges && !fast.light)
+        precondition(fine.render == "1120 × 624" && fine.frames == 4 && fine.edges && fine.viewPercent == 35)
+        // What the page shows is what the launcher renders: 3x and 4x need 45 %.
+        var g = Graphics(preset:6); g.generate(4); precondition(g.percent == 45 && g.environment["SILVEX_SCALE"] == "45")
+        g.generate(2); precondition(g.percent == 40)
+        precondition(fast.environment["SILVEX_SCALING"] == nil && fast.enlarged == .edge && fast.environment["SILVEX_FSR4"] == nil)
+        g.scaling = .metalfx; precondition(g.environment["SILVEX_SCALING"] == "metalfx" && g.custom)
+        g.sharpScreen = false; precondition(g.enlarged == .linear && g.environment["SILVEX_SCALING"] == nil)
+        let line = "FPS_SAMPLE t=6 duration=1 real=12 generated=48 queue=0 built=5 max_ms=90 gpu_ms=61.50 delay_ms=74.2 us=1"
+        let new = Sample.read(line)!, old = Sample.read("FPS_SAMPLE t=6 duration=1 real=12 generated=48 queue=0 built=5 max_ms=90 us=1")!
+        precondition(new.gpuTime == 61.5 && new.delay == 74.2 && old.gpuTime == nil && old.delay == nil && new.total == 60)
+        precondition(Sample.read(line.replacingOccurrences(of:"74.2",with:"-1.0"))!.delay == nil)
+        var run = Benchmark()
+        for n in 0...60 { run.record(Sample(real:12,total:60,duration:1,time:Double(n),gpuTime:60,delay:80),settled:true,constrained:false,pressure:n == 30 ? 2 : 0) }
+        let report = RunReport(run,profile:fast)!
+        precondition(abs(report.perFrame! - 60) < 0.001 && abs(report.delay! - 80) < 0.001 && report.pressure == 2)
+        print("PASS · sets for a MacBook Air, screen scaling, and delay, graphics time and heat kept apart")
     }
     static func shortCodeTests() throws {
         let easy = Graphics.easy, rays = Graphics.rays
@@ -1128,6 +1175,7 @@ import Foundation
                 var one = Graphics(preset:id); one.scale = 60; usual.append(one)
                 one = Graphics(preset:id); one.rayTracing = true; usual.append(one)
             }
+            usual += [.air(fine:false),.air(fine:true)]
             for g in usual {
                 let code = SharedSetup(graphics:g).short
                 let back = try SharedSetup.find(code)
@@ -1141,7 +1189,8 @@ import Foundation
                 g.viewDistance = maybe(.random(in:20...150)); g.traffic = maybe(.random(in:0...150)); g.crowds = maybe(.random(in:0...150))
                 g.presentHz = maybe(Graphics.rates.randomElement()!); g.method = maybe(FrameMethod.allCases.randomElement()!)
                 for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
-                             \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade] { g[keyPath:path] = maybe(Bool.random()) }
+                             \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4] { g[keyPath:path] = maybe(Bool.random()) }
+                g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
                 let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"
                 let back = try SharedSetup.find(typed)
@@ -1216,7 +1265,15 @@ import Foundation
         Running.sweep(since:start,under:folder,grace:0)
         new.waitUntilExit()
         precondition(old.isRunning)
-        old.terminate()
+        // At the next start: what is left and idle, but nothing while a script or a game works there, or just after it began.
+        let later = Date().addingTimeInterval(120), all = Running.parents()
+        precondition(Running.idle(under:folder,in:all).isEmpty && Running.idle(under:folder,in:all,now:later) == [old.processIdentifier])
+        let script = Process()
+        script.executableURL = URL(fileURLWithPath:"/bin/bash"); script.arguments = ["-c","sleep 20; true"]; script.currentDirectoryURL = inside
+        try script.run()
+        usleep(200_000)
+        precondition(Running.idle(under:folder,in:Running.parents(),now:later).isEmpty)
+        script.terminate(); old.terminate()
         print("PASS · helpers a session leaves behind are ended, others are not")
     }
     static func longSessionTests() {
@@ -1225,7 +1282,7 @@ import Foundation
         g.playLong(true)
         precondition(g.longSession && g.custom)
         let env = g.environment
-        precondition(env["SILVEX_SCALE"] == "43" && env["SILVEX_DRAW"] == "35" && env["SILVEX_TRAFFIC"] == "15" && env["SILVEX_CROWD"] == "15")
+        precondition(env["SILVEX_SCALE"] == "45" && env["SILVEX_DRAW"] == "35" && env["SILVEX_TRAFFIC"] == "15" && env["SILVEX_CROWD"] == "15")
         precondition(env["SILVEX_STEADY_EDGES"] == nil && env["SILVEX_SMOOTH_LIGHT"] == nil && env["SILVEX_SMOOTH_GLASS"] == nil)
         g.playLong(false)
         precondition(g == Graphics(preset:7,output:.full))

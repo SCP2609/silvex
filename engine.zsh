@@ -61,6 +61,8 @@ percent 5
 step "Unpacking the engine"
 mkdir -p "$root"
 /bin/rm -f "$root/.silvex-ready"
+# The optional FSR 4 bridge is built from one engine's source and belongs to that one only.
+/bin/rm -rf "$root/target/metal-fsr4"
 # The version goes in at the end: an update that was interrupted is offered again.
 print -r -- unfinished > "$root/.silvex-prebuilt"
 # macOS already asked about Silvex, and this archive is sealed inside it and was checked above.

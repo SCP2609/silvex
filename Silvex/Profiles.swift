@@ -57,6 +57,11 @@ struct Graphics: Codable, Equatable {
     // The game's own quality levels above Series S. Off unless turned on.
     var richPlants: Bool?
     var richLight: Bool?
+    // How the finished picture is enlarged to the display. Nil is Edge.
+    var scaling: Scaling?
+    var enlarged: Scaling { sharpScreen == false ? .linear : scaling ?? .edge }
+    // FSR 4 in place of MetalFX's upscaler, where the player installed that part of the engine. Off unless turned on.
+    var fsr4: Bool?
     // Hardware ray tracing in place of the engine's estimated light. Off unless turned on.
     var rayTracing: Bool?
     // Blur in motion, and the darker picture while aiming. Off unless turned on.
@@ -83,13 +88,24 @@ struct Graphics: Codable, Equatable {
     /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
     /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
     var longSession: Bool {
-        percent == min(most,43) && viewPercent == 35 && trafficPercent == 15 && crowdPercent == 15 && !edges && !light && !glass
+        percent == min(most,45) && viewPercent == 35 && trafficPercent == 15 && crowdPercent == 15 && !edges && !light && !glass
     }
     mutating func playLong(_ on:Bool) {
-        scale = on ? 43 : nil
+        scale = on ? 45 : nil
         viewDistance = on ? 35 : nil; traffic = on ? 15 : nil; crowds = on ? 15 : nil
         if on { lightWorld = nil; extraDetail = nil }
         steadyEdges = on ? false : nil; smoothLight = on ? false : nil; smoothGlass = on ? false : nil
+    }
+    /// Two sets for a MacBook Air M5. Performance gives up more of the world and every effect than Long session does. Quality
+    /// keeps that lighter world, which is what the processor and the heat depend on, and renders a finer picture in it.
+    static func air(fine: Bool) -> Self {
+        var g = Graphics(preset:7)
+        g.playLong(true)
+        g.generate(4)
+        g.screenBlur = false; g.heatHaze = false
+        if fine { g.scale = 58; g.sharpness = 35; g.steadyEdges = true }
+        else { g.sharpness = 30; g.darkCorners = false; g.viewDistance = 30; g.traffic = 10; g.crowds = 10 }
+        return g
     }
     var making: FrameMethod { method ?? .flow }
     /// An M5 without a fan holds about 12 rendered frames once it is warm. Four frames shown for each look smoother there
@@ -100,7 +116,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || rayTracing == true || motionBlur == true || aimShade == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -122,7 +138,8 @@ struct Graphics: Codable, Equatable {
     /// Balanced on a Mac without a fan. The CPU holds the frame back there, so a finer picture costs nothing measurable:
     /// 50 % with less sharpening keeps hair and leaves free of speckles.
     var finer: Bool { finished && base.id == 7 }
-    var percent: Int { min(most, max(40, scale ?? (finer ? 50 : base.scale))) }
+    var percent: Int { min(most, max(frames > 2 ? 45 : 40, scale ?? (finer ? 50 : base.scale))) }
+    /// 3x and 4x need a picture of 43 % of the output's height or more, which 45 % is the first to reach at 1080p.
     /// The game stops itself at the start when the picture it renders does not fit the memory it sets aside.
     /// Measured: about 1280 × 720 fits, and 1184 × 672 with Ultra water. The launcher holds the same limits.
     var most: Int {
@@ -178,6 +195,8 @@ struct Graphics: Codable, Equatable {
         for (name,on) in [("SCREEN_BLUR",screenBlur),("DARK_CORNERS",darkCorners),("HEAT_HAZE",heatHaze)] where on == false {
             env["SILVEX_\(name)"] = "0"
         }
+        if let scaling, sharpScreen != false { env["SILVEX_SCALING"] = scaling.rawValue }
+        if fsr4 == true { env["SILVEX_FSR4"] = "1" }
         if traces { env["SILVEX_RAYS"] = "1" }
         if motionBlur == true { env["SILVEX_MOTION_BLUR"] = "1" }
         if aimShade == true { env["SILVEX_AIM_SHADE"] = "1" }

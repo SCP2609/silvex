@@ -3,6 +3,7 @@ import Foundation
 import CryptoKit
 import IOKit
 import Metal
+import notify
 
 struct Preset: Identifiable {
     let id: Int
@@ -296,6 +297,9 @@ struct Sample {
     var time: Double?
     var gap: Double = 0
     var intervals: [UInt32]?
+    /// The graphics time of one rendered frame, and the time from the game's present to the screen, in ms. From engine 1.3-14 on.
+    var gpuTime: Double?
+    var delay: Double?
     static func read(_ line: String) -> Sample? {
         guard line.hasPrefix("FPS_SAMPLE ") else { return nil }
         var values = [Substring:Double]()
@@ -305,7 +309,8 @@ struct Sample {
         }
         guard let time = values["duration"], time > 0, let real = values["real"], real >= 0,
               let gen = values["generated"], gen >= 0 else { return nil }
-        var result = Sample(real:real/time,total:(real+gen)/time,duration:time,time:values["t"],gap:values["max_ms"] ?? 0)
+        var result = Sample(real:real/time,total:(real+gen)/time,duration:time,time:values["t"],gap:values["max_ms"] ?? 0,
+                            gpuTime:values["gpu_ms"].flatMap { $0 > 0 ? $0 : nil },delay:values["delay_ms"].flatMap { $0 > 0 ? $0 : nil })
         if let raw = line.split(separator:" ").first(where:{ $0.hasPrefix("us=") }),
            (1...512).contains(real), real.rounded() == real, raw.utf8.count <= 5635 {
             let words = raw.dropFirst(3).split(separator:",",omittingEmptySubsequences:false)
@@ -403,6 +408,12 @@ enum Hardware {
     static func free() -> Int? {
         var level: Int32 = 0, size = MemoryLayout<Int32>.size
         return sysctlbyname("kern.memorystatus_level",&level,&size,nil,0) == 0 && (0...100).contains(level) ? Int(level) : nil
+    }
+    /// macOS's own thermal pressure, 0 (none) to 4, as its notification of that name has it. Public, and needs no rights.
+    static func pressure() -> Int {
+        struct Watch { static let token: Int32 = { var t: Int32 = -1; return notify_register_check("com.apple.system.thermalpressurelevel",&t) == 0 ? t : -1 }() }
+        var state: UInt64 = 0
+        return Watch.token >= 0 && notify_get_state(Watch.token,&state) == 0 && state <= 4 ? Int(state) : 0
     }
     static func gpu() -> Int? {
         let handle = IOServiceGetMatchingService(kIOMainPortDefault,IOServiceMatching("IOAccelerator"))

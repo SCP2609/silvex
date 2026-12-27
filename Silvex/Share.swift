@@ -17,7 +17,7 @@ struct SharedSetup: Equatable {
         ("G",\.generation),("E",\.extraDetail),("L",\.lightWorld),("F",\.sharpScreen),("A",\.steadyEdges),("I",\.smoothLight),
         ("J",\.smoothGlass),("B",\.screenBlur),("K",\.darkCorners),("Z",\.heatHaze),("Q",\.richPlants),("U",\.richLight),("Y",\.fillScreen)
     ]
-    private static let later: [WritableKeyPath<Graphics,Bool?>] = [\.rayTracing,\.motionBlur,\.aimShade]
+    private static let later: [WritableKeyPath<Graphics,Bool?>] = [\.rayTracing,\.motionBlur,\.aimShade,\.fsr4]
     private static func check(_ text: String) -> String {
         SHA256.hash(data:Data(text.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined()
     }
@@ -28,8 +28,8 @@ struct SharedSetup: Equatable {
         for (letter,path) in Self.switches { if let value = graphics[keyPath:path] { parts.append("\(letter)\(value ? 1 : 0)") } }
         if let rate = graphics.presentHz, Graphics.rates.contains(rate) { parts.append("R\(rate)") }
         if let method = graphics.method { parts.append("M\(FrameMethod.allCases.firstIndex(of:method)!)") }
-        // Three switches in one number, each 0 for not chosen, 1 for off and 2 for on: the letters run out.
-        let more = Self.later.reversed().reduce(0) { $0*3 + (graphics[keyPath:$1].map { $0 ? 2 : 1 } ?? 0) }
+        // Four switches and the scaling in one number, each 0 for not chosen: the letters run out.
+        let more = Self.later.reversed().reduce(graphics.scaling.map { Scaling.allCases.firstIndex(of:$0)! + 1 } ?? 0) { $0*3 + (graphics[keyPath:$1].map { $0 ? 2 : 1 } ?? 0) }
         if more > 0 { parts.append("D\(more)") }
         if let steadiness { parts.append("N\(Steadiness.allCases.firstIndex(of:steadiness)!)") }
         let text = parts.joined(separator:"-")
@@ -62,8 +62,9 @@ struct SharedSetup: Equatable {
         if let rate = take("R") { guard Graphics.rates.contains(rate) else { throw newer }; graphics.presentHz = rate }
         if let method = take("M") { guard FrameMethod.allCases.indices.contains(method) else { throw newer }; graphics.method = FrameMethod.allCases[method] }
         if var more = take("D") {
-            guard (1...26).contains(more) else { throw newer }
+            guard (1...323).contains(more) else { throw newer }
             for path in later { graphics[keyPath:path] = [nil,false,true][more % 3]; more /= 3 }
+            graphics.scaling = more > 0 ? Scaling.allCases[more-1] : nil
         }
         var steadiness: Steadiness?
         if let mode = take("N") { guard Steadiness.allCases.indices.contains(mode) else { throw newer }; steadiness = Steadiness.allCases[mode] }
@@ -77,14 +78,14 @@ struct SharedSetup: Equatable {
 }
 
 /// The same settings as short as they go: six letters and digits for most, two or three more for each further change, and
-/// no server. A code starts from a preset, or from one of two well-known sets, and lists only what differs from it.
+/// no server. A code starts from a preset, or from one of four well-known sets, and lists only what differs from it.
 extension SharedSetup {
     // Without I, L, O and U, which are easily misread. The first three are understood when somebody types them.
     private static let alphabet = Array("0123456789ABCDEFGHJKMNPQRSTVWXYZ")
     private static let shortest = 30, checkBits = 8
     private static let shortSwitches: [WritableKeyPath<Graphics,Bool?>] = [
         \.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
-        \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade
+        \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4
     ]
     /// Number, setting, bits, lowest and highest value. The numbers are part of the format and never change.
     private static let shortNumbers: [(Int,WritableKeyPath<Graphics,Int?>,Int,ClosedRange<Int>)] = [
@@ -109,9 +110,15 @@ extension SharedSetup {
         defer { Graphics.easy = here }
         return work()
     }
-    private static func start(_ preset: Int, _ kind: Int) -> Graphics {
+    private static let kinds = 0...4
+    private static func start(_ preset: Int, _ kind: Int) -> Graphics? {
         var g = Graphics(preset:preset)
-        if kind == 1 { g.playLong(true) } else if kind == 2 { g.traceSharp() }
+        switch kind {
+        case 1: g.playLong(true)
+        case 2: g.traceSharp()
+        case 3, 4: guard preset == 7 else { return nil }; g = .air(fine:kind == 4)
+        default: break
+        }
         return g
     }
 
@@ -120,9 +127,9 @@ extension SharedSetup {
         on(easy) {
             let g = setup.graphics
             func bits(_ kind: Int) -> Bits? {
-                let from = start(g.preset,kind)
+                guard let from = start(g.preset,kind) else { return nil }
                 var out = Bits()
-                out.put(0,2); out.put(easy ? 1 : 0,1); out.put(g.preset - 1,4); out.put(kind,2)
+                out.put(0,2); out.put(easy ? 1 : 0,1); out.put(g.preset - 1,4); out.put(kind,3)
                 if g.output != from.output { out.put(1,5); out.put(Output.allCases.firstIndex(of:g.output)!,2) }
                 for (id,path,count,range) in shortNumbers where g[keyPath:path] != from[keyPath:path] {
                     guard let value = g[keyPath:path], range.contains(value) else { return nil }
@@ -136,6 +143,10 @@ extension SharedSetup {
                     guard let method = g.method else { return nil }
                     out.put(10,5); out.put(FrameMethod.allCases.firstIndex(of:method)!,2)
                 }
+                if g.scaling != from.scaling {
+                    guard let scaling = g.scaling else { return nil }
+                    out.put(29,5); out.put(Scaling.allCases.firstIndex(of:scaling)!,2)
+                }
                 if let mode = setup.steadiness { out.put(11,5); out.put(Steadiness.allCases.firstIndex(of:mode)!,2) }
                 for (i,path) in shortSwitches.enumerated() where g[keyPath:path] != from[keyPath:path] {
                     guard let value = g[keyPath:path] else { return nil }
@@ -144,7 +155,7 @@ extension SharedSetup {
                 return out
             }
             // A value no slider can make has no place in a short code.
-            guard (1...16).contains(g.preset), var best = (0...2).compactMap(bits).min(by:{ $0.all.count < $1.all.count }) else { return setup.code }
+            guard (1...16).contains(g.preset), var best = kinds.compactMap(bits).min(by:{ $0.all.count < $1.all.count }) else { return setup.code }
             let length = max(shortest,(best.all.count + checkBits + 4)/5*5)
             best.put(0,length - checkBits - best.all.count)
             best.put(sum(best.all[...]),checkBits)
@@ -166,8 +177,8 @@ extension SharedSetup {
         bits.all = Array(body)
         guard bits.take(2) == 0 else { throw Problem("This code is from a newer Silvex. Update Silvex first.") }
         guard let easy = bits.take(1).map({ $0 == 1 }), let preset = bits.take(4).map({ $0 + 1 }), Preset.all.contains(where:{ $0.id == preset }),
-              let kind = bits.take(2), kind < 3 else { return nil }
-        var found = on(easy) { SharedSetup(graphics:start(preset,kind)) }
+              let kind = bits.take(3), let from = on(easy,{ start(preset,kind) }) else { return nil }
+        var found = SharedSetup(graphics:from)
         while let id = bits.take(5), id != 0 {
             if id == 1 { guard let i = bits.take(2), i < Output.allCases.count else { return nil }; found.graphics.output = Output.allCases[i] }
             else if let (_,path,count,range) = shortNumbers.first(where:{ $0.0 == id }) {
@@ -177,6 +188,7 @@ extension SharedSetup {
             else if id == 9 { guard let i = bits.take(3), i < Graphics.rates.count else { return nil }; found.graphics.presentHz = Graphics.rates[i] }
             else if id == 10 { guard let i = bits.take(2) else { return nil }; found.graphics.method = FrameMethod.allCases[i] }
             else if id == 11 { guard let i = bits.take(2), i < Steadiness.allCases.count else { return nil }; found.steadiness = Steadiness.allCases[i] }
+            else if id == 29 { guard let i = bits.take(2), i < Scaling.allCases.count else { return nil }; found.graphics.scaling = Scaling.allCases[i] }
             else if shortSwitches.indices.contains(id - 12) { guard let on = bits.take(1) else { return nil }; found.graphics[keyPath:shortSwitches[id-12]] = on == 1 }
             else { return nil }
         }

@@ -83,6 +83,21 @@ struct GraphicsPanel: View {
             Toggle(tr("Sharp full screen"),isOn:Binding(get:{config.sharpScreen != false},set:{store.library.graphics.sharpScreen = $0 ? nil : false}))
                 .toggleStyle(.switch).disabled(!Graphics.modern)
         }
+        if store.modernEngine && Graphics.modern && config.sharpScreen != false {
+            Row(title:"Screen scaling",detail:config.enlarged.detail,reset:undo(config.scaling != nil) { $0.scaling = nil }) {
+                GlassPicker(Binding(get:{config.enlarged},set:{store.library.graphics.scaling = $0 == .edge ? nil : $0}),Scaling.allCases.map { ($0,$0.name) })
+            }
+        }
+        if store.hasFSR4 { option("FSR 4","AMD's upscaler in place of MetalFX. Steadier thin lines, and slower",\.fsr4,usual:false) }
+    }
+    /// The sets for this kind of Mac, one click each.
+    @ViewBuilder private var air:some View {
+        if Graphics.easy && store.modernEngine {
+            let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true)
+            Row(title:"MacBook Air M5",detail:now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Two sets made for a Mac without a fan") {
+                GlassPicker(choices:[(false,"Performance"),(true,"Quality")],selected:Binding<Bool?>(get:{ now == fast ? false : now == fine ? true : nil },set:{ store.library.graphics = .air(fine:$0 == true) }),height:26)
+            }.disabled(store.locked || !store.canTune).padding(.top,8)
+        }
     }
     @ViewBuilder private var light:some View {
         let config = store.library.graphics
@@ -186,6 +201,7 @@ struct GraphicsPanel: View {
                 Text(tr:!store.canTune && store.game != nil ? "This linked game uses its own presets." : why).font(.system(size:12)).foregroundStyle(Color.soft).padding(.leading,4)
             }.padding(.top,16)
             Inspector(config:store.library.graphics,modern:store.modernEngine).padding(.top,18)
+            air
             Row(title:"Share settings",detail:"Your code is \(store.setupCode). Enter it in Silvex on another Mac for the same graphics",reset:store.canUndoShared && !store.locked ? { store.undoShared() } : nil) {
                 Button(tr(copied ? "Copied" : "Copy Code")) {
                     store.copySetup(); copied = true

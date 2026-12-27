@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.2 includes engine 1.3-13. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.3 includes engine 1.3-14. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -25,6 +25,32 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.2
 2. MetalFX Temporal rebuilds it at 1920 × 1080 from several frames.
 3. Frame generation makes the pictures in between, from the motion the game reports.
 4. MetalFX Spatial enlarges the result to every pixel of the display. This is **Sharp full screen** in Graphics. With it off, macOS stretches 1080 lines over the display.
+
+## What changed in 2.3
+
+Engine 1.3-14. Every number in this section comes from the engine's own programs on made-up pictures, on a MacBook Air M5 with 8 graphics cores, **not from a game**. Run it yourself with `tools/macos/bench/shown-frame-cost.sh` in the engine source.
+
+**The last step to the screen costs half.** Each picture you see, made ones too, is enlarged from 1080p to the display. With 12 rendered and 48 made frames a second at 2940 × 1653:
+
+| Screen scaling | Graphics time in each second | Close to a sharp original |
+| --- | --- | --- |
+| MetalFX, the default until 2.2 | 71 ms | 25.3 dB |
+| **Edge**, the default now | 35 ms | 25.7 dB |
+| Simple | 12 ms | 23.9 dB |
+
+That gives about 3.5 % of the graphics chip's time back. Where the graphics chip is the limit, expect rendered FPS to rise by about as much, and no more. Making the 48 frames takes another 19 ms, and copying all 60 to the screen 6 ms.
+
+**Steady play acts earlier.** It used to wait until the game ran at under 60 % of its limit. Now it also reads the graphics time of each rendered frame and macOS's own thermal pressure. When the Mac is warm, the game is a tenth behind and frames take 15 % longer than they did at that level, it takes one small step. There are four steps instead of two, and from the second on the scaling gets cheaper too. A step that changes nothing is not followed by another for four minutes. The effect on speed in the game has not been measured.
+
+**Figures kept apart.** The counter in the game shows the frames you see, the real ones, how many for each, and the time from the game's present to your screen. **Benchmark** shows rendered FPS, FPS on screen, 1% low, that delay, graphics time for each frame and heat.
+
+**Fixed:** the Edge filter made a wrong picture with 3x and 4x, so nobody should have used it before. The app showed 832 × 464 for Smooth 1080 on a MacBook Air, but the launcher always rendered 864 × 480 there, because 3x and 4x need it.
+
+### FSR 4
+
+The engine can use AMD's FSR 4 in place of MetalFX's upscaler. Silvex does not include it: it needs AMD's model, which comes from their driver and which Silvex has no right to hand out. It is also slower. The engine's notes have 2.1 ms a frame against 0.4 ms for MetalFX on an M3 Max.
+
+The engine carries a script that downloads and builds it on your Mac. It needs Xcode with the Metal toolchain and a MinGW compiler. Read `tools/macos/fsr4/README.md` in the engine folder first. Once it is built, **Graphics → FSR 4** appears. An engine update removes it, because it belongs to one engine version.
 
 ## What changed in 2.2
 
@@ -96,6 +122,8 @@ Native 40 is 6, Quality 1080 is 8, Detail 1080 is 9 and Low Memory is 10. Those 
 | `SILVEX_STEADY_EDGES`, `SILVEX_SMOOTH_LIGHT`, `SILVEX_SMOOTH_GLASS` | 0, 1 | Picture fixes. 0 by default, because they cost frames |
 | `SILVEX_SCREEN_BLUR`, `SILVEX_DARK_CORNERS`, `SILVEX_HEAT_HAZE` | 0, 1 | The game's screen effects. 1 by default |
 | `SILVEX_MOTION_BLUR`, `SILVEX_AIM_SHADE` | 0, 1 | Motion blur, and a darker picture while aiming. 0 by default |
+| `SILVEX_SCALING` | `edge`, `metalfx`, `linear` | How the picture is enlarged to the display. `linear` is Simple |
+| `SILVEX_FSR4` | 0, 1 | FSR 4, where you built it. 0 by default |
 | `SILVEX_RAYS` | 0, 1 | Hardware ray tracing. 0 by default. The engine caps its position pool at 256 MB below 24 GB of memory. Its shaders are made once and kept beside the others |
 | `SILVEX_PLANTS`, `SILVEX_LIGHTING` | 0, 1 | Levels above Series S. 0 by default |
 | `SILVEX_TITLE` | Text | The name in the game window's title bar |

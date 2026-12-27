@@ -14,6 +14,18 @@ struct PerformanceView: View {
         if store.measuring && store.benchmark.seconds > 0 { return store.benchmark.displayed }
         return live ? store.sample?.total : latest?.displayed
     }
+    private var delay:Double? {
+        if store.measuring && store.benchmark.seconds > 0 { return store.benchmark.delay }
+        return live ? store.sample?.delay : latest?.delay
+    }
+    /// Heat and the graphics time of a frame, apart from the speeds they explain.
+    private var thermal:String? {
+        let ms = live ? store.sample?.gpuTime : latest?.perFrame
+        let level = live ? Hardware.pressure() : latest?.pressure
+        guard ms != nil || level != nil else { return nil }
+        let heat = level.map { ["No thermal pressure","Some thermal pressure","High thermal pressure","macOS is slowing this Mac","macOS is slowing this Mac"][min(4,max(0,$0))] }
+        return [ms.map { "\(number($0)) ms of graphics time for each frame" },heat].compactMap { $0 }.joined(separator:" · ")
+    }
     private func number(_ value:Double?) -> String { value.map { String(format:"%.1f",$0) } ?? "–" }
     private var note:String {
         if store.measuring {
@@ -42,7 +54,9 @@ struct PerformanceView: View {
                 Figure(name:"rendered FPS",value:number(rendered))
                 Figure(name:"FPS on screen",value:number(shown))
                 Figure(name:"1% low",value:number(live ? nil:latest?.low))
+                Figure(name:"ms to the screen",value:number(delay))
             }.padding(.top,18) }
+            if let words = thermal { Text(tr:words).font(.system(size:12)).foregroundStyle(Color.soft).padding(.top,8) }
             if store.measuring { ProgressView(value:min(1,store.benchmark.seconds/Double(store.benchmark.length.rawValue))).padding(.top,16) }
             Note(note)
             Row(title:"Length") {

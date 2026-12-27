@@ -203,7 +203,7 @@ preset_next() {
     *) fail 'Invalid frame generation option.' ;;
   esac
   # 3x and 4x need a picture rendered at 43 % of the output or more.
-  if (( fg > 2 && scale < 44 )); then scale=45; fi
+  if (( fg > 2 && scale < 45 )); then scale=45; fi
   if [[ "${SILVEX_DETAIL:-0}" == 1 ]]; then draw=1.00; traffic=0.50; crowd=0.50; fi
   case "${SILVEX_LIGHT_WORLD:-0}" in
     0) ;;
@@ -319,14 +319,25 @@ preset_next() {
   if (( $(/usr/sbin/sysctl -n hw.memsize 2>/dev/null || print 0) <= 17179869184 )); then export WINMAC_KEPT_MIPS_MB="${WINMAC_KEPT_MIPS_MB:-0}"; fi
   # The last step to the screen: MetalFX enlarges the finished picture to the screen's own pixels.
   # Without it macOS stretches 1080 lines over the whole panel, which looks soft.
+  # Edge comes closer to a sharp picture than MetalFX's spatial scaler, for half of its graphics time.
+  case "${SILVEX_SCALING:-edge}" in edge|metalfx|linear) ;; *) fail 'Invalid screen scaling option.' ;; esac
   case "${SILVEX_SCREEN_SCALE:-1}" in
-    1) unset WINMAC_METAL_DRAWABLE; export WINMAC_METAL_RETINA=1 WINMAC_METAL_PRESENT_FILTER="${WINMAC_METAL_PRESENT_FILTER:-metalfx}" ;;
+    1) unset WINMAC_METAL_DRAWABLE; export WINMAC_METAL_RETINA=1 WINMAC_METAL_PRESENT_FILTER="${WINMAC_METAL_PRESENT_FILTER:-${SILVEX_SCALING:-edge}}" ;;
     0) export WINMAC_METAL_DRAWABLE=game ;;
     *) fail 'Invalid screen scaling option.' ;;
   esac
   export WINMAC_METAL_FPS_OVERLAY="${WINMAC_METAL_FPS_OVERLAY:-1}"
   # No coloured specks around lights in dark scenes and near water.
   export WINMAC_METALFX_TEMPORAL_CLAMP="${WINMAC_METALFX_TEMPORAL_CLAMP:-1}"
+  # FSR 4 in place of MetalFX's temporal upscaler, only where the player built that part (docs/performance.md): it needs
+  # AMD's model, which Silvex may not hand out.
+  case "${SILVEX_FSR4:-0}" in
+    0) unset WINMAC_FSR4 ;;
+    1) if [[ -s "$engine/target/metal-fsr4/x86_64-unix/winmac_metal.so" && -s "$engine/target/metal-fsr4/fsr4-root" ]]; then
+         export WINMAC_FSR4=1 WINMAC_FSR4_MODE="${WINMAC_FSR4_MODE:-lite}"
+       else unset WINMAC_FSR4; print 'FSR 4 is not installed, so MetalFX upscales.'; fi ;;
+    *) fail 'Invalid upscaler option.' ;;
+  esac
   # Keyboard and controller are one player.
   export WINMAC_ONE_PAD=1
   # Which buttons the game draws: auto follows the device used last. Without this the engine always draws keys.

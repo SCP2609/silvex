@@ -230,6 +230,8 @@ enum Session {
 
     private var setup: SharedSetup { SharedSetup(graphics:library.graphics,steadiness:library.options.steadiness) }
     var canUndoShared: Bool { beforeShared.map { $0.game == game?.id && $0.new == setup } ?? false }
+    /// The player built the optional FSR 4 part of the engine (docs/performance.md).
+    var hasFSR4: Bool { !library.engine.isEmpty && FileManager.default.fileExists(atPath:library.engine + "/target/metal-fsr4/fsr4-root") }
     /// Six characters for most settings.
     var setupCode: String { setup.short }
     func copySetup() {
@@ -325,7 +327,7 @@ enum Session {
         let thermal = ProcessInfo.processInfo.thermalState
         benchmark.record(value,settled:shaders.settled && !missing,
                          constrained:memoryConstrained,thermal:thermal == .serious || thermal == .critical,
-                         gpu:gpu,measuringShaders:!missing && shaders.latest != nil)
+                         gpu:gpu,pressure:Hardware.pressure(),measuringShaders:!missing && shaders.latest != nil)
         if benchmark.complete {
             measuring = false
             if let config = testedGraphics, let result = RunReport(benchmark,profile:config,engine:engineBuild) {
@@ -476,6 +478,7 @@ enum Session {
             let step = UserDefaults.standard.object(forKey:"GuideStep") as? Int
             if Self.wantsGuide(library,seen:UserDefaults.standard.bool(forKey:"GuideSeen"),step:step) { guide = max(0,min(4,step ?? 0)) }
             lookForEarlier()
+            Running.clean()
         } catch {
             problem = "Cannot read Library.json. Your original file will be preserved. \(error.localizedDescription)"
         }
@@ -689,7 +692,8 @@ enum Session {
     private func keepSteady(_ value: Sample) {
         guard let was = pacing else { return }
         var plan = was
-        let changed = plan.read(.init(real:value.real,heat:ProcessInfo.processInfo.thermalState,free:Hardware.free(),pressed:memoryCritical))
+        let changed = plan.read(.init(real:value.real,heat:ProcessInfo.processInfo.thermalState,free:Hardware.free(),pressed:memoryCritical,
+                                       gpuTime:value.gpuTime,pressure:Hardware.pressure()))
         pacing = plan
         guard changed else { return }
         steady = plan
@@ -702,7 +706,7 @@ enum Session {
         guard persistent, !isPreview, game?.linked != true, library.options.steady != .off else { return }
         let g = library.graphics
         let plan = SteadyPlay(mode:library.options.steady,own:.init(view:g.viewPercent,traffic:g.trafficPercent,crowds:g.crowdPercent),
-                              limit:g.resolvedRate(),fills:g.fills,fanless:Hardware.fanless)
+                              limit:g.resolvedRate(),fills:g.fills,fanless:Hardware.fanless,scaling:g.enlarged)
         pacing = plan
         steady = plan
         writeLive(plan)

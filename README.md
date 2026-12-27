@@ -5,7 +5,7 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.2.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.2.0"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.3.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.3.0"></a>
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 - **2x, 3x and 4x frame generation.** Pick how many frames to show for each one the game renders, and a frame rate from 15 to 60.
 - **Sharp on the whole screen.** Apple's MetalFX enlarges the game to 1080p, then to every pixel of your display.
 - **Steady play.** While the game runs, Silvex watches heat, memory and speed, and lightens the world before a warm Mac slows down. It gives everything back when it can.
+- **Two sets for a MacBook Air M5.** Performance for the most real frames, Quality for a finer picture. One click each.
 - **Hardware ray tracing**, if you want it. Real shade and reflected light on M3 and newer. Off by default.
 - **Share your graphics with a short code.** Copy six characters, enter them on another Mac, and it gets the same graphics.
 - **Steady sound.** The sound is mixed on a thread of its own, so it keeps its pace on a warm Mac too.
@@ -80,7 +81,7 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 | Key | Preset | Render size | Output | Frame generation | Meant for |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Native 40** | 768 × 432 | 1080p | Off | Lowest input delay |
-| 2 | **Smooth 1080** | 864 × 480 | 1080p | 2x | 16 GB Macs and MacBook Air (on a MacBook Air M5: 832 × 464, 4x) |
+| 2 | **Smooth 1080** | 864 × 480 | 1080p | 2x | 16 GB Macs and MacBook Air (on a MacBook Air M5: 864 × 480, 4x) |
 | 3 | **Quality 1080** | 1152 × 656 | 1080p | 2x | Full shadows |
 | 4 | **Low Memory** | 768 × 432 | 720p | Off | The lightest picture, for a Mac that struggles |
 | 5 | **Detail 1080** | 1264 × 720 | 1080p | 2x | Max and Ultra with 32 GB |
@@ -96,7 +97,9 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 Also on that page:
 
 - **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
-- **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
+- **MacBook Air M5** has two sets. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
+- **Screen scaling** is the last step to your display. **Edge** is the default: in our test it came closer to a sharp picture than MetalFX and took half the graphics time.
+- **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. It steps in at the first signs of heat, before the speed is gone, and stops when a step brings nothing. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
 - **How frames are made** chooses the method for generated frames. **Smart** is the default. The other three are there if you see trails or tearing. Before M5, all four are Apple's MetalFX.
 - **Screen effects** turns blur, dark corners and heat haze on or off. Motion blur is off by default, because it smears generated frames. **Richer trees and grass** and **Richer light and surfaces** go above the Xbox Series S picture, and cost frames.
@@ -127,7 +130,7 @@ Smooth 1080 on a fanless MacBook Air M5 with 16 GB, once it was warm. The first 
 | Story scenes, 1.1 | About 19.5 | About 39 |
 | Open world, 1.1 | 11 to 16 | 22 to 31 |
 
-On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used the engine that 2.2 includes. Version 2.2 as a whole has not been measured in the game yet.
+On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used engine 1.3-13 with 45% render scale. Versions 2.2 and 2.3 as a whole have not been measured in the game yet.
 
 It is not a steady 60. The game's own work on the CPU is the main limit outdoors. The game uses about 11 GB of memory, so close other large apps on a 16 GB Mac.
 

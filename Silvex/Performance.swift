@@ -46,6 +46,12 @@ struct Benchmark {
     private var detailed = true
     private var gpuSeconds = 0.0
     private var gpuTime = 0.0
+    private var frameTime = (0.0,0.0), delays = (0.0,0.0)
+    /// The highest thermal pressure of the run, 0 to 4.
+    private(set) var pressureLevel = 0
+    /// Graphics time of a rendered frame, and the time from the game's present to the screen, in ms.
+    var perFrame: Double? { frameTime.1 > 0 ? frameTime.0/frameTime.1 : nil }
+    var delay: Double? { delays.1 > 0 ? delays.0/delays.1 : nil }
     private var last: Double?
     init(length:TestLength = .quick) { self.length = length }
     var complete: Bool { seconds >= Double(length.rawValue) }
@@ -57,7 +63,7 @@ struct Benchmark {
     var started: Bool { last != nil }
     mutating func reset() { self = Benchmark(length:length) }
     mutating func record(_ value:Sample, settled:Bool, constrained:Bool, thermal:Bool = false,
-                         gpu:Int? = nil, measuringShaders:Bool = false) {
+                         gpu:Int? = nil, pressure:Int = 0, measuringShaders:Bool = false) {
         guard !complete else { return }
         // Short tests require uninterrupted quiet. Once warmed, a long drive
         // includes new shader stutters, but never missing telemetry.
@@ -77,6 +83,9 @@ struct Benchmark {
         total += value.total * value.duration
         memory = memory || constrained
         hot = hot || thermal
+        pressureLevel = max(pressureLevel,pressure)
+        if let ms = value.gpuTime { frameTime.0 += ms*value.real*value.duration; frameTime.1 += value.real*value.duration }
+        if let ms = value.delay { delays.0 += ms*value.real*value.duration; delays.1 += value.real*value.duration }
         if !settled { shaderTime += value.duration }
         if let gpu, (0...100).contains(gpu) {
             gpuSeconds += value.duration
@@ -111,6 +120,9 @@ struct RunReport: Codable, Identifiable {
     let shaderTime:Double
     /// The build of the engine that was tested. Nil in runs from before 2.0.
     let engine:String?
+    /// From engine 1.3-14 on: see Benchmark.
+    let perFrame, delay:Double?
+    let pressure:Int?
     init?(_ run:Benchmark, profile:Graphics, engine:String? = nil, date:Date = Date()) {
         guard run.complete else { return nil }
         self.date = date
@@ -125,6 +137,9 @@ struct RunReport: Codable, Identifiable {
         memory = run.memory
         hot = run.hot
         shaderTime = run.shaderTime
+        perFrame = run.perFrame
+        delay = run.delay
+        pressure = run.pressureLevel
     }
     var generated:Bool { displayed > fps + 0.0001 }
     /// With frame generation, the frames the game may render each second when that is less than the target.
