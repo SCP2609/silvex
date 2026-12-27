@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-19. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4.1 includes engine 1.3-20. It is 1.3-19 without one unused Wine tool. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 

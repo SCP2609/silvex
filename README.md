@@ -5,7 +5,7 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.4.0"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.4.1"></a>
 </p>
 
 <p align="center">

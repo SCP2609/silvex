@@ -1,28 +1,10 @@
-# Silvex 2.4.0
+# Silvex 2.4.1
 
-**Saves you can send.** The new Saves page writes your progress to one `.silvex` file. A friend opens it in Silvex and plays on from there. Your own saves are kept as a copy first, and Silvex keeps the newest five copies after your games by itself.
+**The file behind the antivirus warnings is out.** Four of 60 scanners warned about the 2.4.0 disk image. We scanned the engine piece by piece and found a file that sets them off: `fsutil.exe`, a tiny tool that comes with Wine and makes a second name for a file. We read its code and found nothing harmful in it. Nothing in Silvex uses it, so engine 1.3-20 leaves it out. Everything else in the engine is the same.
 
-**Quicker controls with made frames on.** A real frame is shown the moment it is done, and the next pictures are predicted. In our test without a game that took 40 ms off the wait. On with 4x, with a switch to turn it off.
+Scanners change, so a warning can still show up. [What we found and what we could not check](https://github.com/zidhuship/silvex/blob/main/SAFETY.md).
 
-**Choose the upscaler.** MetalFX, FSR 3.1, FSR 1, Bicubic or Bilinear, and AMD's CAS as extra sharpening. Change them while you play. MetalFX stays the default: in our test it was closer to the true picture than FSR 3.1, and quicker.
-
-**Apple's Metal HUD** as a choice for the figures in the game.
-
-**Mods.** Drop a `.zip`, `.7z` or `.rar` on the new Mods page and switch it on. Works with `.dll` and `.asi` plugins, also ones made for ViceHook. Your game's files are never changed. A mod is a program that can read your files and use the internet, so add only ones you trust.
-
-**Steady 40.** A new set for a MacBook Air M5 that aims at 40 frames a second on screen, whatever the game renders. It makes a third fewer pictures than 60 needs.
-
-**Smoother 3x and 4x.** Each made frame shows the moment it is on your screen for, and text and the map stay whole.
-
-**Steam Link.** Controllers of a phone, TV or handheld now reach the game. Nobody has played this way yet, so tell us how it goes.
-
-**Esc shows the mouse.** It still opens the game's menu. A click goes back to the game. The arrow is never left frozen.
-
-**Updates from the app.** Silvex asks GitHub only when you click.
-
-**Its own engine, open source.** Silvex now uses its own engine, 1.3-19. The full source is attached below, under GPL-3.0. It builds on earlier open source work, credited in NOTICE.
-
-The speed, the upscalers, the mods and Steam Link have not been measured in a game for this version. Your games, saves and settings stay.
+We tested this engine without a game. Your games, saves and settings stay. Everything new in 2.4 is on the [2.4.0 page](https://github.com/zidhuship/silvex/releases/tag/v2.4.0).
 
 ## Install or update
 
@@ -36,4 +18,4 @@ New here? You also need Apple's free Game Porting Toolkit and your own copy of a
 
 ## Source code
 
-You do not need it to play. `engine-1.3-19-source.tar.gz` is the source of the engine, with its Wine patches. The Wine and library sources the patches apply to are in the [1.2 release](https://github.com/zidhuship/silvex/releases/tag/v1.2). No game files are included.
+You do not need it to play. `engine-1.3-20-source.tar.gz` is the source of the engine, with its Wine patches. The Wine and library sources the patches apply to are in the [1.2 release](https://github.com/zidhuship/silvex/releases/tag/v1.2). No game files are included.

@@ -13,7 +13,15 @@ Scanned on 28 December 2026: **4 of 60 scanners show a warning** for `Silvex.dmg
 | Avira | TR/W64.Agent |
 | WithSecure | Trojan.TR/W64.Agent |
 
-These are broad names, not a specific known virus. "Win64" and "W64" point to Windows code, and the Engine is full of it. We think these are false alarms, but we have not proved it: we do not know which file sets them off, and the file checks further down were done for version 2.0, not repeated for 2.4.0.
+These are broad names, not a specific known virus. "Win64" and "W64" point to Windows code, and the Engine is full of it. The file checks further down were done for version 2.0, not repeated for 2.4.0.
+
+**What set them off.** On 28 December 2026 we scanned the Engine in smaller and smaller groups, down to single files. `fsutil.exe` alone [gets 4 of 70](https://www.virustotal.com/gui/file/c524bdecf33c679309f9811b976a646223ce17769d81db2f6f8e989111957be9), with the same names from Avast, Avira and WithSecure as the disk image.
+
+It is a small tool that comes with Wine. Its source is 137 lines, and all it does is make a hard link, which is a second name for a file. We found no network code, no password access and nothing hidden in it, so we believe this is a false alarm. Only the antivirus companies can confirm that.
+
+Nothing in Silvex uses this tool, so version 2.4.1 leaves it out. We did not change any file to make it look different to scanners.
+
+Our own game loader (`winmac.exe`) got 0 of 66, and our Metal bridge (`winmac_metal.dll`) got 0 of 64. We did not scan every other file in the Engine by itself. In groups of files, a few other scanners showed a warning that they do not show for the disk image.
 
 A low number is not proof that a file is safe, and a warning is not proof that it is harmful.
 
@@ -49,7 +57,7 @@ Most of the warnings use broad names, such as "MalwareX-gen", not the name of a 
 
 ### What we could not confirm
 
-- VirusTotal does not say which file inside the Engine sets off the warnings.
+- We did not look for the single files behind the 2.0 warnings.
 - We read the game loader's source, but we have not rebuilt it to compare with the one in the disk image.
 - This was our own check, not an independent security audit.
 

@@ -45,7 +45,7 @@ We did not put any malware in it. But you should not believe that only because w
 **Reasons to worry**
 
 - Apple has not checked it.
-- Some antivirus scanners show a warning. For version 2.4.0 it is [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. We think these are false alarms, but we have not proved it.
+- Some antivirus scanners show a warning. For version 2.4.0 it is [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. The 2.4.0 warnings came from [one small Wine tool](SAFETY.md) that nothing used, and 2.4.1 leaves it out. We think these are false alarms, but only the antivirus companies can confirm that.
 - Nobody independent has audited it.
 - The engine is built on the maker's own Mac, not in public. You can read its source, but nobody else has yet confirmed that the ready-built file matches it.
 - Silvex runs Windows programs. A bad game copy or a bad mod can read and change your files. Silvex cannot protect you from that.

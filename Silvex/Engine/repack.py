@@ -19,6 +19,9 @@ assert HOME.startswith(b"/Users/"), "Pack from a normal user account."
 BUILT = ("metal/x86_64-unix/winmac_metal.so", "metal/x86_64-unix/winmac-msc-worker", "metal/x86_64-unix/dualsense-volume",
          "metal/x86_64-windows/winmac_metal.dll", "metal/arm64-unix/winmac_metal.dylib", "metal/gpu-family", "metal/winmac-family.h")
 
+# Wine's own small tools that nothing here starts and that antivirus programs take for malware. SAFETY.md says why.
+LEFT_OUT = {"fsutil.exe"}
+
 def run(*command):
     return subprocess.run(command, check=True, stdout=subprocess.PIPE).stdout
 def read(path):
@@ -30,6 +33,10 @@ os.makedirs(out, exist_ok=True)
 shutil.rmtree(stage, ignore_errors=True)
 os.makedirs(stage)
 run("/usr/bin/tar", "-xJf", last, "-C", stage)
+for folder, _, files in os.walk(stage + "/target/wine-cx"):
+    for name in LEFT_OUT.intersection(files):
+        os.remove(folder + "/" + name)
+        print("left out:", name)
 
 # 1. The source, exactly as committed. What needs a program that is not built here may not differ.
 tracked = [n for n in run("git", "-C", src, "ls-files", "-z").decode().split("\0") if n]
