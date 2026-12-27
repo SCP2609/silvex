@@ -44,6 +44,9 @@ print("gone:", ", ".join(gone) or "nothing")
 for name in changed:
     os.makedirs(os.path.dirname(stage + "/" + name), exist_ok=True)
     shutil.copy2(src + "/" + name, stage + "/" + name)
+# On the player's Mac nothing may be compiled: there is no Rust. A merge once lost these lines.
+ready = read(src + "/tools/macos/winmac.sh").decode().split('if [ -f "$ROOT/.silvex-prebuilt" ]; then', 1)[1].split("elif", 1)[0]
+assert "_WINMAC_WIN_BUILT=1" in ready and "_WINMAC_NATIVE_BUILT=1" in ready, "winmac.sh would compile the ready-built engine again"
 print("changed:", ", ".join(changed) or "nothing")
 
 # 2. The bridge, newer than its source, without debug data.

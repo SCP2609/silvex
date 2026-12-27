@@ -27,7 +27,7 @@ struct SetupPage: View {
                     }.disabled(store.locked)
                 }
                 entry("Engine",linked ? "Existing launcher, with restricted file access and no network" :
-                        (store.needsPerformanceUpdate ? "Optional update for 1% lows and 30 / 40 FPS pacing." : store.needsAudioUpdate ? "Update available for smoother audio." : store.needsSmoothUpdate ? "Update available for 60 Hz frame generation." : store.needsSteadyUpdate ? "Update available for steadier frames and less memory." : store.engineUpdate != nil ? "A newer build is ready, with better water. It takes about a minute." : store.outdated ? "A new engine is ready: the game's full picture, 2x to 4x frame generation and any frame rate." : store.packed && store.managed ? "Installed. It came with Silvex." : "Installed.")) {
+                        (store.needsPerformanceUpdate ? "Optional update for 1% lows and 30 / 40 FPS pacing." : store.needsAudioUpdate ? "Update available for smoother audio." : store.needsSmoothUpdate ? "Update available for 60 Hz frame generation." : store.needsSteadyUpdate ? "Update available for steadier frames and less memory." : store.engineUpdate != nil ? "A newer engine is ready. It takes about a minute." : store.outdated ? "A new engine is ready: the game's full picture, 2x to 4x frame generation and any frame rate." : store.packed && store.managed ? "Installed. It came with Silvex." : "Installed.")) {
                     if !linked {
                         if store.requirement == nil {
                             if store.outdated || store.engineUpdate != nil {

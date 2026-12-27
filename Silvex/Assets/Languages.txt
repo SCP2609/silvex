@@ -2662,15 +2662,15 @@ Réessayer et jouer
 다시 시도 후 플레이
 Reintentar y jugar
 
-A newer build is ready, with better water. It takes about a minute.
-有更新的版本，水面效果更好。大约需要一分钟。
-Готова новая сборка с лучшей водой. Займёт около минуты.
-يتوفر إصدار أحدث بماء أفضل. يستغرق نحو دقيقة.
-Une version plus récente est prête, avec une eau améliorée. Environ une minute.
-नया बिल्ड तैयार है, पानी बेहतर है। लगभग एक मिनट लगेगा।
-水が改善された新しいビルドがあります。約 1 分かかります。
-물이 개선된 새 빌드가 준비되었습니다. 약 1분 걸립니다.
-Hay una versión más nueva, con mejor agua. Tarda alrededor de un minuto.
+A newer engine is ready. It takes about a minute.
+新的引擎已就绪，大约需要一分钟。
+Готов новый движок. Установка займёт около минуты.
+محرك أحدث جاهز. يستغرق نحو دقيقة.
+Un moteur plus récent est prêt. Cela prend environ une minute.
+नया इंजन तैयार है। इसमें लगभग एक मिनट लगता है।
+新しいエンジンの準備ができました。約 1 分かかります。
+새 엔진이 준비되었습니다. 약 1분 걸립니다.
+Hay un motor más nuevo listo. Tarda alrededor de un minuto.
 
 A new engine is ready: the game's full picture, 2x to 4x frame generation and any frame rate.
 新引擎已就绪：完整画面、2x 到 4x 帧生成和任意帧率。
