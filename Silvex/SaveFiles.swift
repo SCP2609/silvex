@@ -41,7 +41,14 @@ enum SaveFiles {
     static let automaticCopies = 5
 
     /// The files of one game: its number, and each save's path below `saves` with its contents.
-    struct Contents: Codable, Equatable { var title: String; var files: [String:Data] }
+    /// `dates` has when the game wrote each version, by its folder. Files from build 39 are without it. Two are the same when
+    /// the saves in them are, whatever the dates.
+    struct Contents: Codable, Equatable {
+        var title: String
+        var files: [String:Data]
+        var dates: [String:Date]?
+        static func == (a: Contents,b: Contents) -> Bool { a.title == b.title && a.files == b.files }
+    }
 
     static let damaged = Problem("This save file is damaged or was changed. Ask for it to be sent again. Nothing was changed.")
 
@@ -77,7 +84,7 @@ enum SaveFiles {
                 return kind == .typeDirectory
             }.sorted()
         }
-        var files = [String:Data](), newest = Date.distantPast, size = 0
+        var files = [String:Data](), dates = [String:Date](), newest = Date.distantPast, size = 0
         for player in folders(root) { for set in folders(root.appendingPathComponent(player)) {
             let place = root.appendingPathComponent(player + "/" + set)
             for save in folders(place) {
@@ -91,14 +98,16 @@ enum SaveFiles {
                         parts[part] = try Data(contentsOf:folder.appendingPathComponent(part))
                     }
                     guard isWhole(parts) else { continue }
-                    if let date = try? fm.attributesOfItem(atPath:folder.appendingPathComponent("manifest").path)[.modificationDate] as? Date { newest = max(newest,date) }
+                    if let date = try? fm.attributesOfItem(atPath:folder.appendingPathComponent("manifest").path)[.modificationDate] as? Date {
+                        newest = max(newest,date); dates[[player,set,save,version].joined(separator:"/")] = date
+                    }
                     for (part,data) in parts { files[[player,set,save,version,part].joined(separator:"/")] = data; size += data.count }
                     guard size <= most, files.count <= mostFiles else { throw Problem("These saves are larger than a save file can hold.") }
                     break
                 }
             }
         } }
-        return files.isEmpty ? nil : (Contents(title:title,files:files),newest)
+        return files.isEmpty ? nil : (Contents(title:title,files:files,dates:dates),newest)
     }
     /// The games with saves, the one played last first.
     static func titles(in saves: URL) -> [String] {
@@ -232,8 +241,8 @@ enum SaveFiles {
             try data.write(to:file)
             guard let handle = FileHandle(forWritingAtPath:file.path) else { throw Problem("Could not write the save. Nothing was changed.") }
             try handle.synchronize(); try handle.close()
-            // When the game wrote it, not when it was put here.
-            try? fm.setAttributes([.modificationDate:info.saved],ofItemAtPath:file.path)
+            // When the game wrote this one, not when it was put here: the engine tells the game this date.
+            try? fm.setAttributes([.modificationDate:contents.dates?[(path as NSString).deletingLastPathComponent] ?? info.saved],ofItemAtPath:file.path)
         }
         let there = fm.fileExists(atPath:place.path)
         if there { try fm.moveItem(at:place,to:old) }

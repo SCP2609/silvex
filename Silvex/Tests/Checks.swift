@@ -1187,6 +1187,10 @@ import Foundation
         try save(mine,"SARC0001~f3a9",3,"mine, older"); try save(mine,"SARC0001~f3a9",12,"mine"); try save(mine,"SARC0001~f3a9",13,"cut off",whole:false)
         try save(mine,"Player~333d",2,"me")
         try Data("private".utf8).write(to:mine.appendingPathComponent("7952987A/settings.ini"))
+        // Each save was written at a time of its own.
+        func written(_ root: URL,_ name: String,_ version: Int) throws -> TimeInterval { (try fm.attributesOfItem(atPath:root.appendingPathComponent("7952987A/saves/\(set)/\(name)/v\(version)/manifest").path)[.modificationDate] as! Date).timeIntervalSince1970 }
+        try fm.setAttributes([.modificationDate:Date(timeIntervalSince1970:1_700_000_000)],ofItemAtPath:mine.appendingPathComponent("7952987A/saves/\(set)/SARC0001~f3a9/v12/manifest").path)
+        try fm.setAttributes([.modificationDate:Date(timeIntervalSince1970:1_700_090_000)],ofItemAtPath:mine.appendingPathComponent("7952987A/saves/\(set)/Player~333d/v2/manifest").path)
         // The newest whole version of each, and nothing else.
         let now = try SaveFiles.read("7952987A",in:mine)!
         holds(now.contents.files.count == 6 && now.contents.files.keys.contains("\(set)/SARC0001~f3a9/v12/0") && SaveFiles.count(now.contents.files) == 2)
@@ -1201,6 +1205,9 @@ import Foundation
         try SaveFiles.use(sent,in:theirs,folder:kept,keptName:"Before switching")
         try holds(SaveFiles.read("7952987A",in:theirs)?.contents == now.contents && text(theirs,"SARC0007~aaaa") == nil)
         try holds(abs(SaveFiles.read("7952987A",in:theirs)!.saved.timeIntervalSince(now.saved)) < 2)
+        // The game lists saves by date, so each keeps its own.
+        let slot = try written(theirs,"SARC0001~f3a9",12), player = try written(theirs,"Player~333d",2)
+        precondition(abs(slot-1_700_000_000) < 1 && abs(player-1_700_090_000) < 1,"dates of the saves: \(slot) \(player)")
         // Their own are kept, and one click brings them back.
         let before = SaveFiles.list(kept)
         holds(before.count == 1 && before[0].info.origin == .replaced && before[0].info.saves == 2)
