@@ -5,12 +5,13 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum Page: String, CaseIterable {
-    case play = "Play", graphics = "Graphics", controls = "Controls", shaders = "Shaders", setup = "Setup"
+    case play = "Play", graphics = "Graphics", controls = "Controls", mods = "Mods", shaders = "Shaders", setup = "Setup"
     var icon: String {
         switch self {
         case .play: return "play.fill"
         case .graphics: return "display"
         case .controls: return "gamecontroller.fill"
+        case .mods: return "puzzlepiece.extension.fill"
         case .shaders: return "square.3.layers.3d.top.filled"
         case .setup: return "gearshape.fill"
         }
@@ -188,6 +189,9 @@ enum Session {
     @Published var spaceChosen = Set<String>()
     @Published var spaceNote = ""
     @Published var clearing = false
+    @Published var mods = ModLibrary()
+    @Published var modNote = ""
+    @Published var update = SelfUpdate.State.idle
     /// What a friend's code replaced, until the player changes something else.
     @Published private var beforeShared: (game:UUID?,automatic:Bool,old:SharedSetup,new:SharedSetup)?
     var canTune: Bool { game?.supportsTuning == true }
@@ -272,6 +276,98 @@ enum Session {
         library.graphics = last.old.graphics
         library.options.steadiness = last.old.steadiness
         if last.automatic { library.automatic = true }
+    }
+
+    // MARK: Mods
+
+    private func changeMods(_ work: (inout ModLibrary) throws -> Void) {
+        guard !locked, !isPreview else { return }
+        do { try work(&mods) } catch { problem = error.localizedDescription }
+    }
+    func pickMod() {
+        guard !locked else { return }
+        let panel = NSOpenPanel()
+        panel.title = tr("Add a Mod")
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = true
+        if panel.runModal() == .OK { addMods(panel.urls) }
+    }
+    func addMods(_ urls: [URL]) {
+        guard !locked, !isPreview, modernEngine, !urls.isEmpty else { return }
+        page = .mods
+        modNote = ""
+        busy = "Adding the mod…"
+        var next = mods
+        DispatchQueue.global(qos:.userInitiated).async {
+            var names = [String](), failed: String?
+            for url in urls {
+                let before = next
+                do { names += try next.add(url) } catch { next = before; failed = error.localizedDescription }
+            }
+            DispatchQueue.main.async {
+                self.busy = ""
+                self.mods = next
+                if !names.isEmpty { self.modNote = "Added \(names.joined(separator:", "))." }
+                if let failed { self.problem = failed }
+            }
+        }
+    }
+    func setMod(_ mod: Mod,_ enabled: Bool) { changeMods { try $0.set(mod.id,enabled:enabled) } }
+    func setMods(_ on: Bool) { changeMods { try $0.turn(on) } }
+    func removeMod(_ mod: Mod) {
+        guard !locked, confirm("Remove \(mod.name)?","Its settings go too. You can add it again from your download.",button:"Remove") else { return }
+        modNote = ""
+        changeMods { try $0.remove(mod.id) }
+    }
+    func openModSettings(_ mod: Mod) {
+        guard !isPreview, let name = mod.settings.first else { return }
+        NSWorkspace.shared.open([mods.folder(mod).appendingPathComponent(name)],withApplicationAt:URL(fileURLWithPath:"/System/Applications/TextEdit.app"),configuration:NSWorkspace.OpenConfiguration())
+    }
+    func showMods() {
+        guard !isPreview else { return }
+        NSWorkspace.shared.open(FileManager.default.fileExists(atPath:mods.on.path) ? mods.on : mods.root)
+    }
+    /// What the next game loads.
+    var activeMods: URL? { modernEngine && game?.linked != true ? mods.active : nil }
+
+    // MARK: Updates
+
+    /// The only place where Silvex itself goes online, and only after a click.
+    func checkForUpdate() {
+        guard !isPreview else { return }
+        switch update { case .checking, .loading, .installing: return; default: break }
+        page = .setup
+        update = .checking
+        Task { @MainActor in
+            do {
+                let found = try await SelfUpdate.check(current:SelfUpdate.version)
+                update = found.map { .found($0) } ?? .current
+            } catch { update = .failed(error.localizedDescription) }
+        }
+    }
+    func installUpdate(_ release: Release) {
+        guard !locked, !isPreview, case .found = update else { return }
+        guard confirm("Install Silvex \(release.version)?","Silvex downloads it from GitHub, checks it, then opens again. Your games, saves, mods and settings stay.",button:"Install") else { return }
+        update = .loading(release,0)
+        busy = "Installing the update…"
+        let app = Bundle.main.bundleURL
+        Task { @MainActor in
+            let folder = FileManager.default.temporaryDirectory.appendingPathComponent("Silvex update " + UUID().uuidString,isDirectory:true)
+            defer { try? FileManager.default.removeItem(at:folder) }
+            do {
+                try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                let image = try await SelfUpdate.download(release,into:folder) { part in
+                    DispatchQueue.main.async { if case .loading = self.update { self.update = .loading(release,part) } }
+                }
+                update = .installing(release)
+                try await Task.detached { try SelfUpdate.install(image,over:app,version:release.version) }.value
+                busy = ""
+                SelfUpdate.restart(app)
+            } catch {
+                busy = ""
+                update = .failed(error.localizedDescription)
+            }
+        }
     }
 
     // MARK: Free up space
@@ -966,7 +1062,7 @@ enum Session {
         }
         if !check, !asked, askAboutApps(approved) { return }
         do {
-            let job = try Job.make(library,check:check)
+            let job = try Job.make(library,check:check,mods:activeMods)
             if !check, let game, !game.linked {
                 let file = try GameFile.inspect(URL(fileURLWithPath:game.path))
                 if approved == file { approvedFiles[game.id] = file; confirmed.insert(game.id) }
@@ -996,7 +1092,8 @@ enum Session {
                 recovery = false
                 if backupGame == nil { library.beginProfile(); beginTracking() }
             }
-            if !check { logPlay(); startSteady() }
+            if !check { logPlay(); startSteady(); mods.beginGame() }
+            let withMods = !check && activeMods != nil
             busy = check ? "Checking setup…" : "Engine running"
             if backupGame != nil { busy = "Backing up saves…" }
             sample = nil
@@ -1020,6 +1117,7 @@ enum Session {
                     try Session.run(job,output:{ line in
                         guard !check else { return }
                         self.log.add(line)
+                        if withMods, line.contains("mods: ") { DispatchQueue.main.async { self.mods.heard(line) } }
                         if let step = ShaderLoad.ahead(line) { DispatchQueue.main.async { self.receive(ahead:step) } }
                     },queue:{ tick in
                         DispatchQueue.main.async { self.receive(tick) }
@@ -1031,6 +1129,7 @@ enum Session {
                 }
                 DispatchQueue.main.async {
                     let started = self.tracking
+                    if !check { self.mods.endGame() }
                     if started { self.endTracking() }
                     self.busy = ""
                     self.sample = nil
@@ -1059,7 +1158,7 @@ enum Session {
                         self.verified = false
                         self.status = "Check your setup"
                         self.problemLog = Report.text(error.localizedDescription,lines:(error as? Problem)?.lines ?? [],game:self.game?.path)
-                        self.problem = error.localizedDescription
+                        self.problem = error.localizedDescription + (withMods ? "\n\nMods were on. Turn them off in Mods and play again, to see whether one of them is the cause." : "")
                     }
                 }
             }

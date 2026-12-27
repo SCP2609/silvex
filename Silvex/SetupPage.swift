@@ -71,9 +71,7 @@ struct SetupPage: View {
                 Button(tr("Choose…")) { store.openSpace() }
             }.disabled(store.locked)
             Heading("About","info.circle.fill")
-            entry("Silvex \(Dashboard.version)","Build \(Dashboard.build). New versions are listed on GitHub.") {
-                Button(tr("See Releases")) { Links.open(Links.releases) }
-            }
+            UpdateRow(store:store)
             entry("Setup guide","Requirements, game compatibility and troubleshooting.") {
                 Button(tr("Run Setup Again")) { store.openGuide() }.disabled(store.locked)
                 Button(tr("Open Guide")) { Links.open(Links.guide) }
@@ -127,6 +125,42 @@ private struct EngineSteps: View {
         Heading("Your game","externaldrive.fill")
             .onAppear { store.checkSteps() }
             .onReceive(clock) { _ in store.checkSteps() }
+    }
+}
+
+/// This version, and the way to the next one. Silvex asks GitHub only when the player clicks.
+struct UpdateRow: View {
+    @ObservedObject var store:Store
+    private var detail:String {
+        switch store.update {
+        case .idle: return "Build \(Dashboard.build). Silvex goes online only when you click."
+        case .checking: return "Asking GitHub…"
+        case .current: return "You have the newest version."
+        case .found(let r): return "Silvex \(r.version) is out. The download is \(ByteCountFormatter.string(fromByteCount:r.size,countStyle:.file))."
+        case .loading(let r,let part): return "Downloading Silvex \(r.version): \(Int(part*100))%"
+        case .installing(let r): return "Installing Silvex \(r.version). It opens again by itself."
+        case .failed(let why): return why
+        }
+    }
+    var body:some View {
+        VStack(alignment:.leading,spacing:0) {
+            Row(title:"Silvex \(Dashboard.version)",detail:detail) {
+                switch store.update {
+                case .checking, .loading, .installing: ProgressView().controlSize(.small)
+                case .found(let r):
+                    Button(tr("Release Page")) { Links.open(Links.releases) }.glassButton()
+                    Button(tr("Install Update")) { store.installUpdate(r) }.glassButton(blue:true).disabled(store.locked)
+                default:
+                    Button(tr("Release Page")) { Links.open(Links.releases) }.glassButton()
+                    Button(tr("Check for Updates")) { store.checkForUpdate() }.glassButton()
+                }
+            }
+            if case .found(let r) = store.update, !r.notes.isEmpty {
+                ScrollView { Text(verbatim:r.notes).font(.system(size:12)).foregroundStyle(Color.soft).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading) }
+                    .frame(maxHeight:180).padding(.vertical,12)
+                Hairline().opacity(0.7)
+            }
+        }
     }
 }
 

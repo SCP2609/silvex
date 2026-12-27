@@ -18,6 +18,7 @@ struct Dashboard: View {
                 case .play: HomePage(store:store)
                 case .graphics: GraphicsPanel(store:store)
                 case .controls: ControlsPage(store:store)
+                case .mods: ModsPage(store:store)
                 case .shaders: ShaderDashboard(store:store)
                 case .setup:
                     if store.installing { SetupLiveView(store:store) } else { SetupPage(store:store) }

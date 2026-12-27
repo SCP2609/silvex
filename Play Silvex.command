@@ -14,6 +14,10 @@ next=0
 base=$stack_base
 export PATH="/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:$PATH"
 
+# Steam Link shows the controller of a phone, TV or handheld as an Xbox 360 pad made by Steam. SDL, which reads the pads,
+# leaves that one out unless it is told not to.
+export SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD=1
+
 fail() { print -ru2 -- "$*"; exit 1; }
 
 controls() {
@@ -338,6 +342,13 @@ preset_next() {
        else unset WINMAC_FSR4; print 'FSR 4 is not installed, so MetalFX upscales.'; fi ;;
     *) fail 'Invalid upscaler option.' ;;
   esac
+  # Plugins the player added in Silvex, loaded from their own folder. Nothing goes into the game's folder.
+  unset WINMAC_MODS WINMAC_MODS_DIR
+  if [[ -n "${SILVEX_MODS:-}" ]]; then
+    [[ "$SILVEX_MODS" == /* && -d "$SILVEX_MODS" ]] || fail 'The mods folder is missing. Open Mods in Silvex.'
+    export WINMAC_MODS_DIR="Z:${SILVEX_MODS//\//\\}"
+    print 'Mods on.'
+  fi
   # Keyboard and controller are one player.
   export WINMAC_ONE_PAD=1
   # Which buttons the game draws: auto follows the device used last. Without this the engine always draws keys.

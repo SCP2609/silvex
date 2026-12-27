@@ -32,7 +32,7 @@ import Combine
         setupPanel = panel
         panel.orderFrontRegardless()
     }
-    @objc private func openReleases() { Links.open(Links.releases) }
+    @objc private func checkForUpdate() { store.checkForUpdate() }
     @objc private func openHelp() { Links.open(Links.help) }
     @objc private func openCoffee() { Links.open(Links.coffee) }
     @objc private func didMinimize(_ notification: Notification) {
@@ -226,7 +226,7 @@ import Combine
         let menu = NSMenu()
         let appMenu = NSMenu()
         appMenu.addItem(withTitle:tr("About Silvex"),action:#selector(NSApplication.orderFrontStandardAboutPanel(_:)),keyEquivalent:"")
-        appMenu.addItem(withTitle:tr("See Releases…"),action:#selector(openReleases),keyEquivalent:"").target = self
+        appMenu.addItem(withTitle:tr("Check for Updates…"),action:#selector(checkForUpdate),keyEquivalent:"").target = self
         appMenu.addItem(withTitle:tr("Get Help on Telegram…"),action:#selector(openHelp),keyEquivalent:"").target = self
         appMenu.addItem(withTitle:tr("Buy Me a Coffee…"),action:#selector(openCoffee),keyEquivalent:"").target = self
         appMenu.addItem(.separator())

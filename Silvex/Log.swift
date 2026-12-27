@@ -247,7 +247,7 @@ extension Store {
     func logPlay() {
         guard !isPreview else { return }
         log.begin("Game",facts:facts + [(library.automatic ? "Automatic: " : "Graphics: ") + library.graphics.summary,
-                                        "Full screen \(library.options.fullscreen == true ? "on" : "off"), \(cache?.files ?? 0) shaders saved" + (library.oldEngine == nil ? "" : ", saves of an earlier engine folder")],game:game?.path)
+                                        "Full screen \(library.options.fullscreen == true ? "on" : "off"), \(cache?.files ?? 0) shaders saved" + (library.oldEngine == nil ? "" : ", saves of an earlier engine folder")] + (activeMods == nil ? [] : ["Mods: " + mods.mods.filter(\.enabled).map { $0.name + ($0.version.map { " " + $0 } ?? "") }.joined(separator:", ")]),game:game?.path)
     }
     func logSetup() {
         guard !isPreview else { return }

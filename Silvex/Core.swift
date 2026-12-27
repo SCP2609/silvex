@@ -225,7 +225,7 @@ struct Job {
         guard attrs.isRegularFile == true, (attrs.fileSize ?? Int.max) < 1_048_576 else { throw Problem("Invalid launcher file.") }
         return SHA256.hash(data: try Data(contentsOf: url)).map { String(format:"%02x",$0) }.joined()
     }
-    static func make(_ library: Library, check: Bool, bundle: URL = resources) throws -> Job {
+    static func make(_ library: Library, check: Bool, bundle: URL = resources, mods: URL? = nil) throws -> Job {
         let fm = FileManager.default
         let game = library.current
         var env = library.options.environment
@@ -268,6 +268,7 @@ struct Job {
         guard let game else { throw Problem("Add a game first.") }
         env["SILVEX_SAVED_ID"] = "1"
         env["SILVEX_SHADER_STATUS"] = "1"
+        env["SILVEX_MODS"] = mods?.path
         if library.graphics.lightWorld == true { env["SILVEX_LIGHT_WORLD"] = "1" }
         env["SILVEX_PRESENT_HZ"] = String(library.graphics.pacing)
         if library.hidesScene != true { env["SILVEX_PICTURE"] = Library.scene.path }
