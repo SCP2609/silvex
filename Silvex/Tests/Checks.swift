@@ -1278,7 +1278,7 @@ import Foundation
         try holds(SelfUpdate.digest(image).count == 64)
         print("PASS · updates: only a newer, checked download of this project, and the app is replaced whole")
     }
-    static func airTests() throws {
+    @MainActor static func airTests() throws {
         let easy = Graphics.easy
         defer { Graphics.easy = easy }
         Graphics.easy = true
@@ -1298,6 +1298,12 @@ import Foundation
         var forty = Graphics.forty
         precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && fast.environment["WINMAC_FG_TARGET"] == nil)
         forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
+        // It is one of the choices on a MacBook Air M5, in place of the largest picture, and is recognised again.
+        let store = Store(preview:true)
+        holds(store.picks == [6,7,8,10,40]); store.pick(40)
+        holds(store.library.graphics == .forty && store.picked == 40 && !store.library.automatic)
+        store.pick(8); holds(store.picked == 8); store.pick(0); holds(store.picked == 0)
+        Graphics.easy = false; holds(store.picks == [6,7,8,10,9]); Graphics.easy = true
         var run = Benchmark()
         for n in 0...60 { run.record(Sample(real:12,total:60,duration:1,time:Double(n),gpuTime:60,delay:80),settled:true,constrained:false,pressure:n == 30 ? 2 : 0) }
         let report = RunReport(run,profile:fast)!

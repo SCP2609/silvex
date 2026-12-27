@@ -221,6 +221,17 @@ extension Store {
         if !managed && !needsEngine && !supportsTiming { result.presentHz = nil }
         return result
     }
+    /// The choices beside Automatic, and what the keys 1 to 5 pick. A MacBook Air M5 has Steady 40 where others have the
+    /// largest picture, which is for chips with a fan. 40 stands for that set: it is no preset of its own.
+    var picks:[Int] { Graphics.easy && modernEngine && canTune ? Preset.visible.dropLast().map(\.id) + [40] : Preset.visible.map(\.id) }
+    var picked:Int? {
+        if library.automatic { return 0 }
+        return picks.first { library.graphics == ($0 == 40 ? .forty : profile(.find($0))) }
+    }
+    func pick(_ id:Int) {
+        guard !locked else { return }
+        if id == 0 { library.automatic = true } else if id == 40 { library.graphics = .forty } else { chooseProfile(.find(id)) }
+    }
     func chooseProfile(_ preset:Preset) {
         guard !locked else { return }
         library.graphics = profile(preset)

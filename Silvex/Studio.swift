@@ -94,7 +94,7 @@ struct GraphicsPanel: View {
     @ViewBuilder private var air:some View {
         if Graphics.easy && store.modernEngine {
             let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true), forty = Graphics.forty
-            Row(title:"MacBook Air M5",detail:now == forty ? "Holds 40 frames a second on screen, and stays cooler than 60" : now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Three sets made for a Mac without a fan") {
+            Row(title:"MacBook Air M5",detail:now == forty ? "Aims at 40 frames a second on screen, with fewer pictures to make than 60" : now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Three sets made for a Mac without a fan") {
                 GlassPicker(choices:[(0,"Steady 40"),(1,"Performance"),(2,"Quality")],selected:Binding<Int?>(get:{ now == forty ? 0 : now == fast ? 1 : now == fine ? 2 : nil },set:{ store.library.graphics = $0 == 0 ? .forty : .air(fine:$0 == 2) }),height:26)
             }.disabled(store.locked || !store.canTune).padding(.top,8)
         }

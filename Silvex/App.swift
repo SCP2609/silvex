@@ -203,9 +203,9 @@ import Combine
             guard let self, event.window == self.window, NSApp.modalWindow == nil,
                   self.store.page == .play, self.store.guide == nil, !self.store.locked,
                   event.modifierFlags.intersection([.command,.option,.control,.shift]).isEmpty,
-                  let digit = Int(event.charactersIgnoringModifiers ?? ""), (0...Preset.visible.count).contains(digit),
+                  let digit = Int(event.charactersIgnoringModifiers ?? ""), (0...self.store.picks.count).contains(digit),
                   self.store.game?.supportsTuning != false else { return event }
-            if digit == 0 { self.store.library.automatic = true } else { self.store.chooseProfile(Preset.visible[digit-1]) }
+            self.store.pick(digit == 0 ? 0 : self.store.picks[digit-1])
             return nil
         }
         if store.isPreview, args.count > 3 {

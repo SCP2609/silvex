@@ -369,6 +369,12 @@ preset_next() {
   export WINMAC_METALFX_FG_FILL="${WINMAC_METALFX_FG_FILL:-1}"
   # A set number of frames on screen, whatever is rendered.
   case "${WINMAC_FG_TARGET:-}" in ''|40) ;; *) fail 'Invalid number of frames.' ;; esac
+  # Steady 40 is for a warm MacBook Air, where the processor holds each frame back: 120 ms of work beside 50 ms of graphics.
+  # Four of the game's busiest loops wait more politely (only where its code is the known one), and the threads a frame waits
+  # for stay on the fast cores. Both are WinMac's, off there by default. Not in the other sets, so that they can be compared.
+  if [[ "${WINMAC_FG_TARGET:-}" == 40 ]]; then
+    export WINMAC_HOT_CODE="${WINMAC_HOT_CODE:-1}" WINMAC_METAL_THREAD_PRIORITY="${WINMAC_METAL_THREAD_PRIORITY:-1}"
+  fi
   # Text and the map stay whole in the frames 3x and 4x make.
   export WINMAC_FG_TEXT="${WINMAC_FG_TEXT:-1}"
   # The game is an app of its own, with Silvex's icon. macOS turns Game Mode on for it in full screen.

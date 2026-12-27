@@ -6792,15 +6792,15 @@ Steady 40
 안정 40
 40 estables
 
-Holds 40 frames a second on screen, and stays cooler than 60
-屏幕保持每秒 40 帧，比 60 帧更凉
-Держит 40 кадров в секунду на экране и греется меньше, чем при 60
-يحافظ على 40 إطارًا في الثانية على الشاشة، ويبقى أبرد من 60
-Garde 40 images par seconde à l’écran, et chauffe moins qu’à 60
-स्क्रीन पर 40 फ़्रेम प्रति सेकंड रखता है और 60 से ठंडा रहता है
-画面を毎秒 40 フレームに保ち、60 より熱くなりません
-화면을 초당 40프레임으로 유지하고 60보다 덜 뜨겁습니다
-Mantiene 40 fotogramas por segundo en pantalla y se calienta menos que con 60
+Aims at 40 frames a second on screen, with fewer pictures to make than 60
+目标是屏幕每秒 40 帧，需要生成的画面比 60 帧少
+Стремится к 40 кадрам в секунду на экране: создавать нужно меньше картинок, чем для 60
+يستهدف 40 إطارًا في الثانية على الشاشة، بصور أقل لإنشائها من 60
+Vise 40 images par seconde à l’écran, avec moins d’images à créer que pour 60
+स्क्रीन पर 40 फ़्रेम प्रति सेकंड का लक्ष्य, 60 से कम चित्र बनाने पड़ते हैं
+画面で毎秒 40 フレームを目指します。60 より作る画像が少なくて済みます
+화면에서 초당 40프레임을 목표로 하며, 60보다 만들 그림이 적습니다
+Apunta a 40 fotogramas por segundo en pantalla, con menos imágenes que crear que para 60
 
 Three sets made for a Mac without a fan
 为无风扇 Mac 准备的三套设置

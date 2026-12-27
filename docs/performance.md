@@ -32,9 +32,11 @@ Engine 1.3-15. It starts from WinMac 0.1.19, which among other things keeps one 
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
 
-**Steady 40.** `WINMAC_FG_TARGET=40` makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. It does not make the game itself faster, and controls still follow the rendered frames.
+**Steady 40.** `WINMAC_FG_TARGET=40` makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. Steady 40 also sets two of WinMac's switches for Macs where the processor is the limit, `WINMAC_HOT_CODE=1` and `WINMAC_METAL_THREAD_PRIORITY=1`. Their effect on a MacBook Air has not been measured. It does not make the game itself much faster, and controls still follow the rendered frames.
 
 **Text stays whole.** Made frames move the picture with the world, which tore letters and the map when they could not be taken apart from it. In the engine's own test with letters over a moving picture, 100 % of their pixels were wrong before and none now, on Metal 3 and Metal 4.
+
+**One session, measured.** Quality 1080 with 4x on the MacBook Air M5, open world, minutes 4 to 6 on engine 1.3-15: 8.8 to 9.5 rendered FPS, 48 to 52 on screen, at macOS's thermal pressure level 2. A rendered frame took about 120 ms, and the graphics chip worked for about 50 of them. So the processor and the heat are the limit there. A session on engine 1.3-14 with the same settings gave 8 to 10. Steady 40 has not been measured.
 
 We also wrote a frame maker of our own and compared it with the engine's on a made-up scene. The engine's was better on the world, by 38.5 dB against 37.5 dB, so it stays. Ours was much better on text (25 to 36 dB against 7 to 15 dB), so that part went in.
 

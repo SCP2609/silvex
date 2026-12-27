@@ -51,7 +51,7 @@ struct HomePage: View {
     private var picture:some View {
         let config = store.library.graphics
         return column(store.library.automatic ? "Graphics, chosen for this Mac" : "Graphics") {
-            Text(tr:config.base.name).font(.system(size:20,weight:.semibold)).lineLimit(1)
+            Text(tr:config == .forty ? "Steady 40" : config.base.name).font(.system(size:20,weight:.semibold)).lineLimit(1)
             Text(tr:"\(config.render) to \(config.output.name)" + (config.fg ? ", \(config.frames)x frames" : ", no made frames")).font(.system(size:12)).monospacedDigit().foregroundStyle(Color.soft).lineLimit(1)
             Button(tr("Adjust")) { store.page = .graphics }.buttonStyle(.plain).font(.system(size:12,weight:.semibold)).foregroundStyle(Color.accentBlue)
         }
@@ -181,18 +181,14 @@ struct StopButton:View {
 /// Automatic, or one of the presets by hand.
 struct ModePicker:View {
     @ObservedObject var store:Store
-    private var selected:Int? {
-        if store.library.automatic { return 0 }
-        return Preset.visible.first { store.library.graphics == store.profile($0) }?.id
-    }
     var body:some View {
-        HStack(spacing:12) {
-            GlassPicker(choices:[(0,"Automatic")] + Preset.visible.map { ($0.id,$0.name) },
+        let selected = store.picked
+        return HStack(spacing:12) {
+            GlassPicker(choices:[(0,"Automatic")] + store.picks.map { ($0,$0 == 40 ? "Steady 40" : Preset.find($0).name) },
                         selected:Binding(get:{ selected },set:{ id in
-                            guard let id else { return }
-                            if id == 0 { store.library.automatic = true } else { store.chooseProfile(.find(id)) }
+                            if let id { store.pick(id) }
                         }),height:36,size:14,
-                        hint:{ $0 == 0 ? "Silvex picks what suits this Mac. Press 0." : "\(Preset.find($0).hint) Press \(Preset.find($0).position)." })
+                        hint:{ $0 == 40 ? "Aims at 40 frames a second on screen, with fewer pictures to make than 60" : $0 == 0 ? "Silvex picks what suits this Mac. Press 0." : "\(Preset.find($0).hint) Press \(Preset.find($0).position)." })
                 .disabled(store.locked || store.game?.supportsTuning == false)
             if selected == nil { Text(tr:"Your own").font(.system(size:13,weight:.medium)).foregroundStyle(Color.accentBlue) }
         }
