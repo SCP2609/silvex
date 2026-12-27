@@ -411,7 +411,7 @@ enum Hardware {
               let name = String(data: data, encoding: .utf8) else { return "Mac" }
         return name.trimmingCharacters(in: .controlCharacters).components(separatedBy: " (")[0]
     }()
-    static let fanless = model.contains("MacBook Air")
+    static var fanless = model.contains("MacBook Air")
     static func ram() -> Double? {
         var stats = vm_statistics64()
         var count = mach_msg_type_number_t(MemoryLayout.size(ofValue: stats)/MemoryLayout<integer_t>.stride)

@@ -22,7 +22,7 @@ enum FrameMethod: String, Codable, CaseIterable {
         }
     }
     /// Silvex's own methods need the GPU of an M5 or newer. Others always use MetalFX.
-    static let own = MTLCreateSystemDefaultDevice()?.supportsFamily(.apple10) == true
+    static var own = MTLCreateSystemDefaultDevice()?.supportsFamily(.apple10) == true
 }
 
 struct Graphics: Codable, Equatable {

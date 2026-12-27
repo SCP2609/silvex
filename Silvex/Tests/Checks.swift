@@ -7,6 +7,8 @@ import Foundation
         do { try work(); fatalError("Invalid input was accepted") } catch { }
     }
     @MainActor static func main() throws {
+        // The same Mac everywhere, a MacBook Air M5, wherever the tests run.
+        Hardware.fanless = true; FrameMethod.own = true; Graphics.easy = true; Graphics.rays = true
         let fm = FileManager.default
         let base = URL(fileURLWithPath:CommandLine.arguments[1]).resolvingSymlinksInPath()
         try installTests(base)
