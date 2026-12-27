@@ -456,7 +456,7 @@ check_source() {
     current) ;;
     earlier)
       # From the shader cache patch on, an earlier source still plays. Before it, some Macs stop at a black screen.
-      (( stack_was >= 3 || stack_was == 1 )) || fail 'Update the engine in Setup before playing. For a manual install, see docs/manual-setup.md.'
+      (( stack_was >= 3 || stack_was == 1 )) || fail 'Update the engine in Setup before playing.'
       print 'This engine has the patches of an earlier Silvex. It still plays. Update it in Setup for steadier frames.' ;;
     legacy)
       [[ "${SILVEX_FULLSCREEN:-0}" != 1 ]] ||
@@ -465,11 +465,11 @@ check_source() {
     partial)
       # The keyboard patch alone was enough for the first release, and its builds still play.
       if (( $#stack_missing == 6 )); then
-        print 'Only the keyboard patch is applied. It plays. The other patches are in docs/manual-setup.md.'
+        print 'Only the keyboard patch is applied. It plays. For the rest, open Silvex and update the engine in Setup.'
         return 0
       fi
-      fail "Not all patches are applied. Still missing, in this order: $stack_missing. See docs/manual-setup.md." ;;
-    stock) fail 'The engine has no Silvex patches yet. Apply them in the order in docs/manual-setup.md.' ;;
+      fail "Not all patches are applied. Still missing, in this order: $stack_missing. Open Silvex and update the engine in Setup." ;;
+    stock) fail 'The engine has no Silvex patches yet. Open Silvex and update the engine in Setup.' ;;
     error) fail 'Could not read the engine source. Check that its Git folder is complete.' ;;
     *) fail 'The engine source differs from the patches in this release. Undo your edits or use a separate checkout.' ;;
   esac

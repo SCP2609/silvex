@@ -30,7 +30,7 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.4
 
 Engine 1.3-19. This is Silvex's own engine, open source, built on an earlier project that [NOTICE](../NOTICE) credits. Among other things it keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. **None of this has been measured in a game yet.**
 
-**Quick response.** Until now 3x and 4x made their frames between two real ones. That needs the later one to be done first, and it then waited until the made ones were shown. `WINMAC_FG_AHEAD=1` shows a real frame at once and predicts the pictures after it from its own motion, until the next real one is done. In the engine's own present, with 100 ms from frame to frame and next to no graphics work, a real frame went to the screen 43 ms after the title handed it over before, and 2 to 3 ms now. The time the game itself needs for a frame stays, and it is most of the delay on a warm MacBook Air.
+**Quick response.** Until now 3x and 4x made their frames between two real ones. That needs the later one to be done first, and it then waited until the made ones were shown. It now shows a real frame at once and predicts the pictures after it from its own motion, until the next real one is done. In the engine's own present, with 100 ms from frame to frame and next to no graphics work, a real frame went to the screen 43 ms after the title handed it over before, and 2 to 3 ms now. The time the game itself needs for a frame stays, and it is most of the delay on a warm MacBook Air.
 
 What it costs is certainty. On a made-up scene with known pictures, half a frame ahead: 32 dB against the true picture, where holding the last frame gave 23 dB. Frames between two real ones came to 39 dB there. A made picture takes 0.8 ms of graphics time at 1080p on a MacBook Air M5. The effect in the game has not been measured. The session log now has the time from the game to the screen for every minute.
 
@@ -42,7 +42,7 @@ It is now on with every 4x set, not only Steady 40. In a 9-minute session with i
 
 **Measured by macOS.** `metalperftrace collect --last 20m` reads the times at which frames of the last minutes really reached the screen. For a session with Steady 40 on engine 1.3-17 it had 39.4 a second over all, but 52 while the Mac was cool and 40 once it was warm: one more picture was made whenever none was waiting. Without Quick response the count now follows the time that really passed.
 
-**Steady 40.** `WINMAC_FG_TARGET=40` makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. Steady 40 also sets two of WinMac's switches for Macs where the processor is the limit, `WINMAC_HOT_CODE=1` and `WINMAC_METAL_THREAD_PRIORITY=1`. Their effect on a MacBook Air has not been measured. It does not make the game itself much faster, and controls still follow the rendered frames.
+**Steady 40.** The engine makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. Steady 40 also sets two of the engine's switches for Macs where the processor is the limit. Their effect on a MacBook Air has not been measured. It does not make the game itself much faster, and controls still follow the rendered frames.
 
 **Text stays whole.** Made frames move the picture with the world, which tore letters and the map when they could not be taken apart from it. In the engine's own test with letters over a moving picture, 100 % of their pixels were wrong before and none now, on Metal 3 and Metal 4.
 
@@ -158,13 +158,13 @@ Every picture has a time to appear, and a thread waits for it. While the game ra
 
 With the screen locked or the window covered nothing paces the display thread. It drew up to 400 pictures a second for nobody. It now stays near the refresh rate.
 
-These did not help, and are left at WinMac's defaults: smaller texture and buffer heaps, giving back idle memory, leaving out the largest texture level, and running the game's background threads later. Memory stayed at about 11 GB with each of them.
+These did not help, and are left as they were: smaller texture and buffer heaps, giving back idle memory, leaving out the largest texture level, and running the game's background threads later. Memory stayed at about 11 GB with each of them.
 
 Every preset was also played for about 85 seconds in version 1.2, into the same story scene, with the display locked. Rendered FPS near the end: Native 40 16, Quality 1080 13 to 14, Detail 1080 at 3x 12 (36 shown). None of them stopped. 4x has not been measured. All presets use `RAYS=0`. `SILVEX_RAYS=1` turns hardware rays on.
 
 ## Launch from Terminal
 
-The launcher sets every `WINMAC_*` value for a preset and checks it. Smooth 1080 is number 2:
+The launcher sets every engine value for a preset and checks it. Smooth 1080 is number 2:
 
 ```bash
 SILVEX_FULLSCREEN=1 "/Applications/Silvex.app/Contents/Resources/Play Silvex.command" 2 "/path/to/your game.exe"
@@ -204,7 +204,7 @@ SILVEX_RAYS=1 SILVEX_FULLSCREEN=1 SILVEX_SCALE=66 SILVEX_SHARP=58 SILVEX_FG=1 SI
 
 In the game's own settings, gamma 30 is the original brightness, and 8x anisotropic filtering keeps roads crisp at almost no cost. Silvex does not change either.
 
-WinMac keeps the choices of its F10 menu in `settings.ini`, next to your saves. A choice made there wins over Silvex. Set it to Default to give it back.
+The engine keeps the choices of its F10 menu in `settings.ini`, next to your saves. A choice made there wins over Silvex. Set it to Default to give it back.
 
 ## Measure
 
