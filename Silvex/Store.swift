@@ -42,12 +42,17 @@ enum Report {
         if has(line,"agree.*license|license.*agree|xcodebuild -license") { return "Apple's developer tools are waiting for their license. Open Terminal, run “sudo xcodebuild -license”, then try again." }
         return nil
     }
+    /// What the engine tells about itself while all is well: memory, frames shown, settings in use. It was shown as the reason
+    /// a game had stopped when it happened to come last, and explained nothing.
+    static func isNews(_ line: String) -> Bool {
+        has(line,#"^(winmac_metal|engine_metal|metal_archive|msync)\b"#) && !isError(line)
+    }
     /// The last line is what the script says itself. During setup an earlier error often says what caused it.
     static func reason(_ last: String, lines: [String], setup: Bool, code: Int32) -> String {
         if let clear = known(last) { return clear }
         let recent = setup ? Array(lines.suffix(60)) : []
         if let clear = recent.suffix(8).reversed().lazy.compactMap(known).first { return clear }
-        let own = last.isEmpty ? "The engine exited with code \(code). Check your installation."
+        let own = last.isEmpty ? setup ? "Setup stopped with code \(code) and gave no reason. Click Copy Details and send them in the Silvex group." : "The game stopped with code \(code), and the engine gave no reason. Click Copy Details and send them in the Silvex group."
             : Library.plain(last).replacingOccurrences(of:"^error: ",with:"",options:.regularExpression).replacingOccurrences(of:"run ./setup.sh again",with:"try again")
         guard let cause = recent.dropLast().last(where:{ isError($0) && $0 != last }) else { return own }
         return own + "\n\nThe log says: " + String(Library.plain(cause).prefix(300))
@@ -98,7 +103,7 @@ enum Session {
             if let step { load(step) }
             if text.contains("unhandled exception") { crashed = true }
             if let value = Sample.read(text) { sample(value) }
-            else if tick == nil && step == nil && !text.isEmpty && !log(text) {
+            else if tick == nil && step == nil && !text.isEmpty && !log(text) && !Report.isNews(Report.bare(text)) {
                 last = String(Report.bare(text).prefix(600))
             }
             // The end of the output, for “Copy Details”. Progress lines say nothing about a failure.

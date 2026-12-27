@@ -4272,15 +4272,15 @@ Le jeu s’est arrêté. Si cela se répète, choisissez Automatique dans Graphi
 게임이 예기치 않게 멈췄습니다. 계속되면 그래픽에서 ‘자동’을 고른 뒤 설정을 하나씩 바꾸세요.
 El juego se detuvo de forma inesperada. Si se repite, elige Automático en Gráficos y cambia los ajustes de uno en uno.
 
-The engine exited with code {1}. Check your installation.
-引擎已退出，代码 {1}。请检查安装。
-Движок завершился с кодом {1}. Проверьте установку.
-توقف المحرّك بالرمز {1}. افحص التثبيت.
-Le moteur s’est arrêté avec le code {1}. Vérifiez l’installation.
-इंजन कोड {1} के साथ बंद हुआ। इंस्टॉलेशन जाँचें।
-エンジンがコード {1} で終了しました。インストールを確認してください。
-엔진이 코드 {1}(으)로 종료되었습니다. 설치를 확인하세요.
-El motor terminó con el código {1}. Revisa la instalación.
+The game stopped with code {1}, and the engine gave no reason. Click Copy Details and send them in the Silvex group.
+游戏以代码 {1} 停止，引擎未给出原因。请点击“拷贝详细信息”并发送到 Silvex 群组。
+Игра остановилась с кодом {1}, движок не назвал причину. Скопируйте подробности и отправьте их в группу Silvex.
+توقفت اللعبة بالرمز {1} ولم يذكر المحرك سببًا. انسخ التفاصيل وأرسلها في مجموعة Silvex.
+Le jeu s’est arrêté avec le code {1}, sans raison donnée par le moteur. Copiez les détails et envoyez-les dans le groupe Silvex.
+गेम कोड {1} के साथ रुक गया और इंजन ने कोई वजह नहीं बताई। विवरण कॉपी करके Silvex ग्रुप में भेजें।
+ゲームがコード {1} で停止し、エンジンは理由を示しませんでした。詳細をコピーして Silvex グループに送ってください。
+게임이 코드 {1}(으)로 중지되었고 엔진이 이유를 알리지 않았습니다. 세부 정보를 복사해 Silvex 그룹에 보내 주세요.
+El juego se detuvo con el código {1} y el motor no dio ningún motivo. Copia los detalles y envíalos al grupo de Silvex.
 
 There is more than one game here. Open the folder of the one you want and select its main .exe.
 这里有多个游戏。请打开你想要的游戏文件夹并选择主 .exe。
@@ -7291,3 +7291,13 @@ Esc से माउस दिखता है, क्लिक करने प
 Esc でマウスを表示し、クリックでゲームに戻ります。Fn F10 でゲーム内設定が開きます。
 Esc는 마우스를 보여 주고, 클릭하면 게임으로 돌아갑니다. Fn F10은 게임 안 설정을 엽니다.
 Esc muestra el ratón y un clic vuelve al juego. Fn F10 abre los ajustes dentro del juego.
+
+Setup stopped with code {1} and gave no reason. Click Copy Details and send them in the Silvex group.
+设置以代码 {1} 停止，未给出原因。请点击“拷贝详细信息”并发送到 Silvex 群组。
+Установка остановилась с кодом {1} без объяснения. Скопируйте подробности и отправьте их в группу Silvex.
+توقف الإعداد بالرمز {1} دون ذكر سبب. انسخ التفاصيل وأرسلها في مجموعة Silvex.
+L’installation s’est arrêtée avec le code {1}, sans raison donnée. Copiez les détails et envoyez-les dans le groupe Silvex.
+सेटअप कोड {1} के साथ रुक गया और कोई वजह नहीं बताई। विवरण कॉपी करके Silvex ग्रुप में भेजें।
+設定がコード {1} で停止し、理由は示されませんでした。詳細をコピーして Silvex グループに送ってください。
+설정이 코드 {1}(으)로 중지되었고 이유가 없습니다. 세부 정보를 복사해 Silvex 그룹에 보내 주세요.
+La configuración se detuvo con el código {1} sin dar ningún motivo. Copia los detalles y envíalos al grupo de Silvex.

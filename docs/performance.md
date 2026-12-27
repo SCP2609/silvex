@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-16. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-17. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -28,7 +28,7 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.4
 
 ## What changed in 2.4
 
-Engine 1.3-16. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+Engine 1.3-17. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
 

@@ -21,6 +21,7 @@ import Foundation
         try airTests()
         try sweepTests(base)
         steadyTests()
+        try newsTests(base)
         try modTests(base)
         try updateTests(base)
         try pcProgramTests(base)
@@ -1141,6 +1142,21 @@ import Foundation
         print("PASS · steady play: starts light without a fan, one step at a time, gives back, never above the player's own")
     }
     static func holds(_ fine: Bool,line: Int = #line) { precondition(fine,"line \(line)") }
+    static func newsTests(_ base: URL) throws {
+        // A memory line of the engine once stood there as the reason a game had stopped.
+        for line in ["winmac_metal: memory at periodic: device 5.7 GiB allocated of 25.0 GiB working set; residency set 3.4 GiB in 93 allocations",
+                     "winmac_metal: display line: 600 frames shown, 4 left out","winmac_metal: alias pool heaps 1 (0.48 GiB)","msync: up and running."] { holds(Report.isNews(line)) }
+        for line in ["winmac_metal: present command buffer failed: code 8","wineserver crashed, please enable coredumps","Rosetta is missing.","winmac_metal: fatal: no device"] { holds(!Report.isNews(line)) }
+        let script = base.appendingPathComponent("stops.sh")
+        func stopped(_ text: String) throws -> String {
+            try Data(text.utf8).write(to:script)
+            do { try Session.run(Job(script:script,arguments:[],environment:[:]),sample:{ _ in }); return "" } catch { return error.localizedDescription }
+        }
+        let memory = "print 'winmac_metal: memory at periodic: device 5.7 GiB allocated of 25.0 GiB working set'\n"
+        try holds(stopped(memory + "exit 3").hasPrefix("The game stopped with code 3"))
+        try holds(stopped("print 'Rosetta is missing.'\n" + memory + "exit 1") == "Rosetta is missing.")
+        print("PASS · the engine's news about memory and frames is never shown as the reason a game stopped")
+    }
     static func modTests(_ base: URL) throws {
         let fm = FileManager.default, root = base.appendingPathComponent("mod test"), down = root.appendingPathComponent("downloads")
         try fm.createDirectory(at:down,withIntermediateDirectories:true)
