@@ -2,6 +2,19 @@
 
 Some antivirus scanners show a warning for the Silvex disk image. We looked into it, and we believe it is a false alarm. This page explains what sets it off, what we checked, and what we could not confirm.
 
+## Version 2.4.1
+
+Scanned on 28 December 2026: **2 of 43 scanners show a warning** for `Silvex.dmg`. [See the current result](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d).
+
+| Scanner | What it says |
+| --- | --- |
+| Avira | TR/W64.Agent |
+| WithSecure | Trojan.TR/W64.Agent |
+
+This version leaves out one file that set off warnings in 2.4.0 (see below). At least one more file must set off Avira and WithSecure, and we have not found it yet.
+
+Twenty other scanners ran out of time and gave no answer, Avast and AVG among them. So we do not know yet if those two still warn.
+
 ## Version 2.4.0
 
 Scanned on 28 December 2026: **4 of 60 scanners show a warning** for `Silvex.dmg`. [See the current result](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66).
@@ -15,11 +28,11 @@ Scanned on 28 December 2026: **4 of 60 scanners show a warning** for `Silvex.dmg
 
 These are broad names, not a specific known virus. "Win64" and "W64" point to Windows code, and the Engine is full of it. The file checks further down were done for version 2.0, not repeated for 2.4.0.
 
-**What set them off.** On 28 December 2026 we scanned the Engine in smaller and smaller groups, down to single files. `fsutil.exe` alone [gets 4 of 70](https://www.virustotal.com/gui/file/c524bdecf33c679309f9811b976a646223ce17769d81db2f6f8e989111957be9), with the same names from Avast, Avira and WithSecure as the disk image.
+**One file that sets them off.** On 28 December 2026 we scanned the Engine in smaller and smaller groups, down to single files. `fsutil.exe` alone [gets 4 of 70](https://www.virustotal.com/gui/file/c524bdecf33c679309f9811b976a646223ce17769d81db2f6f8e989111957be9), with the same names from Avast, Avira and WithSecure as the disk image.
 
 It is a small tool that comes with Wine. Its source is 137 lines, and all it does is make a hard link, which is a second name for a file. We found no network code, no password access and nothing hidden in it, so we believe this is a false alarm. Only the antivirus companies can confirm that.
 
-Nothing in Silvex uses this tool, so version 2.4.1 leaves it out. We did not change any file to make it look different to scanners.
+Nothing in Silvex uses this tool, so version 2.4.1 leaves it out. It was not the only cause: Avira and WithSecure still warn about 2.4.1. We did not change any file to make it look different to scanners.
 
 Our own game loader (`winmac.exe`) got 0 of 66, and our Metal bridge (`winmac_metal.dll`) got 0 of 64. We did not scan every other file in the Engine by itself. In groups of files, a few other scanners showed a warning that they do not show for the disk image.
 
@@ -67,6 +80,12 @@ Download Silvex only from the [releases page](https://github.com/zidhuship/silve
 
 ```bash
 shasum -a 256 ~/Downloads/Silvex.dmg
+```
+
+For Silvex 2.4.1 it should show:
+
+```
+a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d
 ```
 
 For Silvex 2.4.0 it should show:
