@@ -5,12 +5,12 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/button-download.svg" width="306" alt="Download Silvex 2.4.0"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.4.0"></a>
 </p>
 
 <p align="center">
 <a href="https://buymeacoffee.com/zidhuxd"><img src="docs/button-coffee.png" width="143" alt="Buy me a coffee"></a>
-<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="docs/button-help.svg" width="150" alt="Get help on Telegram"></a>
+<a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="docs/get-help.svg" width="150" alt="Get help on Telegram"></a>
 </p>
 
 <p align="center"><img src="docs/play-page.png" width="480" alt="The Play page with a game selected and Automatic graphics"></p>
