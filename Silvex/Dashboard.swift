@@ -40,6 +40,7 @@ struct Dashboard: View {
         .onReceive(clock) { _ in store.refresh() }
         .sheet(isPresented:Binding(get:{!store.openApps.isEmpty},set:{ if !$0 { store.closeApps(.cancel) } })) { OpenAppsPanel(store:store).interactiveDismissDisabled(store.quitting) }
         .sheet(isPresented:Binding(get:{!store.earlier.isEmpty},set:{ if !$0, !store.earlier.isEmpty { store.keepEarlier() } })) { EarlierPanel(store:store).interactiveDismissDisabled() }
+        .sheet(isPresented:$store.spaceOpen) { SpacePanel(store:store).interactiveDismissDisabled(store.clearing) }
         .alert("Silvex",isPresented:Binding(get:{store.problem != nil},set:{if !$0 { store.problem=nil }})) {
             if let log = store.problemLog { Button(tr("Copy Details")) { store.copy(log) } }
             Button(tr("OK"),role:.cancel) {}

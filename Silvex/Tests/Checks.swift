@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import CryptoKit
 import Foundation
 
 @main struct Checks {
@@ -9,8 +10,17 @@ import Foundation
         let fm = FileManager.default
         let base = URL(fileURLWithPath:CommandLine.arguments[1]).resolvingSymlinksInPath()
         try installTests(base)
+        try shareTests()
+        try spaceTests(base)
+        try logTests(base)
         try progressTests(base)
         try performanceTests(base)
+        longSessionTests()
+        try rayTests()
+        try shortCodeTests()
+        try sweepTests(base)
+        steadyTests()
+        try pcProgramTests(base)
         let files = base.appendingPathComponent("Two Words")
         let backend = base.appendingPathComponent("engine")
         var managedLibrary = Library()
@@ -172,6 +182,9 @@ import Foundation
             precondition(job.environment["WINMAC_METAL_CACHE"] == nil)
         }
         precondition(ShaderLoad.read("SILVEX_PREPARING 5633 8228") == ShaderLoad(made:5633,of:8228) && ShaderLoad.read("SILVEX_PREPARING 1 1")!.done)
+        precondition(ShaderLoad.ahead("/a: b/shaders.rpf: 84 of 2697 pipelines to make (3%), 3 s; 84 Metal states resolved") == ShaderLoad(made:84,of:2697))
+        precondition(ShaderLoad.ahead("Metal pipelines: all 2697 recent pipelines already cached")?.done == true)
+        precondition(ShaderLoad.ahead("Indexing recent shader pack pipelines...") == nil && ShaderLoad.ahead("x: 9 of 3 pipelines to make (1%)") == nil)
         for bad in ["SILVEX_PREPARING 2 1","SILVEX_PREPARING -1 4","SILVEX_PREPARING 1","SILVEX_PREPARING 0 0","PREPARING 1 2"] { precondition(ShaderLoad.read(bad) == nil) }
         lib.waitForShaders = false
         let noPanel = try Job.make(lib,check:false,bundle:kit)
@@ -363,6 +376,16 @@ import Foundation
         precondition(warm.custom && warm.frames == 2 && warm.resolvedRate(fanless:true) == 20)
         warm.generate(4)
         precondition(warm.multiplier == nil && warm.frames == 4)
+        var hot = Graphics.refined(.find(6)); hot.generate(2)
+        guard hot.pacing == 0, hot.frames == 2, !hot.tooHot, hot.resolvedRate(fanless:true) == 20 else { fatalError("Frame generation keeps a limit that overheats") }
+        hot.presentHz = 40
+        guard hot.tooHot else { fatalError("No warning about a limit that overheats") }
+        hot.generate(4)
+        guard hot.pacing == 0, hot.resolvedRate(fanless:true) == 15 else { fatalError("4x keeps a limit that overheats") }
+        hot.presentHz = 15; hot.generate(4); hot.generate(2)
+        guard hot.pacing == 15 else { fatalError("A limit the Mac holds was taken away") }
+        hot = .refined(.find(6)); hot.generate(1)
+        guard hot.pacing == 40, !hot.tooHot else { fatalError("Native 40 lost its limit") }
         Graphics.easy = false
         var paced = Graphics(preset:7)
         precondition(paced.frames == 2 && paced.pacing == 0 && paced.environment["SILVEX_FG_MULTIPLIER"] == "2")
@@ -396,6 +419,40 @@ import Foundation
         try fm.removeItem(at:saves.appendingPathComponent("link"))
         let copy = try SaveCopy.automatic(autosave,root:base)!
         precondition(fm.contentsEqual(atPath:save.path,andPath:copy.appendingPathComponent("slot 01/example.sav").path))
+        // Unchanged saves need no second copy, changed ones get it, and more than ten are fine.
+        precondition(try! SaveCopy.automatic(autosave,root:base)!.lastPathComponent == copy.lastPathComponent)
+        let copies = copy.deletingLastPathComponent(), firstSave = try Data(contentsOf:save)
+        for n in 0..<12 { try fm.createDirectory(at:copies.appendingPathComponent("Silvex 2001-01-\(n)"),withIntermediateDirectories:false) }
+        try Data("changed".utf8).write(to:save)
+        let changedCopy = try SaveCopy.automatic(autosave,root:base)!
+        precondition(changedCopy.lastPathComponent != copy.lastPathComponent && fm.contentsEqual(atPath:save.path,andPath:changedCopy.appendingPathComponent("slot 01/example.sav").path))
+        // A copy that fails leaves nothing behind.
+        let shut = saves.appendingPathComponent("slot 01/shut.sav")
+        try Data("x".utf8).write(to:shut)
+        try fm.setAttributes([.posixPermissions:0],ofItemAtPath:shut.path)
+        let before = try fm.contentsOfDirectory(atPath:copies.path).sorted()
+        reject { _ = try SaveCopy.automatic(autosave,root:base) }
+        precondition(try! fm.contentsOfDirectory(atPath:copies.path).sorted() == before)
+        try fm.removeItem(at:shut)
+        try firstSave.write(to:save)
+        // Stop ends a program, what it started, and one that will not listen.
+        precondition(Running.family(of:5,in:[5:1,6:5,7:6,8:5,9:1]) == [7,8,6,5] && Running.family(of:0,in:[2:0]).isEmpty)
+        for script in ["sleep 60 & wait","trap '' TERM; while :; do sleep 1; done"] {
+            let stubborn = Process()
+            stubborn.executableURL = URL(fileURLWithPath:"/bin/sh")
+            stubborn.arguments = ["-c",script]
+            try stubborn.run()
+            usleep(300_000)
+            let all = Running.family(of:stubborn.processIdentifier,in:Running.parents())
+            precondition(all.count == 2)
+            Running.begin(stubborn.processIdentifier)
+            Running.stop(under:base)
+            stubborn.waitUntilExit()
+            Running.end()
+            usleep(100_000)
+            precondition(kill(all[0],0) != 0)
+        }
+        print("PASS · unchanged, many and failed backups, stopping a program that hangs")
         autosave.saves = base.path
         reject { _ = try SaveCopy.automatic(autosave,root:base) }
         // A game without saves, or with a folder that is gone, still plays.
@@ -788,7 +845,7 @@ import Foundation
         for block in text.components(separatedBy:"\n\n") {
             let lines = block.split(separator:"\n").filter { !$0.hasPrefix("#") }.map(String.init)
             if lines.isEmpty { continue }
-            precondition(lines.count == Language.allCases.count,"Six lines each: \(lines[0])")
+            precondition(lines.count == Language.allCases.count,"\(Language.allCases.count) lines each: \(lines[0])")
             precondition(seen.insert(lines[0]).inserted,"Twice: \(lines[0])")
             for line in lines { precondition(Phrases.found(in:line).sorted() == Phrases.found(in:lines[0]).sorted(),"Marks differ: \(line)") }
         }
@@ -800,10 +857,20 @@ import Foundation
         precondition(say("Compiling shaders · 40% · 12 left",.chinese) == "正在编译着色器 · 40% · 剩余 12")
         precondition(say("Remove Water from Silvex?",.french) == "Retirer Water de Silvex ?")
         precondition(say("1 h 5 min",.russian) == "1 ч 5 мин")
+        precondition(say("1 h 5 min",.japanese) == "1 時間 5 分" && say("1 h 5 min",.korean) == "1시간 5분" && say("Step 2 of 4",.spanish) == "Paso 2 de 4")
+        // A text left in English would say it is translated when it is not.
+        for language in [Language.japanese,.korean] {
+            let left = phrases.exact.values.filter { $0[0].count > 12 && $0[language.index] == $0[0] }.map { $0[0] }
+            precondition(left.isEmpty,"\(language): \(left)")
+        }
+        // The options added in 2.2, as the Graphics page shows them.
+        for text in ["Ray tracing","Hardware ray tracing","Sharp ray tracing","Use These","Motion blur","Darker while aiming"] {
+            for language in Language.allCases { precondition(say(text,language) != nil,"\(text): \(language)") }
+        }
         precondition(say("Something new",.arabic) == nil)
         precondition(say("864 × 480 to 1080p, 2x frames",.arabic)?.contains("\u{2066}864 × 480\u{2069}") == true)
         precondition(Language.current == .english && tr("Play") == "Play")
-        print("PASS · six languages, every text complete, names and numbers kept")
+        print("PASS · nine languages, every text complete, names and numbers kept")
     }
     @MainActor static func guideTests() throws {
         var library = Library()
@@ -846,6 +913,327 @@ import Foundation
         }
         let moved = try fm.contentsOfDirectory(atPath:trash.path).sorted(); precondition(moved == ["Last scene.jpg","Library.json","MetalCache"])
         print("PASS · a reinstall asks once, and starting fresh never touches saves, backups or the engine")
+    }
+    static func spaceTests(_ base: URL) throws {
+        let fm = FileManager.default, root = base.resolvingSymlinksInPath().appendingPathComponent("Space"), now = Date()
+        func put(_ path: String,_ age: Double = 0) throws {
+            let file = root.appendingPathComponent(path)
+            try fm.createDirectory(at:file.deletingLastPathComponent(),withIntermediateDirectories:true)
+            try Data(repeating:7,count:9000).write(to:file)
+            try fm.setAttributes([.modificationDate:now.addingTimeInterval(-age)],ofItemAtPath:file.path)
+        }
+        func there(_ path: String) -> Bool { fm.fileExists(atPath:root.appendingPathComponent(path).path) }
+        precondition(SpaceSaver.scan(root).isEmpty)
+        let safe = ["MetalCache/metal-cache-m4-v2-f1010-c0123456789abcdef-h1/pipelines.metallib","MetalCache/something else/a.bin","Saves/7952987A/one","Engines/WinMac-1.3/a","Library.json","Last scene.jpg"]
+        for path in safe { try put(path) }
+        try put("MetalCache/metal-cache-v2-f1010-c0123456789abcdef/pipelines.metallib",600) // Used together with the newest.
+        precondition(SpaceSaver.scan(root).isEmpty,"Nothing in use is offered")
+        try put("MetalCache/metal-cache-v1-f1010/pipelines.metallib",90000)
+        try put("Logs/one.txt"); try put("Logs/two.txt"); try put("Logs/keep.json")
+        for n in 1...5 { try put("Backups/Autosaves/A/Silvex 2026-12-0\(n)T00-00-00Z AAAAA/save") }
+        try put("Backups/Autosaves/B/Silvex 2026-12-01T00-00-00Z AAAAA/save")
+        try put("Backups/Before/save")
+        // A link is never followed and never offered.
+        let outside = base.appendingPathComponent("Outside"); try fm.createDirectory(at:outside,withIntermediateDirectories:true)
+        try Data(repeating:1,count:9000).write(to:outside.appendingPathComponent("mine.txt"))
+        try fm.createSymbolicLink(at:root.appendingPathComponent("Backups/Linked"),withDestinationURL:outside)
+        try fm.createSymbolicLink(at:root.appendingPathComponent("MetalCache/metal-cache-v1-f1009"),withDestinationURL:outside)
+        let found = SpaceSaver.scan(root)
+        precondition(found.map(\.id) == ["shaders","logs","autosaves","backup/Before"],"\(found.map(\.id))")
+        precondition(found[0].files.map(\.lastPathComponent) == ["metal-cache-v1-f1010"] && found[1].files.count == 2 && found[2].files.count == 2 && found.allSatisfy { $0.bytes >= 9000 })
+        precondition(found.map(\.trash) == [false,false,true,true])
+        // Only what was chosen goes, and backups only to the Trash.
+        var trashed = [String]()
+        let first = SpaceSaver.clear([found[0]],in:root,trash:{ _ in preconditionFailure("Shaders are not backups") })
+        precondition(first.gone >= 9000 && first.failed.isEmpty && !there("MetalCache/metal-cache-v1-f1010") && there("Logs/one.txt") && there("Backups/Before/save"))
+        let second = SpaceSaver.clear([found[2]],in:root,trash:{ trashed.append($0.lastPathComponent) })
+        precondition(second.failed.isEmpty && trashed.count == 2 && trashed.allSatisfy { $0.contains("-01T") || $0.contains("-02T") } && there("Backups/Autosaves/A/Silvex 2026-12-01T00-00-00Z AAAAA/save"))
+        // A backup that cannot go to the Trash stays, and the player is told.
+        let third = SpaceSaver.clear([found[3]],in:root,trash:{ _ in throw Problem("No Trash") })
+        precondition(third.gone == 0 && third.failed == ["Before"] && there("Backups/Before/save"))
+        // Something that is not on the list any more is left alone, whatever was asked.
+        let forged = SpaceItem(id:"logs",title:"Logs",detail:"",files:[root.appendingPathComponent("Saves")],bytes:1,trash:false)
+        precondition(SpaceSaver.clear([forged,found[0]],in:root).gone == 0)
+        _ = SpaceSaver.clear([found[1]],in:root)
+        precondition(!there("Logs/one.txt") && there("Logs/keep.json") && safe.allSatisfy(there) && fm.fileExists(atPath:outside.appendingPathComponent("mine.txt").path))
+        print("PASS · freeing space: only what is ticked, never saves, links or anything in use")
+    }
+    static func logTests(_ root: URL) throws {
+        let folder = root.appendingPathComponent("Logs")
+        let log = SessionLog(folder:folder)
+        precondition(log.isEmpty && log.report().isEmpty && log.short().isEmpty && log.recent().isEmpty)
+        func begin() { log.begin("Game",facts:["Silvex 2.1","Owner Test Person"],game:"/Users/tester/Downloads/G"+"TA.6.Copy/My Game/secret_title.exe",home:"/Users/tester",user:"tester",person:"Test Person") }
+        begin()
+        log.add("\u{1B}[2m2026-12-23T22:15:18.948397Z\u{1B}[0m \u{1B}[32m INFO\u{1B}[0m \u{1B}[2mwinmac_gpu::metal\u{1B}[0m opened Z:\\Users\\tester\\Downloads\\G"+"TA.6.Copy\\My Game\\data.rpf")
+        log.add(#"file "Z:\\Users\\tester\\Downloads\\G"#+#"TA.6.Copy\\My Game\\secret_title.exe" and /Users/tester/Library/x by tester, secret_title, WINMAC_GPU=1"#)
+        log.add("host prod.rock"+"stargames.com, Gra"+"nd The"+"ft Auto VI, G"+"TA VI, g"+"ta6, mail a.b@example.com, C:\\users\\tester\\x")
+        for n in 0..<5000 { log.add("2026-12-23T22:15:19.000000Z  WARN winmac_gpu::pager: buffer \(n) of \(n*3) MiB"); log.add("pace32 display frame=\(n)"); log.add("FPS_SAMPLE t=\(n)") }
+        for n in 0..<9000 { log.add("2026-12-23T22:15:20.000000Z  INFO message \(String(UnicodeScalar(UInt8(97 + n % 26))))\(String(UnicodeScalar(UInt8(97 + n / 26 % 26)))) \(String(repeating:"é",count:600))") }
+        for _ in 0..<130 { for _ in 0..<60 { log.add(Sample(real:8,total:48,duration:1,gap:200),note:"hot, GPU 60 %") } }
+        log.add("engine: unhandled exception 0x80000003")
+        let live = log.report()
+        precondition(live.contains("still running") && live.contains("22:15:18  INFO engine_gpu::metal opened <game folder>\\data.rpf"),live)
+        log.finish("Failed: The game stopped at /Users/tester/x")
+        log.add("too late")
+        log.flush()
+        let text = log.report()
+        for word in ["tester","Test Person","secret_title","rock"+"star","The"+"ft","G"+"TA","g"+"ta6","example.com","win"+"mac","WIN"+"MAC","pace32","FPS_SAMPLE","\u{1B}","too late"] {
+            precondition(!text.lowercased().contains(word.lowercased()),word)
+        }
+        precondition(text.contains("5000x 22:15:19  WARN") && text.contains("Failed: The game stopped at ~/x after") && text.contains("unhandled exception 0x80000003"))
+        precondition(text.contains("  8.0 rendered   48.0 shown  longest gap  200 ms  hot, GPU 60 %") && text.contains("(40 after the tenth left out)"))
+        precondition(text.utf8.count <= SessionLog.limit)
+        let short = log.short()
+        precondition(short.utf16.count <= SessionLog.message && short.hasPrefix("Game, ") && short.contains("Result: Failed") && short.hasSuffix(String(text.suffix(200))),short)
+        // The next start of Silvex still has it, and only ten stay.
+        precondition(SessionLog(folder:folder).report() == text && SessionLog(folder:folder).recent().last != nil)
+        for n in 10..<30 { try Data("old".utf8).write(to:folder.appendingPathComponent("2020-01-\(n).txt")) }
+        log.save(); log.flush()
+        let kept = try FileManager.default.contentsOfDirectory(atPath:folder.path)
+        precondition(kept.count == 10)
+        // A real session, when there is one to try it on.
+        if let path = ProcessInfo.processInfo.environment["SILVEX_TEST_LOG"], let exe = ProcessInfo.processInfo.environment["SILVEX_TEST_EXE"] {
+            let real = SessionLog(folder:root.appendingPathComponent("Real logs"))
+            real.begin("Game",facts:[],game:exe)
+            let lines = String(decoding:try Data(contentsOf:URL(fileURLWithPath:path)),as:UTF8.self).components(separatedBy:"\n"), clock = Date()
+            for line in lines { real.add(line); if let sample = Sample.read(line) { real.add(sample,note:"") } }
+            print("\(lines.count) lines in \(Date().timeIntervalSince(clock)) s, report \(real.report().utf8.count) bytes")
+            try Data(real.short().utf8).write(to:URL(fileURLWithPath:path + ".report"))
+        }
+        print("PASS · the log is short, private and kept")
+    }
+    static func pcProgramTests(_ root: URL) throws {
+        // A large x64 program with an import table, as a real one has it.
+        func program(_ libraries: [String]) -> Data {
+            var data = Data(count:0x1000)
+            func put(_ at: Int,_ value: Int,_ size: Int = 4) { for i in 0..<size { data[at+i] = UInt8((value >> (8*i)) & 255) } }
+            func put(_ at: Int,_ text: String) { data.replaceSubrange(at..<at+text.utf8.count,with:Data(text.utf8)) }
+            put(0,"MZ"); put(60,0x80); put(0x80,"PE"); put(0x84,0x8664,2); put(0x86,1,2); put(0x94,240,2); put(0x96,0x22,2)
+            put(0x98,0x20b,2); put(0x98+56,0x600_0000); put(0x98+120,0x2000)
+            let section = 0x98 + 240
+            put(section+8,0xC00); put(section+12,0x2000); put(section+16,0xC00); put(section+20,0x400)
+            for (i,name) in libraries.enumerated() { put(0x400+i*20+12,0x2400+i*40); put(0x800+i*40,name) }
+            return data
+        }
+        let folder = root.appendingPathComponent("PC program"), exe = folder.appendingPathComponent("Big.exe")
+        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+        for good in [["KERNEL32.dll","d3d12_xs.dll"],["d3d12_x.dll","USER32.dll"],[]] { try program(good).write(to:exe); _ = try GameFile.inspect(exe) }
+        for bad in [["KERNEL32.dll","D3D12.dll"],["user32.dll"],["GDI32.dll","WINTRUST.dll"]] {
+            try program(bad).write(to:exe)
+            do { _ = try GameFile.inspect(exe); fatalError("A PC program was accepted") } catch { precondition(error.localizedDescription.contains("program for Windows PCs")) }
+        }
+        // Picked by mistake, it still leads to the game beside it.
+        let game = folder.appendingPathComponent("Game"), main = game.appendingPathComponent("main.exe")
+        try FileManager.default.createDirectory(at:game,withIntermediateDirectories:true)
+        try program(["d3d12_xs.dll"]).write(to:main)
+        let found = try GameFile.choose(exe)
+        precondition(found.url.lastPathComponent == "main.exe")
+        print("PASS · a program for Windows PCs is refused, the game beside it found")
+    }
+    static func shareTests() throws {
+        var g = Graphics(preset:7,output:.full)
+        let plain = try SharedSetup.read(SharedSetup(graphics:g).code)
+        precondition(plain == SharedSetup(graphics:g))
+        g.scale = 50; g.sharpness = 0; g.generation = true; g.extraDetail = false; g.lightWorld = true; g.presentHz = 15; g.multiplier = 4
+        g.sharpScreen = false; g.water = 2; g.viewDistance = 35; g.traffic = 0; g.crowds = 150; g.method = .motion
+        g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
+        g.richPlants = true; g.richLight = false; g.fillScreen = false
+        g.rayTracing = true; g.motionBlur = false; g.aimShade = true
+        // A setting added later must get a letter here too.
+        precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
+        for mode in Steadiness.allCases.map(Optional.some) + [nil] {
+            let one = SharedSetup(graphics:g,steadiness:mode)
+            let bare = try SharedSetup.read(one.code)
+            precondition(bare == one)
+            let inMessage = try SharedSetup.read("try this:\n\(one.code.lowercased()). works great")
+            precondition(inMessage == one)
+        }
+        let code = SharedSetup(graphics:g,steadiness:.balanced).code
+        func fails(_ text: String,_ part: String) {
+            do { _ = try SharedSetup.read(text); preconditionFailure("Accepted: \(text)") } catch { precondition(error.localizedDescription.contains(part),"\(text): \(error.localizedDescription)") }
+        }
+        fails("","No Silvex code"); fails("hello SILVEX 2.0","No Silvex code")
+        for n in 9..<code.count { fails(String(code.prefix(n)),"not complete") }
+        fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
+        // Right check, wrong contents: from a later version, or made by hand.
+        func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D27","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
+        print("PASS · settings as a code: every setting, broken codes and codes from later versions")
+    }
+    static func steadyTests() {
+        let own = SteadyPlay.World(view:50,traffic:35,crowds:10)
+        func plan(_ mode: Steadiness = .balanced, fanless: Bool = true, fills: Bool = true, limit: Int? = 15) -> SteadyPlay {
+            SteadyPlay(mode:mode,own:own,limit:limit,fills:fills,fanless:fanless)
+        }
+        @discardableResult func feed(_ p: inout SteadyPlay,_ seconds: Int,_ real: Double,_ heat: ProcessInfo.ThermalState,free: Int? = 13,pressed: Bool = false) -> Int {
+            var writes = 0
+            for _ in 0..<seconds where p.read(.init(real:real,heat:heat,free:free,pressed:pressed)) { writes += 1 }
+            return writes
+        }
+        var p = plan()
+        precondition(p.file == "draw=0.35\ntraffic=0.15\ncrowd=0.10\nrate=12\nnote=Cool  Saver 1\n")
+        // Usual play on a warm Air: one new word for the counter, and no other change in ten minutes.
+        precondition(feed(&p,600,9.5,.fair) == 1 && p.level == 1 && p.note == "Warm  Saver 1")
+        // A real collapse: one step, and it stays there while speed goes up and down.
+        feed(&p,60,6,.fair)
+        precondition(p.level == 2 && p.made == nil && !p.file.contains("made=") && p.world == .init(view:25,traffic:5,crowds:5))
+        for _ in 0..<20 { feed(&p,20,9.5,.fair); feed(&p,20,6,.fair) }
+        precondition(p.level == 2)
+        feed(&p,200,9.5,.fair)
+        precondition(p.level == 2)
+        feed(&p,100,9.5,.fair)
+        precondition(p.level == 1)
+        feed(&p,2000,12,.nominal)
+        precondition(p.level == 1,"A Mac without a fan stays at level 1")
+        // Memory: on below 7 %, off above 10 %, whatever the speed.
+        feed(&p,30,12,.nominal,free:5)
+        precondition(p.memoryLow && p.level == 2 && p.note == "Memory low  Saver 2")
+        feed(&p,30,12,.nominal,free:9)
+        precondition(p.memoryLow)
+        feed(&p,1,12,.nominal,free:11)
+        precondition(!p.memoryLow)
+        p = plan(); feed(&p,30,12,.nominal,pressed:true)
+        precondition(p.memoryLow)
+        // With a fan nothing changes until it is needed, and all of it is given back.
+        p = plan(fanless:false,limit:30)
+        precondition(p.level == 0 && p.file == "note=Cool\n")
+        feed(&p,60,12,.serious)
+        precondition(p.level == 1 && p.rate == 12)
+        precondition(feed(&p,3000,12,.fair) == 1 && p.level == 1,"No going back and forth while warm")
+        feed(&p,300,12,.nominal)
+        precondition(p.level == 0 && p.rate == nil && p.made == nil)
+        // The limit and the made frames are only touched where 4x fills the screen. Off changes nothing at all.
+        p = plan(fills:false,limit:20)
+        precondition(p.rate == nil && p.made == nil && p.file.hasPrefix("draw=0.35"))
+        p = plan(.off)
+        precondition(p.file.isEmpty && feed(&p,100,3,.critical,free:1) == 0 && p.level == 0)
+        precondition(plan(.coolest).made == 4)
+        let low = SteadyPlay(mode:.balanced,own:.init(view:20,traffic:0,crowds:0),limit:10,fills:true,fanless:true)
+        precondition(low.world == .init(view:20,traffic:0,crowds:0) && low.rate == 10 && !low.file.contains("draw") && !low.file.contains("rate"))
+        precondition(plan().note.count <= 23 && p.note.count <= 23)
+        print("PASS · steady play: starts light without a fan, one step at a time, gives back, never above the player's own")
+    }
+    static func shortCodeTests() throws {
+        let easy = Graphics.easy, rays = Graphics.rays
+        defer { Graphics.easy = easy; Graphics.rays = rays }
+        Graphics.rays = true
+        for here in [true,false] {
+            Graphics.easy = here
+            // Every preset, and the two well-known sets, are six characters. So is one more change.
+            var usual = Preset.all.map { Graphics(preset:$0.id) }
+            for id in Preset.visible.map(\.id) {
+                var long = Graphics(preset:id); long.playLong(true); usual.append(long)
+                var sharp = Graphics(preset:id); sharp.traceSharp(); usual.append(sharp)
+                var one = Graphics(preset:id); one.scale = 60; usual.append(one)
+                one = Graphics(preset:id); one.rayTracing = true; usual.append(one)
+            }
+            for g in usual {
+                let code = SharedSetup(graphics:g).short
+                let back = try SharedSetup.find(code)
+                precondition(code.count == 6 && back == SharedSetup(graphics:g),"\(code) for \(g)")
+            }
+            // Any mix of settings comes back exactly, also typed in small letters with spaces or inside a message.
+            for n in 0..<4000 {
+                var g = Graphics(preset:Preset.all.randomElement()!.id,output:Output.allCases.randomElement()!)
+                func maybe<T>(_ value: T) -> T? { Int.random(in:0..<3) == 0 ? value : nil }
+                g.scale = maybe(.random(in:40...100)); g.sharpness = maybe(.random(in:0...100)); g.multiplier = maybe(.random(in:2...4)); g.water = maybe(.random(in:0...2))
+                g.viewDistance = maybe(.random(in:20...150)); g.traffic = maybe(.random(in:0...150)); g.crowds = maybe(.random(in:0...150))
+                g.presentHz = maybe(Graphics.rates.randomElement()!); g.method = maybe(FrameMethod.allCases.randomElement()!)
+                for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
+                             \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade] { g[keyPath:path] = maybe(Bool.random()) }
+                let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
+                let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"
+                let back = try SharedSetup.find(typed)
+                precondition(back == one,code)
+                // Another kind of Mac gets what the sender saw.
+                let seen = (g.frames,g.percent,g.sharpen,g.edges,g.light,g.glass)
+                Graphics.easy = !here
+                let there = try SharedSetup.find(code).graphics
+                precondition(there.frames == seen.0 && there.percent == seen.1 && there.sharpen == seen.2 && there.edges == seen.3 && there.light == seen.4 && there.glass == seen.5,code)
+                Graphics.easy = here
+            }
+        }
+        // A typing mistake is noticed nearly always, and the question before use shows the rest.
+        let letters = Array("0123456789ABCDEFGHJKMNPQRSTVWXYZ")
+        var g = Graphics(preset:7); g.scale = 55
+        let code = Array(SharedSetup(graphics:g).short)
+        var missed = 0, tried = 0
+        for i in code.indices { for letter in letters where letter != code[i] {
+            var wrong = code; wrong[i] = letter; tried += 1
+            if (try? SharedSetup.find(String(wrong))) != nil { missed += 1 }
+        } }
+        precondition(missed * 50 < tried,"\(missed) of \(tried) mistakes missed")
+        for text in ["","K7M","silvex settings please","Download the newest version","https://example.com/something/whatever"] {
+            do { _ = try SharedSetup.find(text); preconditionFailure("Accepted: \(text)") } catch { precondition(error.localizedDescription.contains("not a Silvex code")) }
+        }
+        // Codes from 2.0 still work.
+        let old = try SharedSetup.find("try " + SharedSetup(graphics:g).code)
+        precondition(old.graphics == g)
+        print("PASS · six-character codes: every setting comes back, on either kind of Mac. \(missed) of \(tried) single mistakes get through")
+    }
+    static func rayTests() throws {
+        let real = Graphics.rays
+        defer { Graphics.rays = real }
+        Graphics.rays = true
+        var g = Graphics(preset:7)
+        precondition(g.environment["SILVEX_RAYS"] == nil && !g.custom && g.environment["SILVEX_MOTION_BLUR"] == nil,"Off unless turned on")
+        g.traceSharp()
+        let env = g.environment
+        precondition(g.tracesSharp && g.custom && g.frames == 2 && g.render == "1264 × 720")
+        for (name,value) in ["RAYS":"1","SCALE":"66","SHARP":"58","FG":"1","FG_MULTIPLIER":"2","STEADY_EDGES":"1","SCREEN_BLUR":"0","HEAT_HAZE":"0","DARK_CORNERS":"0"] {
+            precondition(env["SILVEX_"+name] == value,name)
+        }
+        precondition(env["SILVEX_SMOOTH_LIGHT"] == nil && env["SILVEX_SMOOTH_GLASS"] == nil && g.lightWorld == true)
+        let copy = try SharedSetup.read(SharedSetup(graphics:g).code)
+        precondition(copy.graphics == g)
+        Graphics.rays = false
+        precondition(g.environment["SILVEX_RAYS"] == nil,"A code from a newer Mac does not turn it on where the GPU cannot")
+        let easy = Graphics.easy
+        defer { Graphics.easy = easy }
+        Graphics.easy = true
+        precondition(Graphics.refined(.find(7)).longSession && !Graphics.refined(.find(7),linked:true).longSession)
+        Graphics.easy = false
+        precondition(Graphics.refined(.find(7)) == Graphics(preset:7))
+        print("PASS · ray tracing: opt-in, its own picture, only where the GPU has it. A Mac without a fan starts light")
+    }
+    /// A helper that left its parent and runs from elsewhere is found by the folder it works in. Older ones are not touched.
+    static func sweepTests(_ root: URL) throws {
+        let folder = root.appendingPathComponent("Swept engine"), inside = folder.appendingPathComponent("drive_c")
+        try FileManager.default.createDirectory(at:inside,withIntermediateDirectories:true)
+        func helper() throws -> Process {
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath:"/bin/sleep"); task.arguments = ["30"]; task.currentDirectoryURL = inside
+            try task.run()
+            return task
+        }
+        let old = try helper()
+        usleep(1_100_000)
+        let start = Date()
+        let new = try helper()
+        usleep(200_000)
+        precondition(Set(Running.strays(under:folder,in:Running.parents())) == [old.processIdentifier,new.processIdentifier])
+        Running.sweep(since:start,under:folder,grace:0)
+        new.waitUntilExit()
+        precondition(old.isRunning)
+        old.terminate()
+        print("PASS · helpers a session leaves behind are ended, others are not")
+    }
+    static func longSessionTests() {
+        var g = Graphics(preset:7,output:.full)
+        precondition(!g.longSession && g.environment["WINMAC_METALFX_FG_FILL"] == nil)
+        g.playLong(true)
+        precondition(g.longSession && g.custom)
+        let env = g.environment
+        precondition(env["SILVEX_SCALE"] == "43" && env["SILVEX_DRAW"] == "35" && env["SILVEX_TRAFFIC"] == "15" && env["SILVEX_CROWD"] == "15")
+        precondition(env["SILVEX_STEADY_EDGES"] == nil && env["SILVEX_SMOOTH_LIGHT"] == nil && env["SILVEX_SMOOTH_GLASS"] == nil)
+        g.playLong(false)
+        precondition(g == Graphics(preset:7,output:.full))
+        g.generate(4); g.fillScreen = false
+        precondition(g.environment["WINMAC_METALFX_FG_FILL"] == "0" && !g.fills)
+        g.generate(2)
+        precondition(g.environment["WINMAC_METALFX_FG_FILL"] == nil)
+        print("PASS · long session and screen filling reach the engine, and go back")
     }
     @MainActor static func installTests(_ root: URL) throws {
         let home = root.appendingPathComponent("Test User")

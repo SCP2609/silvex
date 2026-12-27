@@ -61,7 +61,8 @@ percent 5
 step "Unpacking the engine"
 mkdir -p "$root"
 /bin/rm -f "$root/.silvex-ready"
-print -r -- "$facts[version]" > "$root/.silvex-prebuilt"
+# The version goes in at the end: an update that was interrupted is offered again.
+print -r -- unfinished > "$root/.silvex-prebuilt"
 # macOS already asked about Silvex, and this archive is sealed inside it and was checked above.
 # Through a pipe, tar does not put the app's download flag on each file, which would stop Wine.
 count=0 last=5
@@ -143,5 +144,6 @@ percent 97
 step "Checking the finished engine"
 touch "$root/.silvex-managed" "$root/.silvex-studio" "$root/.silvex-metal-ir" "$root/.silvex-timing" "$root/.silvex-audio" "$root/.silvex-smooth"
 WINMAC_ROOT="$root" /bin/zsh -f "$here/Play Silvex.command" --check-runtime
+print -r -- "$facts[version]" > "$root/.silvex-prebuilt"
 touch "$root/.silvex-ready"
 percent 100

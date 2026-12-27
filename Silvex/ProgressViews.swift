@@ -36,6 +36,7 @@ struct SetupLiveView: View {
         let s = store.setupProgress
         PageView(title:s.title,detail:s.detail) {
             Button(tr(store.showSetupPanel ? "Hide Small Window" : "Show Small Window")) { store.showSetupPanel.toggle() }.glassButton()
+            Button(tr("Stop")) { store.stop() }.glassButton().disabled(!store.stoppable)
             if store.autoPlay { Button(tr("Don't Open the Game")) { store.skipAutoPlay() }.glassButton() }
         } content: {
             HStack {

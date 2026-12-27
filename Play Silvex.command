@@ -106,7 +106,9 @@ preset() {
   if [[ "${SILVEX_DETAIL:-0}" == 1 ]]; then
     quality=cap; draw=0.70; skip=0
   fi
-  export WINMAC_SET=16gb WINMAC_CONSOLE=series-s WINMAC_GPU=metal RAYS=0
+  # Hardware ray tracing. Off unless the player turns it on: it takes more graphics time and memory, and shaders of its own.
+  [[ "${SILVEX_RAYS:-0}" == [01] ]] || fail 'Invalid ray tracing option.'
+  export WINMAC_SET=16gb WINMAC_CONSOLE=series-s WINMAC_GPU=metal RAYS="${SILVEX_RAYS:-0}"
   export WINMAC_KEYMAP=pc WINMAC_HOST_KEYS=1 WINMAC_KEYS='' WINMAC_INPUT_WATCH=0
   export WINMAC_OUTPUT="$output" WINMAC_OUTPUT_SIZE="$output" WINMAC_RENDER_SCALE="$scale"
   export WINMAC_GRAPHICS_PRESET="$quality" WINMAC_SKIP_PROBE_RESOLVE="$skip"
@@ -257,6 +259,11 @@ preset_next() {
   # The game's own screen effects, on as in the game.
   export WINMAC_DEPTH_OF_FIELD="${SILVEX_SCREEN_BLUR:-1}" WINMAC_HEAT_HAZE="${SILVEX_HEAT_HAZE:-1}"
   export WINMAC_VIGNETTE="${SILVEX_DARK_CORNERS:-1}" WINMAC_DARK_EDGES="${SILVEX_DARK_CORNERS:-1}"
+  # Blur in motion, and the darker picture while aiming. Off here: at a low rendered rate they smear and hide more than they show.
+  for name in MOTION_BLUR AIM_SHADE; do
+    value=SILVEX_$name; [[ "${(P)value:-0}" == [01] ]] || fail 'Invalid picture setting.'
+  done
+  export WINMAC_MOTION_BLUR="${SILVEX_MOTION_BLUR:-0}" WINMAC_AIM_VIGNETTE="${SILVEX_AIM_SHADE:-0}"
   # The game's own quality levels above Series S.
   case "${SILVEX_PLANTS:-0}" in
     0) unset WINMAC_TREE_QUALITY WINMAC_SEE_THROUGH_SHADOWS WINMAC_GRASS_SHADOWS WINMAC_IMPOSTER_QUALITY ;;
@@ -297,7 +304,9 @@ preset_next() {
     printf -v WINMAC_RENDER_SCALE '%d.%02d' $(( scale / 100 )) $(( scale % 100 ))
     export WINMAC_RENDER_SCALE
   fi
-  export WINMAC_SET=16gb WINMAC_CONSOLE=series-s WINMAC_GPU=metal RAYS=0 WINMAC_KEYMAP=pc WINMAC_KEYS="${SILVEX_TEST_KEYS:-}"
+  # Hardware ray tracing. Off unless the player turns it on: it takes more graphics time and memory, and shaders of its own.
+  [[ "${SILVEX_RAYS:-0}" == [01] ]] || fail 'Invalid ray tracing option.'
+  export WINMAC_SET=16gb WINMAC_CONSOLE=series-s WINMAC_GPU=metal RAYS="${SILVEX_RAYS:-0}" WINMAC_KEYMAP=pc WINMAC_KEYS="${SILVEX_TEST_KEYS:-}"
   export WINMAC_OUTPUT="$output" WINMAC_FIDELITYFX_METALFX=temporal
   export WINMAC_METALFX_FG=$(( fg > 1 )) WINMAC_FG_MULTIPLIER=$(( fg > 1 ? fg : 2 ))
   unset WINMAC_FRAME_RATE_START
@@ -327,12 +336,21 @@ preset_next() {
   export WINMAC_AUDIO_CUSHION_MS="$cushion"
   # The sound is mixed by its own real-time thread, not by whichever job thread is free: on a warm Mac those are slow.
   export WINMAC_MIXER_DIRECT="${WINMAC_MIXER_DIRECT:-1}"
+  # Less work for each frame: the lamps that get a new shadow follow the graphics time (3 at least, 12 as the game has
+  # it, and all of them while a frame takes under 28 ms), and two chores of the engine take less of the processor.
+  export WINMAC_LAMP_SHADOWS="${WINMAC_LAMP_SHADOWS:-3/33.3}" WINMAC_METAL_FAST_SLOTS="${WINMAC_METAL_FAST_SLOTS:-1}" WINMAC_METAL_SWEEP_SPREAD="${WINMAC_METAL_SWEEP_SPREAD:-1}"
+  # 3x and 4x show their frames from a thread of their own. A window has three pictures to draw into, so the engine
+  # stood still in every frame until the screen had shown an earlier one, and the graphics chip idled with it.
+  export WINMAC_METALFX_FG_LINE="${WINMAC_METALFX_FG_LINE:-1}"
+  # 4x makes as many frames as the screen still has room for, not always three. A warm Mac without a fan renders
+  # 8 to 12 frames a second, and the screen now stays near 60 there.
+  export WINMAC_METALFX_FG_FILL="${WINMAC_METALFX_FG_FILL:-1}"
   # The game is an app of its own, with Silvex's icon. macOS turns Game Mode on for it in full screen.
   export SILVEX_TITLE='Silvex Game' WINMAC_APP=1 WINMAC_APP_NAME='Silvex Game' SILVEX_GAME_MODE="${SILVEX_FULLSCREEN:-0}"
   if [[ -f "$here/Silvex.icns" ]]; then export WINMAC_APP_ICON="$here/Silvex.icns"; fi
   export WINMAC_SUPPORT_DIR="${WINMAC_SUPPORT_DIR:-$HOME/Library/Application Support/Silvex}"
   export WINMAC_SKIP_LAUNCHER_BUILD=1
-  print -r -- "$choice  output=$output  scale=$scale%  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water"
+  print -r -- "$choice  output=$output  scale=$scale%  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water  rays=$RAYS"
 }
 
 # Physical buttons of the pad to the game's, kept in one marked block of the engine's own controls file.
@@ -510,6 +528,8 @@ every_shader() {
   local cache=${WINMAC_METAL_CACHE:-} mark line loader skip rc=0 now=0 far=0
   [[ "$cache" == /* ]] || return 0
   mark="$cache/.every-shader-$(<"$engine/.silvex-prebuilt")" 2>/dev/null || return 0
+  # Ray tracing uses shaders of its own, so they are made once as well.
+  if [[ "${RAYS:-0}" == 1 ]]; then mark+=-rays; fi
   [[ ! -e "$mark" ]] || return 0
   # About 4 GB on a new installation, and the game needs room of its own.
   if (( ${SILVEX_FREE_KB:-$(/bin/df -k "$engine" | /usr/bin/awk 'END {print $4}')} < 8000000 )); then

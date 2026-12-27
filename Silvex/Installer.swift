@@ -82,8 +82,13 @@ struct GameFile: Equatable {
         guard imageSize >= 0x513_F308 else {
             throw Problem("\u{201C}\(url.lastPathComponent)\u{201D} is not the game itself. It may be a launcher or an installer, or a version of the game that Silvex does not support. Choose the large .exe that is in the same folder as the .rpf files.")
         }
+        // Asking for Windows' own graphics and windows, it is a program for a PC, however large it is.
+        let asks = imports(handle,header:offset)
+        if !asks.isDisjoint(with:["d3d12.dll","dxgi.dll","user32.dll","gdi32.dll"]), !asks.contains(where:{ $0.hasPrefix("d3d12_x") }) {
+            throw Problem("\u{201C}\(url.lastPathComponent)\u{201D} is a program for Windows PCs, not the game itself. Choose the large .exe that is in the same folder as the .rpf files.")
+        }
         let folder = url.deletingLastPathComponent()
-        let absent = missing(beside:url,imports:imports(handle,header:offset))
+        let absent = missing(beside:url,imports:asks)
         guard absent.isEmpty else { throw Problem(incomplete(absent.joined(separator:", "))) }
         let archive = folder.appendingPathComponent("appdata0.rpf")
         // A game with .rpf archives cannot start without this one.
@@ -367,6 +372,7 @@ extension Store {
             page = .setup
             busy = packed ? "Installing the engine…" : "Setting up the engine…"
             installing = true
+            logSetup()
             pendingGame = selected?.id
             autoPlay = play
             requirement = nil
@@ -386,6 +392,7 @@ extension Store {
             DispatchQueue.global(qos:.userInitiated).async {
                 let result = Result {
                     try Session.run(job,setup:true,output:{ line in
+                        self.log.add(line)
                         if line.hasPrefix("SX_ACTION "), let item = Requirement(rawValue:String(line.dropFirst(10))) {
                             DispatchQueue.main.async { self.requirement = item }
                         } else if let percent = Installer.percent(line) {
@@ -406,7 +413,11 @@ extension Store {
                     self.showSetupPanel = false
                     self.busy = ""
                     self.installing = false
+                    let stopped = self.stopping
+                    self.stopping = false
                     defer { self.autoPlay = false }
+                    if case .failure(let error) = result { self.log.finish(stopped ? "Stopped by the player" : "Failed: \(error.localizedDescription)") } else { self.log.finish("Engine ready") }
+                    self.showLog()
                     switch result {
                     case .failure(let error):
                         self.status = "Setup paused"
@@ -415,7 +426,7 @@ extension Store {
                         let log = Report.text(reason,lines:(error as? Problem)?.lines ?? [])
                         self.setupFailure = Failure(reason:error.localizedDescription,log:log)
                         self.checkSteps()
-                        if self.requirement == nil {
+                        if self.requirement == nil && !stopped {
                             if self.toolkit != nil { self.requirement = .toolkit }
                         }
                         self.problemLog = log

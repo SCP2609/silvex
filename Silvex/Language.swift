@@ -4,10 +4,16 @@ import SwiftUI
 /// The language of the launcher's own text. The code, the engine and its messages stay in English, and
 /// text is translated only when it is drawn, so no setting, file or check depends on the language.
 enum Language: String, CaseIterable {
-    case english = "en", chinese = "zh-Hans", russian = "ru", arabic = "ar", french = "fr", hindi = "hi"
+    case english = "en", chinese = "zh-Hans", russian = "ru", arabic = "ar", french = "fr", hindi = "hi", japanese = "ja", korean = "ko", spanish = "es"
     /// As its own speakers write it, so that they find it in any language.
-    var name: String { ["English","简体中文","Русский","العربية","Français","हिन्दी"][index] }
-    var englishName: String { ["English","Chinese","Russian","Arabic","French","Hindi"][index] }
+    var name: String { ["English","简体中文","Русский","العربية","Français","हिन्दी","日本語","한국어","Español"][index] }
+    var englishName: String { ["English","Chinese","Russian","Arabic","French","Hindi","Japanese","Korean","Spanish"][index] }
+    var greeting: String {
+        switch self {
+        case .english: "Hello"; case .chinese: "你好"; case .russian: "Привет"; case .arabic: "مرحبًا"; case .french: "Bonjour"
+        case .hindi: "नमस्ते"; case .japanese: "こんにちは"; case .korean: "안녕하세요"; case .spanish: "Hola"
+        }
+    }
     var index: Int { Self.allCases.firstIndex(of:self)! }
     var locale: Locale { Locale(identifier:rawValue) }
     /// Dates follow the Mac in English, as before.

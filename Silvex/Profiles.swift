@@ -57,6 +57,40 @@ struct Graphics: Codable, Equatable {
     // The game's own quality levels above Series S. Off unless turned on.
     var richPlants: Bool?
     var richLight: Bool?
+    // Hardware ray tracing in place of the engine's estimated light. Off unless turned on.
+    var rayTracing: Bool?
+    // Blur in motion, and the darker picture while aiming. Off unless turned on.
+    var motionBlur: Bool?
+    var aimShade: Bool?
+    /// The GPU has ray tracing hardware: M3 and newer.
+    static var rays = MTLCreateSystemDefaultDevice().map { $0.supportsRaytracing && $0.supportsFamily(.apple9) } ?? false
+    var traces: Bool { Self.rays && rayTracing == true }
+    /// The settings that go best with ray tracing: the largest render, two frames for each, and none of the fixes and
+    /// effects that soften the picture. Reported from an M5 MacBook Pro with 16 GB: 43 to 45 frames shown.
+    var tracesSharp: Bool { var best = self; best.traceSharp(); return traces && best == self }
+    mutating func traceSharp() {
+        rayTracing = true
+        scale = most; sharpness = 58
+        generate(2); presentHz = nil; method = nil
+        lightWorld = true; extraDetail = nil; viewDistance = nil; traffic = nil; crowds = nil
+        steadyEdges = true; smoothLight = false; smoothGlass = false
+        screenBlur = false; heatHaze = false; darkCorners = false
+        motionBlur = nil; aimShade = nil
+    }
+    // 4x makes a frame for every refresh of the screen. On unless turned off.
+    var fillScreen: Bool?
+    var fills: Bool { fg && frames == 4 && fillScreen != false }
+    /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
+    /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
+    var longSession: Bool {
+        percent == min(most,43) && viewPercent == 35 && trafficPercent == 15 && crowdPercent == 15 && !edges && !light && !glass
+    }
+    mutating func playLong(_ on:Bool) {
+        scale = on ? 43 : nil
+        viewDistance = on ? 35 : nil; traffic = on ? 15 : nil; crowds = on ? 15 : nil
+        if on { lightWorld = nil; extraDetail = nil }
+        steadyEdges = on ? false : nil; smoothLight = on ? false : nil; smoothGlass = on ? false : nil
+    }
     var making: FrameMethod { method ?? .flow }
     /// An M5 without a fan holds about 12 rendered frames once it is warm. Four frames shown for each look smoother there
     /// than two, and a limit of 15 fills a 60 Hz screen exactly and leaves the sound its time.
@@ -66,11 +100,14 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || rayTracing == true || motionBlur == true || aimShade == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
     var frames: Int { fg ? min(4,max(2, multiplier ?? usualFrames)) : 1 }
+    /// A limit above what a Mac without a fan holds with generated frames. It renders all it can, gets hot within minutes,
+    /// and macOS then takes most of its power away (measured: 13.7 W cool, 5.1 W hot).
+    var tooHot: Bool { Self.easy && fg && pacing > (frames == 4 ? 15 : 20) }
     var motion: String {
         guard pacing != 0 else { return frames == 1 ? "Only rendered frames" : "\(frames - 1) generated for each rendered frame" }
         return frames == 1 ? "Up to \(pacing) FPS" : "\(pacing) rendered, up to \(pacing * frames) FPS shown"
@@ -78,6 +115,8 @@ struct Graphics: Codable, Equatable {
     mutating func generate(_ count:Int) {
         generation = count > 1
         multiplier = count > 1 && count != usualFrames ? count : nil
+        // Native 40's limit is for rendered frames only.
+        if tooHot { presentHz = nil }
     }
     var base: Preset { .find(preset) }
     /// Balanced on a Mac without a fan. The CPU holds the frame back there, so a finer picture costs nothing measurable:
@@ -131,6 +170,7 @@ struct Graphics: Codable, Equatable {
         var env = ["SILVEX_OUTPUT":output.dimensions, "SILVEX_SCALE":String(percent),
                    "SILVEX_FG":fg ? "1":"0"]
         if fg { env["SILVEX_FG_MULTIPLIER"] = String(frames) }
+        if fg && frames == 4 && fillScreen == false { env["WINMAC_METALFX_FG_FILL"] = "0" }
         if fg, let method { env["SILVEX_FG_METHOD"] = method.rawValue }
         for (name,on) in [("STEADY_EDGES",edges),("SMOOTH_LIGHT",light),("SMOOTH_GLASS",glass)] where on {
             env["SILVEX_\(name)"] = "1"
@@ -138,6 +178,9 @@ struct Graphics: Codable, Equatable {
         for (name,on) in [("SCREEN_BLUR",screenBlur),("DARK_CORNERS",darkCorners),("HEAT_HAZE",heatHaze)] where on == false {
             env["SILVEX_\(name)"] = "0"
         }
+        if traces { env["SILVEX_RAYS"] = "1" }
+        if motionBlur == true { env["SILVEX_MOTION_BLUR"] = "1" }
+        if aimShade == true { env["SILVEX_AIM_SHADE"] = "1" }
         if richPlants == true { env["SILVEX_PLANTS"] = "1" }
         if richLight == true { env["SILVEX_LIGHTING"] = "1" }
         if extraDetail == true { env["SILVEX_DETAIL"] = "1" }
@@ -298,6 +341,21 @@ extension Library {
 
 extension SaveCopy {
     // Automatic copies are local and capped. Never delete an old save without asking.
+    static let limit = 100
+    /// The same files with the same contents.
+    static func same(_ one: URL, _ two: URL) -> Bool {
+        let fm = FileManager.default
+        func files(_ root: URL) -> Set<String>? {
+            guard let all = fm.enumerator(atPath:root.path) else { return nil }
+            var names = Set<String>()
+            while let name = all.nextObject() as? String {
+                if all.fileAttributes?[.type] as? FileAttributeType != .typeDirectory { names.insert(name) }
+            }
+            return names
+        }
+        guard let first = files(one), first == files(two) else { return false }
+        return first.allSatisfy { fm.contentsEqual(atPath:one.appendingPathComponent($0).path,andPath:two.appendingPathComponent($0).path) }
+    }
     /// Nil when there is nothing to copy yet: a new game starts without saves.
     static func automatic(_ game:Game, source saves:URL? = nil, root:URL = Library.directory) throws -> URL? {
         let fm = FileManager.default
@@ -312,7 +370,9 @@ extension SaveCopy {
         }
         try fm.createDirectory(at:dir,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
         let copies = try fm.contentsOfDirectory(atPath:dir.path).filter { $0.hasPrefix("Silvex ") }
-        guard copies.count < 10 else { throw Problem("10 automatic backups saved. Move older copies from Backups or switch off automatic backup in Setup.") }
+        // Nothing changed since the newest copy: that one is enough. The date comes first in each name.
+        if let newest = copies.max().map({ dir.appendingPathComponent($0) }), same(source,newest) { return newest }
+        guard copies.count < limit else { throw Problem("100 automatic backups saved. Move older copies from Backups or switch off automatic backup in Setup.") }
         do { return try backup(from:source,into:dir) } catch is NothingToBackUp { return nil }
     }
 }

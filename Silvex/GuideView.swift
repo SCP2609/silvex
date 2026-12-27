@@ -164,7 +164,7 @@ struct GuideView: View {
                 ForEach(Language.allCases,id:\.self) { item in
                     tile(store.language == item,height:128,{ store.language = item }) {
                         VStack(spacing:9) {
-                            Text(verbatim:["Hello","你好","Привет","مرحبًا","Bonjour","नमस्ते"][item.index]).font(.system(size:30,weight:.semibold))
+                            Text(verbatim:item.greeting).font(.system(size:30,weight:.semibold))
                             Text(verbatim:item.name).font(.system(size:15)).foregroundStyle(Color.soft)
                         }
                     }.accessibilityLabel(item.name)

@@ -94,7 +94,7 @@ struct Sidebar: View {
             Button { Links.open(Links.coffee) } label: { Label(tr("Buy me a coffee"),systemImage:"cup.and.saucer.fill").frame(maxWidth:.infinity) }
                 .glassButton().help(tr("buymeacoffee.com/zidhuxd")).frame(maxWidth:.infinity).padding(.top,8)
             Button { Links.open(Links.maker) } label: { MakerLogo().frame(height:22).opacity(0.85).contentShape(Rectangle()) }
-                .buttonStyle(.plain).help(tr("Made by ZidhuXD")).frame(maxWidth:.infinity).padding(.top,14).padding(.bottom,16)
+                .buttonStyle(.plain).help(tr("github.com/zidhuship")).frame(maxWidth:.infinity).padding(.top,14).padding(.bottom,16)
         }.padding(.horizontal,10).frame(width:Self.width).frame(maxHeight:.infinity).liquidGlass(24)
     }
 }

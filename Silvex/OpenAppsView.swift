@@ -22,7 +22,7 @@ struct OpenAppsPanel: View {
         VStack(alignment:.leading,spacing:0) {
             HStack(spacing:14) {
                 Image(systemName:"memorychip").font(.system(size:26,weight:.medium)).foregroundStyle(Color.accentBlue)
-                Text(tr:"Close other apps first?").font(.system(size:22,weight:.bold))
+                Text(tr:store.tracking ? "Close other apps?" : "Close other apps first?").font(.system(size:22,weight:.bold))
             }
             Text(tr:"\(store.openApps.count == 1 ? "This app is" : "These apps are") using \(OpenApp.size(total)) of memory. The game needs about 11 GB, and this Mac has \(Hardware.memory) GB. With fewer apps open, it runs smoother and the sound breaks up less.")
                 .font(.system(size:13)).foregroundStyle(Color.soft).fixedSize(horizontal:false,vertical:true).padding(.top,10).padding(.bottom,12)
@@ -32,12 +32,15 @@ struct OpenAppsPanel: View {
             }.frame(height:min(270,CGFloat(store.openApps.count)*45)).disabled(store.quitting)
             Text(tr:store.quitNote.isEmpty ? "Each app can still ask you to save your work." : store.quitNote).font(.system(size:12))
                 .foregroundStyle(store.quitNote.isEmpty ? Color.soft : Color.paper).fixedSize(horizontal:false,vertical:true).padding(.top,12)
-            Toggle(tr("Show this before I play"),isOn:Binding(get:{store.library.options.appWarning != false},set:{store.library.options.appWarning = $0 ? nil : false}))
-                .toggleStyle(.checkbox).font(.system(size:12)).padding(.top,10)
+            if !store.tracking { Toggle(tr("Show this before I play"),isOn:Binding(get:{store.library.options.appWarning != false},set:{store.library.options.appWarning = $0 ? nil : false}))
+                .toggleStyle(.checkbox).font(.system(size:12)).padding(.top,10) }
             HStack(spacing:10) {
                 Button(tr("Cancel")) { store.closeApps(.cancel) }.glassButton().keyboardShortcut(.cancelAction)
                 Spacer(minLength:0)
-                if chosen.isEmpty {
+                if store.tracking {
+                    Button(tr(store.quitting ? "Closing…" : chosen.count == 1 ? "Quit \(chosen[0].name)" : "Quit \(chosen.count) Apps")) { store.closeApps(.quit) }
+                        .glassButton(blue:true).keyboardShortcut(.defaultAction).disabled(chosen.isEmpty)
+                } else if chosen.isEmpty {
                     Button(tr("Play Anyway")) { store.closeApps(.play) }.glassButton(blue:true).keyboardShortcut(.defaultAction)
                 } else {
                     Button(tr("Play Anyway")) { store.closeApps(.play) }.glassButton()

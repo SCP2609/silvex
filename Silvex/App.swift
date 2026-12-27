@@ -122,9 +122,9 @@ import Combine
             AppInstall.explain()
             return
         }
-        // --preview <page>: example data only, for screenshots.
+        // --preview <page> [picture.png [height]]: example data only. With a file it draws its own window there and quits.
         let args = CommandLine.arguments
-        if args.count == 3, args[1] == "--preview" {
+        if (3...5).contains(args.count), args[1] == "--preview" {
             store = Store(preview:true)
             store.language = ProcessInfo.processInfo.environment["SILVEX_LANGUAGE"].flatMap(Language.init) ?? .english
             store.page = Page.allCases.first { $0.rawValue.lowercased() == args[2] } ?? .play
@@ -151,6 +151,14 @@ import Combine
             if args[2] == "apps" {
                 store.openApps = [OpenApp(id:1,name:"Browser",bytes:3_400_000_000,browser:true),OpenApp(id:2,name:"Chat",bytes:880_000_000,browser:false),OpenApp(id:3,name:"Music",bytes:410_000_000,browser:false)]
                 store.appsToQuit = [1]
+            }
+            if args[2] == "space" {
+                store.page = .setup
+                store.space = [SpaceItem(id:"shaders",title:"Old shaders",detail:"Made for an earlier engine. The ones in use stay",files:[],bytes:2_400_000_000,trash:false),
+                               SpaceItem(id:"logs",title:"Logs",detail:"Copy the log first if you still need help with a problem",files:[],bytes:480_000,trash:false),
+                               SpaceItem(id:"autosaves",title:"Older save backups",detail:"The newest 3 of each game stay",files:[],bytes:61_000_000,trash:true)]
+                store.spaceChosen = ["shaders"]
+                store.spaceOpen = true
             }
             if args[2] == "welcome" { store.library = Library() }
             if args[2].hasPrefix("guide"), let step = Int(args[2].dropFirst(5)) {
@@ -198,6 +206,18 @@ import Combine
                   self.store.game?.supportsTuning != false else { return event }
             if digit == 0 { self.store.library.automatic = true } else { self.store.chooseProfile(Preset.visible[digit-1]) }
             return nil
+        }
+        if store.isPreview, args.count > 3 {
+            window.setContentSize(NSSize(width:Dashboard.size.width,height:args.count > 4 ? Double(args[4]) ?? Dashboard.size.height : Dashboard.size.height))
+            DispatchQueue.main.asyncAfter(deadline:.now()+2) {
+                if let view = self.window.contentView, let picture = view.bitmapImageRepForCachingDisplay(in:view.bounds) {
+                    view.cacheDisplay(in:view.bounds,to:picture)
+                    try? picture.representation(using:.png,properties:[:])?.write(to:URL(fileURLWithPath:args[3]))
+                }
+                exit(0)
+            }
+            window.orderBack(nil)
+            return
         }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)

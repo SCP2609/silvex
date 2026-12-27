@@ -119,7 +119,10 @@ extension View {
     /// The system's own Liquid Glass, which bends what is behind it. Before macOS 26, a blurred panel with the same rim.
     @ViewBuilder func liquidGlass(_ radius:CGFloat) -> some View {
         let shape = RoundedRectangle(cornerRadius:radius,style:.continuous)
-        if #available(macOS 26, *) {
+        if CommandLine.arguments.count > 3, CommandLine.arguments[1] == "--preview" {
+            // A window that draws itself to a file has no glass. See App.swift.
+            background(Color.well,in:shape).overlay(shape.strokeBorder(.white.opacity(0.10)))
+        } else if #available(macOS 26, *) {
             glassEffect(.regular.tint(Color.well.opacity(0.35)),in:shape)
         } else {
             background(.ultraThinMaterial,in:shape).overlay(shape.strokeBorder(.white.opacity(0.16)))

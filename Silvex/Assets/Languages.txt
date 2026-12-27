@@ -1,4 +1,4 @@
-# Silvex in other languages. Each block is the English text, then Chinese, Russian, Arabic, French and Hindi.
+# Silvex in other languages. Each block is the English text, then Chinese, Russian, Arabic, French, Hindi, Japanese, Korean and Spanish.
 # Keep {1}, {a} and \n. {1} stands for a number or another text, {a} for a name that is never translated.
 # Preset names, Silvex, MetalFX and GitHub stay as they are.
 
@@ -8,6 +8,9 @@ Play
 العب
 Jouer
 खेलें
+プレイ
+플레이
+Jugar
 
 Graphics
 画面
@@ -15,6 +18,9 @@ Graphics
 الرسومات
 Graphismes
 ग्राफ़िक्स
+グラフィック
+그래픽
+Gráficos
 
 Controls
 操作
@@ -22,6 +28,9 @@ Controls
 التحكم
 Commandes
 कंट्रोल
+操作
+조작
+Controles
 
 Shaders
 着色器
@@ -29,6 +38,9 @@ Shaders
 المظلّلات
 Shaders
 शेडर
+シェーダー
+셰이더
+Shaders
 
 Setup
 设置
@@ -36,6 +48,9 @@ Setup
 الإعدادات
 Réglages
 सेटिंग्स
+設定
+설정
+Ajustes
 
 Language
 语言
@@ -43,6 +58,9 @@ Language
 اللغة
 Langue
 भाषा
+言語
+언어
+Idioma
 
 For Silvex itself. Your game keeps its own language.
 仅用于 Silvex 本身。游戏保留自己的语言。
@@ -50,6 +68,9 @@ For Silvex itself. Your game keeps its own language.
 لبرنامج Silvex فقط. تحتفظ لعبتك بلغتها.
 Pour Silvex seulement. Votre jeu garde sa langue.
 सिर्फ़ Silvex के लिए। आपके गेम की भाषा वही रहती है।
+Silvex 本体の言語です。ゲームの言語は変わりません。
+Silvex 자체의 언어입니다. 게임 언어는 그대로입니다.
+Para Silvex. Tu juego conserva su propio idioma.
 
 Needs attention
 需要处理
@@ -57,6 +78,9 @@ Needs attention
 يحتاج إلى انتباه
 À vérifier
 ध्यान दें
+確認が必要です
+확인 필요
+Requiere atención
 
 Games
 游戏
@@ -64,6 +88,9 @@ Games
 الألعاب
 Jeux
 गेम
+ゲーム
+게임
+Juegos
 
 Add a Game…
 添加游戏…
@@ -71,6 +98,9 @@ Add a Game…
 إضافة لعبة…
 Ajouter un jeu…
 गेम जोड़ें…
+ゲームを追加…
+게임 추가…
+Añadir un juego…
 
 Add a Game
 添加游戏
@@ -78,6 +108,9 @@ Add a Game
 إضافة لعبة
 Ajouter un jeu
 गेम जोड़ें
+ゲームを追加
+게임 추가
+Añadir un juego
 
 Memory
 内存
@@ -85,6 +118,9 @@ Memory
 الذاكرة
 Mémoire
 मेमोरी
+メモリ
+메모리
+Memoria
 
 Heat
 温度
@@ -92,6 +128,9 @@ Heat
 الحرارة
 Chaleur
 गर्मी
+温度
+온도
+Temperatura
 
 {1} of {2} GB
 {1} / {2} GB
@@ -99,6 +138,9 @@ Chaleur
 {1} من {2} GB
 {1} sur {2} Go
 {2} में से {1} GB
+{2} GB 中 {1} GB
+{2} GB 중 {1} GB
+{1} de {2} GB
 
 Cool
 凉爽
@@ -106,6 +148,9 @@ Cool
 بارد
 Froid
 ठंडा
+低い
+시원함
+Frío
 
 Warm
 温热
@@ -113,6 +158,9 @@ Warm
 دافئ
 Tiède
 गुनगुना
+温かい
+따뜻함
+Templado
 
 Hot
 较热
@@ -120,6 +168,9 @@ Hot
 ساخن
 Chaud
 गर्म
+熱い
+뜨거움
+Caliente
 
 Too hot
 过热
@@ -127,6 +178,9 @@ Too hot
 ساخن جدًا
 Trop chaud
 बहुत गर्म
+熱すぎ
+너무 뜨거움
+Demasiado caliente
 
 Get help
 获取帮助
@@ -134,6 +188,9 @@ Get help
 مساعدة
 Aide
 मदद लें
+ヘルプ
+도움받기
+Obtener ayuda
 
 Get Help
 获取帮助
@@ -141,6 +198,9 @@ Get Help
 مساعدة
 Aide
 मदद लें
+ヘルプ
+도움받기
+Obtener ayuda
 
 Ask in the Silvex group on Telegram
 在 Silvex 的 Telegram 群组中提问
@@ -148,6 +208,9 @@ Ask in the Silvex group on Telegram
 اسأل في مجموعة Silvex على تيليجرام
 Posez vos questions dans le groupe Telegram de Silvex
 Telegram पर Silvex ग्रुप में पूछें
+Telegram の Silvex グループで質問する
+Telegram의 Silvex 그룹에서 질문하기
+Pregunta en el grupo de Silvex en Telegram
 
 Buy me a coffee
 请我喝杯咖啡
@@ -155,6 +218,9 @@ Buy me a coffee
 ادعمني بقهوة
 Offrir un café
 कॉफ़ी पिलाएँ
+コーヒーをおごる
+커피 한 잔 사주기
+Invítame a un café
 
 Made by ZidhuXD
 由 ZidhuXD 制作
@@ -162,6 +228,9 @@ Made by ZidhuXD
 من صنع ZidhuXD
 Créé par ZidhuXD
 ZidhuXD ने बनाया
+制作: ZidhuXD
+제작: ZidhuXD
+Creado por ZidhuXD
 
 Update and Play
 更新并开始
@@ -169,6 +238,9 @@ Update and Play
 حدّث والعب
 Mettre à jour et jouer
 अपडेट करके खेलें
+アップデートしてプレイ
+업데이트 후 플레이
+Actualizar y jugar
 
 Set Up and Play
 安装并开始
@@ -176,6 +248,9 @@ Set Up and Play
 ثبّت والعب
 Installer et jouer
 सेटअप करके खेलें
+設定してプレイ
+설정 후 플레이
+Configurar y jugar
 
 Your game
 你的游戏
@@ -183,6 +258,9 @@ Your game
 لعبتك
 Votre jeu
 आपका गेम
+あなたのゲーム
+내 게임
+Tu juego
 
 Bring your own game
 添加你自己的游戏
@@ -190,6 +268,9 @@ Bring your own game
 أضف لعبتك
 Ajoutez votre jeu
 अपना गेम जोड़ें
+自分のゲームを用意
+내 게임 준비하기
+Trae tu propio juego
 
 Bring a game you own
 添加你拥有的游戏
@@ -197,6 +278,9 @@ Bring a game you own
 أضف لعبة تملكها
 Ajoutez un jeu que vous possédez
 अपना खरीदा हुआ गेम जोड़ें
+お持ちのゲームを追加してください
+소유한 게임을 추가하세요
+Trae un juego que sea tuyo
 
 Get the engine to play
 安装引擎后即可游戏
@@ -204,6 +288,9 @@ Get the engine to play
 ثبّت المحرّك لتلعب
 Installez le moteur pour jouer
 खेलने के लिए इंजन लें
+プレイするにはエンジンが必要です
+플레이하려면 엔진이 필요합니다
+Consigue el motor para jugar
 
 Ready to play
 可以开始游戏
@@ -211,6 +298,9 @@ Ready to play
 جاهز للعب
 Prêt à jouer
 खेलने के लिए तैयार
+プレイできます
+플레이 준비 완료
+Listo para jugar
 
 Rename…
 重命名…
@@ -218,6 +308,9 @@ Rename…
 إعادة التسمية…
 Renommer…
 नाम बदलें…
+名前を変更…
+이름 변경…
+Cambiar nombre…
 
 Locate…
 重新定位…
@@ -225,6 +318,9 @@ Locate…
 تحديد الموقع…
 Localiser…
 जगह बताएँ…
+場所を指定…
+위치 지정…
+Localizar…
 
 Show in Finder
 在访达中显示
@@ -232,6 +328,9 @@ Show in Finder
 إظهار في Finder
 Afficher dans le Finder
 Finder में दिखाएँ
+Finder で表示
+Finder에서 보기
+Mostrar en el Finder
 
 Remove This Picture
 移除这张图片
@@ -239,6 +338,9 @@ Remove This Picture
 إزالة هذه الصورة
 Retirer cette image
 यह तस्वीर हटाएँ
+この画像を削除
+이 그림 제거
+Quitar esta imagen
 
 Game Settings…
 游戏设置…
@@ -246,6 +348,9 @@ Game Settings…
 إعدادات اللعبة…
 Réglages du jeu…
 गेम सेटिंग्स…
+ゲーム設定…
+게임 설정…
+Ajustes del juego…
 
 Game options
 游戏选项
@@ -253,6 +358,9 @@ Game options
 خيارات اللعبة
 Options du jeu
 गेम के विकल्प
+ゲームのオプション
+게임 옵션
+Opciones del juego
 
 Full screen
 全屏
@@ -260,6 +368,9 @@ Full screen
 ملء الشاشة
 Plein écran
 फ़ुल स्क्रीन
+フルスクリーン
+전체 화면
+Pantalla completa
 
 Get the Engine
 获取引擎
@@ -267,6 +378,9 @@ Get the Engine
 احصل على المحرّك
 Obtenir le moteur
 इंजन लें
+エンジンを入手
+엔진 받기
+Obtener el motor
 
 You need both to play.
 两者都需要才能游戏。
@@ -274,6 +388,9 @@ You need both to play.
 تحتاج إلى الاثنين لتلعب.
 Il faut les deux pour jouer.
 खेलने के लिए दोनों चाहिए।
+プレイには両方が必要です。
+플레이하려면 둘 다 필요합니다.
+Necesitas ambos para jugar.
 
 Choose its folder or main .exe.
 选择游戏文件夹或主 .exe 文件。
@@ -281,6 +398,9 @@ Choose its folder or main .exe.
 اختر مجلدها أو ملف .exe الرئيسي.
 Choisissez son dossier ou son .exe principal.
 उसका फ़ोल्डर या मुख्य .exe चुनें।
+フォルダか、メインの .exe を選んでください。
+폴더나 메인 .exe를 선택하세요.
+Elige su carpeta o el .exe principal.
 
 Graphics, chosen for this Mac
 画面（已为这台 Mac 选好）
@@ -288,6 +408,9 @@ Graphics, chosen for this Mac
 الرسومات المختارة لهذا الـ Mac
 Graphismes choisis pour ce Mac
 इस Mac के लिए चुने ग्राफ़िक्स
+この Mac に合わせたグラフィック
+이 Mac에 맞춘 그래픽
+Gráficos elegidos para este Mac
 
 {1} to {2}, {3}x frames
 {1} 放大到 {2}，{3} 倍帧
@@ -295,6 +418,9 @@ Graphismes choisis pour ce Mac
 {1} إلى {2}، إطارات {3}x
 {1} vers {2}, images {3}x
 {1} से {2}, {3}x फ़्रेम
+{1} → {2}、{3}x フレーム
+{1} → {2}, {3}x 프레임
+{1} a {2}, fotogramas {3}x
 
 {1} to {2}, no made frames
 {1} 放大到 {2}，不生成帧
@@ -302,6 +428,9 @@ Graphismes choisis pour ce Mac
 {1} إلى {2}، دون إطارات مولّدة
 {1} vers {2}, sans images générées
 {1} से {2}, बिना बनाए फ़्रेम
+{1} → {2}、生成フレームなし
+{1} → {2}, 생성 프레임 없음
+{1} a {2}, sin fotogramas generados
 
 Adjust
 调整
@@ -309,6 +438,9 @@ Adjust
 تعديل
 Ajuster
 बदलें
+調整
+조정
+Ajustar
 
 Now
 现在
@@ -316,6 +448,9 @@ Now
 الآن
 En ce moment
 अभी
+現在
+지금
+Ahora
 
 Last session
 上次游戏
@@ -323,6 +458,9 @@ Last session
 الجلسة الأخيرة
 Dernière session
 पिछला सेशन
+前回のセッション
+지난 세션
+Última sesión
 
 {1} FPS on screen
 屏幕显示 {1} FPS
@@ -330,6 +468,9 @@ Dernière session
 {1} FPS على الشاشة
 {1} FPS à l’écran
 स्क्रीन पर {1} FPS
+画面上 {1} FPS
+화면 {1} FPS
+{1} FPS en pantalla
 
 {1} rendered by the game
 游戏实际渲染 {1}
@@ -337,6 +478,9 @@ Dernière session
 {1} ترسمها اللعبة
 {1} rendues par le jeu
 {1} गेम ने बनाए
+ゲームの描画 {1}
+게임이 렌더링 {1}
+{1} renderizados por el juego
 
 Starting
 正在启动
@@ -344,11 +488,17 @@ Starting
 جارٍ البدء
 Démarrage
 शुरू हो रहा है
+起動中
+시작 중
+Iniciando
 
 {1}, {2}
 {1}，{2}
 {1}, {2}
 {1}، {2}
+{1}, {2}
+{1}, {2}
+{1}、{2}
 {1}, {2}
 {1}, {2}
 
@@ -358,6 +508,9 @@ Démarrage
 {1} إجمالًا
 {1} au total
 कुल {1}
+合計 {1}
+총 {1}
+{1} en total
 
 Under a minute
 不到一分钟
@@ -365,6 +518,9 @@ Under a minute
 أقل من دقيقة
 Moins d’une minute
 एक मिनट से कम
+1 分未満
+1분 미만
+Menos de un minuto
 
 {1} min
 {1} 分钟
@@ -372,6 +528,9 @@ Moins d’une minute
 {1} د
 {1} min
 {1} मिनट
+{1} 分
+{1}분
+{1} min
 
 {1} h {2} min
 {1} 小时 {2} 分钟
@@ -379,6 +538,9 @@ Moins d’une minute
 {1} س {2} د
 {1} h {2} min
 {1} घंटे {2} मिनट
+{1} 時間 {2} 分
+{1}시간 {2}분
+{1} h {2} min
 
 Not played yet
 还没有玩过
@@ -386,6 +548,9 @@ Not played yet
 لم تلعب بعد
 Pas encore joué
 अभी तक नहीं खेला
+まだプレイしていません
+아직 플레이하지 않음
+Aún sin jugar
 
 Your frame rate and play time show up here.
 你的帧率和游戏时间会显示在这里。
@@ -393,6 +558,9 @@ Your frame rate and play time show up here.
 سيظهر هنا معدل الإطارات ووقت اللعب.
 Votre fréquence d’images et votre temps de jeu s’affichent ici.
 आपका फ़्रेम रेट और खेलने का समय यहाँ दिखेगा।
+ここに FPS とプレイ時間が出ます。
+프레임 속도와 플레이 시간이 여기에 표시됩니다.
+Aquí verás tus FPS y tu tiempo de juego.
 
 {1} left
 剩余 {1}
@@ -400,6 +568,9 @@ Votre fréquence d’images et votre temps de jeu s’affichent ici.
 المتبقي: {1}
 {1} restants
 {1} बाकी
+残り {1}
+{1} 남음
+Quedan {1}
 
 {1} saved
 已保存 {1} 个
@@ -407,6 +578,9 @@ Votre fréquence d’images et votre temps de jeu s’affichent ici.
 المحفوظ: {1}
 {1} enregistrés
 {1} सहेजे गए
+{1} 個を保存済み
+{1}개 저장됨
+{1} guardados
 
 None saved yet
 尚未保存
@@ -414,6 +588,9 @@ None saved yet
 لا شيء محفوظ بعد
 Aucun pour l’instant
 अभी कुछ नहीं सहेजा
+まだ保存なし
+아직 저장된 것 없음
+Ninguno guardado aún
 
 {1} on this Mac
 在这台 Mac 上占用 {1}
@@ -421,6 +598,9 @@ Aucun pour l’instant
 {1} على هذا الـ Mac
 {1} sur ce Mac
 इस Mac पर {1}
+この Mac に {1}
+이 Mac에 {1}
+{1} en este Mac
 
 The first start builds them. It is slow once.
 首次启动时会生成，只慢这一次。
@@ -428,6 +608,9 @@ The first start builds them. It is slow once.
 تُبنى عند أول تشغيل. البطء مرة واحدة فقط.
 Le premier démarrage les crée. C’est lent une seule fois.
 पहली बार चलाने पर ये बनते हैं। सिर्फ़ एक बार धीमा होगा।
+初回だけ作成に時間がかかります。
+첫 실행 때 만듭니다. 한 번만 느립니다.
+El primer inicio los crea. Solo es lento una vez.
 
 Details
 详情
@@ -435,6 +618,9 @@ Details
 التفاصيل
 Détails
 विवरण
+詳細
+세부 정보
+Detalles
 
 Update the Engine
 更新引擎
@@ -442,6 +628,9 @@ Update the Engine
 تحديث المحرّك
 Mettre à jour le moteur
 इंजन अपडेट करें
+エンジンをアップデート
+엔진 업데이트
+Actualizar el motor
 
 Automatic
 自动
@@ -449,6 +638,9 @@ Automatic
 تلقائي
 Automatique
 ऑटोमैटिक
+自動
+자동
+Automático
 
 Silvex picks what suits this Mac. Press 0.
 Silvex 会选择适合这台 Mac 的设置。按 0。
@@ -456,6 +648,9 @@ Silvex подберёт то, что подходит этому Mac. Клави
 يختار Silvex ما يناسب هذا الـ Mac. اضغط 0.
 Silvex choisit ce qui convient à ce Mac. Touche 0.
 Silvex इस Mac के लिए सही चुनता है। 0 दबाएँ।
+Silvex がこの Mac に合うものを選びます。0 を押します。
+Silvex가 이 Mac에 맞게 고릅니다. 0을 누르세요.
+Silvex elige lo adecuado para este Mac. Pulsa 0.
 
 {1} Press {2}.
 {1}按 {2}。
@@ -463,6 +658,9 @@ Silvex इस Mac के लिए सही चुनता है। 0 दब�
 {1} اضغط {2}.
 {1} Touche {2}.
 {1} {2} दबाएँ।
+{1} {2} を押します。
+{1} {2}을(를) 누르세요.
+{1} Pulsa {2}.
 
 No generated frames, so the lowest input delay. Up to 40 FPS on fast Macs.
 不生成帧，操作延迟最低。快速的 Mac 上最高 40 FPS。
@@ -470,6 +668,9 @@ No generated frames, so the lowest input delay. Up to 40 FPS on fast Macs.
 دون إطارات مولّدة، لذا أقل تأخير في التحكم. حتى 40 FPS على أجهزة Mac السريعة.
 Sans images générées, donc le délai le plus court. Jusqu’à 40 FPS sur les Mac rapides.
 बनाए हुए फ़्रेम नहीं, इसलिए सबसे कम देरी। तेज़ Mac पर 40 FPS तक।
+生成フレームがなく、入力の遅れが最小です。高速な Mac で最大 40 FPS。
+생성 프레임이 없어 입력 지연이 가장 짧습니다. 빠른 Mac에서 최대 40 FPS.
+Sin fotogramas generados y con el menor retardo. Hasta 40 FPS en Mac rápidos.
 
 Frame generation on a light render. The smoothest and coolest choice for MacBook Air and 16 GB Macs.
 低负载渲染加帧生成。最适合 MacBook Air 和 16 GB Mac，最流畅、最凉爽。
@@ -477,6 +678,9 @@ Frame generation on a light render. The smoothest and coolest choice for MacBook
 توليد إطارات مع رسم خفيف. الخيار الأكثر سلاسة وبرودة لـ MacBook Air وأجهزة Mac بذاكرة 16 GB.
 Génération d’images sur un rendu léger. Le choix le plus fluide et le plus frais pour MacBook Air et les Mac de 16 Go.
 हल्के रेंडर पर फ़्रेम जनरेशन। MacBook Air और 16 GB Mac के लिए सबसे स्मूद और ठंडा विकल्प।
+軽い描画にフレーム生成を加えます。MacBook Air と 16 GB の Mac で最も滑らかで熱くなりにくい選択です。
+가벼운 렌더링에 프레임 생성을 더합니다. MacBook Air와 16 GB Mac에서 가장 부드럽고 시원한 선택입니다.
+Generación de fotogramas sobre un render ligero. Lo más fluido y fresco para MacBook Air y Mac de 16 GB.
 
 A sharper picture with a longer view, and frame generation. Runs hotter with fewer rendered frames.
 画面更清晰、视野更远，并使用帧生成。发热更多，渲染帧更少。
@@ -484,6 +688,9 @@ A sharper picture with a longer view, and frame generation. Runs hotter with few
 صورة أوضح ورؤية أبعد مع توليد الإطارات. حرارة أعلى وإطارات مرسومة أقل.
 Une image plus nette, une vue plus lointaine et la génération d’images. Chauffe plus, avec moins d’images rendues.
 ज़्यादा साफ़ तस्वीर, दूर तक दृश्य और फ़्रेम जनरेशन। ज़्यादा गर्म, कम रेंडर फ़्रेम।
+より鮮明で遠くまで見え、フレーム生成も使います。熱くなりやすく、描画フレームは減ります。
+더 선명하고 멀리 보이며 프레임 생성을 씁니다. 더 뜨거워지고 렌더링 프레임은 줄어듭니다.
+Imagen más nítida, vista más lejana y generación de fotogramas. Se calienta más y renderiza menos fotogramas.
 
 The largest picture the game can render, with the longest view. For Max and Ultra chips with 32 GB or more.
 游戏能渲染的最大画面和最远视野。适合 32 GB 以上的 Max 和 Ultra 芯片。
@@ -491,6 +698,9 @@ The largest picture the game can render, with the longest view. For Max and Ultr
 أكبر صورة ترسمها اللعبة وأبعد رؤية. لشرائح Max وUltra بذاكرة 32 GB أو أكثر.
 La plus grande image que le jeu peut rendre, avec la vue la plus lointaine. Pour les puces Max et Ultra avec 32 Go ou plus.
 गेम की सबसे बड़ी तस्वीर और सबसे दूर तक दृश्य। 32 GB या ज़्यादा वाले Max और Ultra चिप के लिए।
+ゲームが描画できる最大の画面と、最も遠い視界です。32 GB 以上の Max と Ultra 向け。
+게임이 렌더링할 수 있는 가장 큰 화면과 가장 먼 시야입니다. 32 GB 이상의 Max와 Ultra용.
+La imagen más grande que el juego puede renderizar, con la vista más lejana. Para chips Max y Ultra con 32 GB o más.
 
 A 720p picture, a steady 30 FPS limit and fewer textures. For when this Mac swaps or the game quits.
 720p 画面，稳定的 30 FPS 上限，纹理更少。适合内存不足或游戏退出时使用。
@@ -498,6 +708,9 @@ A 720p picture, a steady 30 FPS limit and fewer textures. For when this Mac swap
 صورة 720p وحد ثابت 30 FPS وخامات أقل. عندما تنفد الذاكرة أو تُغلق اللعبة.
 Une image 720p, une limite stable de 30 FPS et moins de textures. Si la mémoire manque ou si le jeu se ferme.
 720p तस्वीर, स्थिर 30 FPS सीमा और कम टेक्सचर। जब मेमोरी कम पड़े या गेम बंद हो जाए।
+720p の画面、安定した 30 FPS 制限、少なめのテクスチャ。Mac のメモリが足りないときや、ゲームが終了してしまうときに。
+720p 화면, 안정적인 30 FPS 제한, 적은 텍스처. Mac의 메모리가 부족하거나 게임이 꺼질 때 쓰세요.
+Imagen de 720p, límite estable de 30 FPS y menos texturas. Para cuando falta memoria o el juego se cierra.
 
 Your own
 自定义
@@ -505,6 +718,9 @@ Your own
 إعدادك الخاص
 Personnalisé
 आपका अपना
+カスタム
+사용자 설정
+Personalizado
 
 Changes apply the next time you play.
 更改将在下次游戏时生效。
@@ -512,6 +728,9 @@ Changes apply the next time you play.
 تُطبَّق التغييرات في المرة القادمة التي تلعب فيها.
 Les changements s’appliquent à la prochaine partie.
 बदलाव अगली बार खेलने पर लागू होंगे।
+変更は次回のプレイから適用されます。
+변경 사항은 다음 플레이부터 적용됩니다.
+Los cambios se aplican la próxima vez que juegues.
 
 Restore Last Run
 恢复上次设置
@@ -519,6 +738,9 @@ Restore Last Run
 استعادة آخر تشغيل
 Rétablir les derniers réglages
 पिछली सेटिंग लौटाएँ
+前回の設定に戻す
+지난 실행 복원
+Restaurar la última sesión
 
 Benchmark
 性能测试
@@ -526,6 +748,9 @@ Benchmark
 اختبار الأداء
 Test de performance
 बेंचमार्क
+ベンチマーク
+벤치마크
+Prueba de rendimiento
 
 This linked game uses its own presets.
 这个链接的游戏使用自己的预设。
@@ -533,6 +758,9 @@ This linked game uses its own presets.
 هذه اللعبة المرتبطة تستخدم إعداداتها الخاصة.
 Ce jeu lié utilise ses propres préréglages.
 यह लिंक किया गेम अपने प्रीसेट इस्तेमाल करता है।
+リンクしたこのゲームは独自のプリセットを使います。
+연결된 이 게임은 자체 프리셋을 사용합니다.
+Este juego vinculado usa sus propios ajustes.
 
 You chose this. Pick Automatic to let Silvex decide again.
 这是你选择的。选“自动”可让 Silvex 重新决定。
@@ -540,6 +768,9 @@ You chose this. Pick Automatic to let Silvex decide again.
 هذا اختيارك. اختر «تلقائي» ليقرر Silvex من جديد.
 C’est votre choix. Prenez Automatique pour laisser Silvex décider.
 यह आपने चुना है। Silvex से चुनवाने के लिए ऑटोमैटिक लें।
+自分で選んだ設定です。「自動」を選ぶと、また Silvex が決めます。
+직접 고른 설정입니다. ‘자동’을 고르면 Silvex가 다시 정합니다.
+Lo elegiste tú. Pulsa Automático para que Silvex decida de nuevo.
 
 Silvex chose {a} for {b}, {1} GB and {2}. Change anything below to override it.
 Silvex 为 {b}、{1} GB 内存、{2}的 Mac 选择了 {a}。在下方更改任意设置即可覆盖。
@@ -547,6 +778,9 @@ Silvex выбрал {a} для {b}, {1} ГБ, {2}. Измените что уг�
 اختار Silvex الإعداد {a} لشريحة {b} وذاكرة {1} GB و{2}. غيّر أي شيء أدناه لتجاوزه.
 Silvex a choisi {a} pour {b}, {1} Go et {2}. Modifiez un réglage ci-dessous pour le remplacer.
 Silvex ने {b}, {1} GB और {2} के लिए {a} चुना। बदलने के लिए नीचे कुछ भी बदलें।
+{b}、{1} GB、{2}のため、Silvex は {a} を選びました。下で自由に変更できます。
+{b}, {1} GB, {2}에 맞춰 Silvex가 {a}을(를) 골랐습니다. 아래에서 바꿀 수 있습니다.
+Silvex eligió {a} para {b}, {1} GB y {2}. Cambia lo que quieras abajo.
 
 no fan
 无风扇
@@ -554,6 +788,9 @@ no fan
 دون مروحة
 sans ventilateur
 बिना पंखे
+ファンなし
+팬 없음
+sin ventilador
 
 a fan
 有风扇
@@ -561,6 +798,9 @@ a fan
 مع مروحة
 avec ventilateur
 पंखे के साथ
+ファンあり
+팬 있음
+con ventilador
 
 Picture fixes
 画面修复
@@ -568,6 +808,9 @@ Picture fixes
 إصلاحات الصورة
 Corrections de l’image
 तस्वीर के सुधार
+画質の補正
+화면 보정
+Correcciones de imagen
 
 Steady edges
 稳定边缘
@@ -575,6 +818,9 @@ Steady edges
 حواف ثابتة
 Bords stables
 स्थिर किनारे
+輪郭を安定させる
+안정된 윤곽
+Bordes estables
 
 Stops railings, wires and window bars from blinking
 防止栏杆、电线和窗栅闪烁
@@ -582,6 +828,9 @@ Stops railings, wires and window bars from blinking
 يمنع وميض الأسوار والأسلاك وقضبان النوافذ
 Évite le scintillement des rambardes, câbles et barreaux
 रेलिंग, तार और खिड़की की सलाखों की टिमटिमाहट रोकता है
+手すり、電線、窓枠のちらつきを止めます
+난간, 전선, 창살의 깜박임을 막습니다
+Evita que parpadeen barandillas, cables y marcos de ventanas
 
 Smooth light and shade
 平滑光影
@@ -589,6 +838,9 @@ Smooth light and shade
 ضوء وظل ناعمان
 Lumière et ombre lisses
 स्मूद रोशनी और छाया
+滑らかな光と影
+부드러운 빛과 그림자
+Luz y sombra suaves
 
 Clears dots on walls and grain in the shade under cars
 消除墙上的斑点和车底阴影的噪点
@@ -596,6 +848,9 @@ Clears dots on walls and grain in the shade under cars
 يزيل النقاط على الجدران والحبيبات في الظل تحت السيارات
 Supprime les points sur les murs et le grain sous les voitures
 दीवारों के धब्बे और कारों के नीचे की छाया का दाना हटाता है
+壁の点々や、車の下の影のざらつきを消します
+벽의 점과 차 밑 그림자의 노이즈를 없앱니다
+Elimina puntos en las paredes y grano en la sombra bajo los coches
 
 Smooth glass
 平滑玻璃
@@ -603,6 +858,9 @@ Smooth glass
 زجاج ناعم
 Verre lisse
 स्मूद काँच
+滑らかなガラス
+부드러운 유리
+Cristal suave
 
 Softens blocky reflections on car windows
 柔化车窗上的块状反射
@@ -610,6 +868,9 @@ Softens blocky reflections on car windows
 ينعّم الانعكاسات المربّعة على نوافذ السيارات
 Adoucit les reflets en blocs sur les vitres des voitures
 कार की खिड़कियों पर चौकोर परछाइयाँ नरम करता है
+車の窓に映るブロック状の反射を和らげます
+차창의 각진 반사를 부드럽게 합니다
+Suaviza los reflejos pixelados en las ventanillas
 
 Screen effects
 屏幕效果
@@ -617,6 +878,9 @@ Screen effects
 تأثيرات الشاشة
 Effets d’écran
 स्क्रीन इफ़ेक्ट
+画面効果
+화면 효과
+Efectos de pantalla
 
 Background blur
 背景模糊
@@ -624,6 +888,9 @@ Background blur
 تمويه الخلفية
 Flou d’arrière-plan
 बैकग्राउंड ब्लर
+背景のぼかし
+배경 흐림
+Desenfoque de fondo
 
 The soft background in cutscenes and when you aim
 过场动画和瞄准时的虚化背景
@@ -631,6 +898,9 @@ The soft background in cutscenes and when you aim
 الخلفية الناعمة في المشاهد وعند التصويب
 L’arrière-plan doux des cinématiques et quand vous visez
 कटसीन में और निशाना लगाते समय धुंधला बैकग्राउंड
+ムービーや照準時の、ぼけた背景
+컷신과 조준할 때의 흐린 배경
+El fondo difuminado en las cinemáticas y al apuntar
 
 Dark corners
 暗角
@@ -638,6 +908,9 @@ Dark corners
 زوايا داكنة
 Coins sombres
 गहरे कोने
+暗い四隅
+어두운 모서리
+Esquinas oscuras
 
 The darker edges the game draws around the picture
 游戏在画面四周加上的暗边
@@ -645,6 +918,9 @@ The darker edges the game draws around the picture
 الحواف الداكنة التي ترسمها اللعبة حول الصورة
 Les bords plus sombres que le jeu dessine autour de l’image
 तस्वीर के चारों ओर गेम के बनाए गहरे किनारे
+ゲームが画面の周囲に付ける暗い縁
+게임이 화면 가장자리에 넣는 어두운 테두리
+Los bordes más oscuros que el juego dibuja alrededor de la imagen
 
 Heat haze
 热浪效果
@@ -652,6 +928,9 @@ Heat haze
 سراب الحرارة
 Brume de chaleur
 गर्मी की लहर
+かげろう
+아지랑이
+Calima
 
 The shimmer over hot roads
 炎热路面上的热气扭曲
@@ -659,6 +938,9 @@ The shimmer over hot roads
 التموّج فوق الطرق الساخنة
 Le miroitement au-dessus des routes chaudes
 गर्म सड़कों के ऊपर की झिलमिलाहट
+熱い路面のゆらめき
+뜨거운 도로 위의 일렁임
+La ondulación sobre las carreteras calientes
 
 Picture
 画面
@@ -666,6 +948,9 @@ Picture
 الصورة
 Image
 तस्वीर
+画面
+화면
+Imagen
 
 Resolution
 分辨率
@@ -673,6 +958,9 @@ Resolution
 الدقة
 Résolution
 रिज़ॉल्यूशन
+解像度
+해상도
+Resolución
 
 What MetalFX builds from each frame
 MetalFX 用每一帧生成的画面大小
@@ -680,6 +968,9 @@ MetalFX 用每一帧生成的画面大小
 ما يبنيه MetalFX من كل إطار
 Ce que MetalFX construit à partir de chaque image
 हर फ़्रेम से MetalFX जो बनाता है
+MetalFX が各フレームから作る大きさ
+MetalFX가 각 프레임으로 만드는 크기
+Lo que MetalFX construye con cada fotograma
 
 Render scale
 渲染比例
@@ -687,6 +978,9 @@ Render scale
 مقياس الرسم
 Échelle de rendu
 रेंडर स्केल
+描画スケール
+렌더링 배율
+Escala de renderizado
 
 The most the game can render
 游戏能渲染的最大值
@@ -694,6 +988,9 @@ The most the game can render
 أقصى ما يمكن للعبة رسمه
 Le maximum que le jeu peut rendre
 गेम की सबसे ऊँची सीमा
+ゲームが描画できる最大値です
+게임이 렌더링할 수 있는 최대값
+Lo máximo que el juego puede renderizar
 
 Higher is sharper and slower
 越高越清晰，也越慢
@@ -701,6 +998,9 @@ Higher is sharper and slower
 الأعلى أوضح وأبطأ
 Plus haut : plus net, mais plus lent
 ज़्यादा यानी साफ़ पर धीमा
+高いほど鮮明で遅くなります
+높을수록 선명하고 느립니다
+Más alto es más nítido y más lento
 
 Sharpness
 锐度
@@ -708,6 +1008,9 @@ Sharpness
 الحدّة
 Netteté
 शार्पनेस
+シャープネス
+선명도
+Nitidez
 
 Sharp full screen
 清晰全屏
@@ -715,6 +1018,9 @@ Sharp full screen
 ملء شاشة واضح
 Plein écran net
 साफ़ फ़ुल स्क्रीन
+鮮明なフルスクリーン
+선명한 전체 화면
+Pantalla completa nítida
 
 Fits the picture to every pixel of your display
 让画面适配显示器的每个像素
@@ -722,6 +1028,9 @@ Fits the picture to every pixel of your display
 يلائم الصورة مع كل بكسل في شاشتك
 Adapte l’image à chaque pixel de votre écran
 तस्वीर को स्क्रीन के हर पिक्सेल पर बिठाता है
+ディスプレイの全ピクセルに合わせます
+디스플레이의 모든 픽셀에 맞춥니다
+Ajusta la imagen a cada píxel de tu pantalla
 
 Water
 水面
@@ -729,6 +1038,9 @@ Water
 الماء
 Eau
 पानी
+水
+물
+Agua
 
 Water detail
 水面细节
@@ -736,6 +1048,9 @@ Water detail
 تفاصيل الماء
 Détail de l’eau
 पानी की बारीकी
+水の細かさ
+물 디테일
+Detalle del agua
 
 The game's own water for Series S
 游戏自带的 Series S 水面
@@ -743,6 +1058,9 @@ The game's own water for Series S
 ماء اللعبة الأصلي لـ Series S
 L’eau d’origine du jeu pour Series S
 Series S के लिए गेम का अपना पानी
+Series S 用の、ゲーム本来の水
+Series S용 게임 기본 물
+El agua original del juego para Series S
 
 Larger waves and a finer surface
 更大的波浪和更细腻的水面
@@ -750,6 +1068,9 @@ Larger waves and a finer surface
 أمواج أكبر وسطح أدق
 Des vagues plus grandes et une surface plus fine
 बड़ी लहरें और बारीक सतह
+大きな波と細かい水面
+더 큰 파도와 더 고운 수면
+Olas más grandes y una superficie más fina
 
 The most waves and the finest surface. Slowest near the sea
 波浪最多、水面最细腻。在海边最慢
@@ -757,6 +1078,9 @@ The most waves and the finest surface. Slowest near the sea
 أكثر الأمواج وأدق سطح. الأبطأ قرب البحر
 Le plus de vagues et la surface la plus fine. Le plus lent près de la mer
 सबसे ज़्यादा लहरें और बारीक सतह। समुद्र के पास सबसे धीमा
+最も多い波と最も細かい水面。海の近くで最も遅くなります
+가장 많은 파도와 가장 고운 수면. 바다 근처에서 가장 느립니다
+El máximo de olas y la superficie más fina. Lo más lento cerca del mar
 
 Standard
 标准
@@ -764,6 +1088,9 @@ Standard
 قياسي
 Standard
 सामान्य
+標準
+표준
+Estándar
 
 High
 高
@@ -771,6 +1098,9 @@ High
 عالٍ
 Élevé
 ऊँचा
+高
+높음
+Alto
 
 Ultra
 超高
@@ -778,6 +1108,9 @@ Ultra
 فائق
 Ultra
 अल्ट्रा
+ウルトラ
+울트라
+Ultra
 
 World
 世界
@@ -785,6 +1118,9 @@ World
 العالم
 Monde
 दुनिया
+ワールド
+월드
+Mundo
 
 World detail
 世界细节
@@ -792,6 +1128,9 @@ World detail
 تفاصيل العالم
 Détail du monde
 दुनिया की बारीकी
+ワールドの細かさ
+월드 디테일
+Detalle del mundo
 
 Your own mix
 你自己的组合
@@ -799,6 +1138,9 @@ Your own mix
 مزيجك الخاص
 Votre propre mélange
 आपका अपना मिश्रण
+自分の組み合わせ
+나만의 조합
+Tu propia mezcla
 
 Sets the three below together
 同时设置下面三项
@@ -806,6 +1148,9 @@ Sets the three below together
 يضبط الثلاثة أدناه معًا
 Règle les trois ci-dessous ensemble
 नीचे के तीनों को एक साथ बदलता है
+下の 3 つをまとめて設定します
+아래 세 가지를 함께 설정합니다
+Ajusta a la vez los tres de abajo
 
 Light
 精简
@@ -813,6 +1158,9 @@ Light
 خفيف
 Léger
 हल्का
+軽い
+가벼움
+Ligero
 
 Full
 完整
@@ -820,6 +1168,9 @@ Full
 كامل
 Complet
 पूरा
+最大
+전체
+Completo
 
 View distance
 视野距离
@@ -827,6 +1178,9 @@ View distance
 مسافة الرؤية
 Distance de vue
 दृश्य दूरी
+視界の距離
+시야 거리
+Distancia de visión
 
 How far away buildings and trees keep their detail
 建筑和树木在多远处仍保持细节
@@ -834,6 +1188,9 @@ How far away buildings and trees keep their detail
 المسافة التي تحتفظ عندها المباني والأشجار بتفاصيلها
 Jusqu’où les bâtiments et les arbres gardent leurs détails
 इमारतें और पेड़ कितनी दूर तक बारीक दिखते हैं
+建物や木がどこまで細かく見えるか
+건물과 나무가 디테일을 유지하는 거리
+Hasta dónde conservan su detalle edificios y árboles
 
 Traffic
 车流
@@ -841,6 +1198,9 @@ Traffic
 حركة المرور
 Circulation
 ट्रैफ़िक
+交通量
+교통량
+Tráfico
 
 Crowds
 人群
@@ -848,6 +1208,9 @@ Crowds
 الحشود
 Foule
 भीड़
+人の多さ
+군중
+Gente
 
 Richer trees and grass
 更丰富的树木和草地
@@ -855,6 +1218,9 @@ Richer trees and grass
 أشجار وعشب أغنى
 Arbres et herbe plus riches
 घने पेड़ और घास
+豊かな木と草
+풍성한 나무와 풀
+Árboles y hierba más ricos
 
 Fuller plants that cast softer shadows. Slower in parks and swamps
 植物更茂密，阴影更柔和。在公园和沼泽会变慢
@@ -862,6 +1228,9 @@ Fuller plants that cast softer shadows. Slower in parks and swamps
 نباتات أكثف بظلال أنعم. أبطأ في الحدائق والمستنقعات
 Des plantes plus denses aux ombres plus douces. Plus lent dans les parcs et les marais
 घने पौधे और नरम छाया। पार्क और दलदल में धीमा
+葉が茂り、影も柔らかくなります。公園や湿地で遅くなります
+더 무성한 식물과 부드러운 그림자. 공원과 늪에서 느려집니다
+Plantas más frondosas con sombras más suaves. Más lento en parques y pantanos
 
 Richer light and surfaces
 更丰富的光照和材质
@@ -869,6 +1238,9 @@ Richer light and surfaces
 إضاءة وأسطح أغنى
 Lumière et surfaces plus riches
 बेहतर रोशनी और सतहें
+豊かな光と質感
+풍부한 빛과 표면
+Luz y superficies más ricas
 
 Longer shadows, better light and deeper brick and road. Slower everywhere
 阴影更远、光照更好、砖墙和路面更立体。整体变慢
@@ -876,6 +1248,9 @@ Longer shadows, better light and deeper brick and road. Slower everywhere
 ظلال أطول وإضاءة أفضل وطوب وطرق أعمق. أبطأ في كل مكان
 Ombres plus longues, meilleure lumière, briques et routes plus en relief. Plus lent partout
 लंबी छाया, बेहतर रोशनी, ईंट और सड़क में गहराई। हर जगह धीमा
+長い影、より良い光、深みのあるれんがと路面。どこでも遅くなります
+더 긴 그림자, 더 나은 빛, 깊이 있는 벽돌과 도로. 어디서나 느려집니다
+Sombras más largas, mejor luz y más relieve en ladrillo y asfalto. Más lento en todas partes
 
 Motion
 运动
@@ -883,6 +1258,9 @@ Motion
 الحركة
 Mouvement
 गति
+動き
+움직임
+Movimiento
 
 Frame rate
 帧率
@@ -890,6 +1268,9 @@ Frame rate
 معدل الإطارات
 Fréquence d’images
 फ़्रेम रेट
+フレームレート
+프레임 속도
+Fotogramas por segundo
 
 Auto holds this Mac to {1} in the game world, so heat does not slow it down
 “自动”在游戏世界中将这台 Mac 限制为 {1}，避免因发热变慢
@@ -897,6 +1278,19 @@ Auto holds this Mac to {1} in the game world, so heat does not slow it down
 يبقي «تلقائي» هذا الـ Mac عند {1} في عالم اللعبة حتى لا تبطئه الحرارة
 Auto limite ce Mac à {1} dans le monde du jeu, pour que la chaleur ne le ralentisse pas
 ऑटो इस Mac को गेम की दुनिया में {1} पर रखता है, ताकि गर्मी से धीमा न हो
+自動では、熱で遅くならないように、ゲーム内でこの Mac を {1} に抑えます
+자동은 열 때문에 느려지지 않도록 게임 안에서 이 Mac을 {1}(으)로 제한합니다
+Auto limita este Mac a {1} en el mundo del juego para que el calor no lo frene
+
+More than a Mac without a fan can hold. It gets hot and slows down. Auto stays smoother
+超出无风扇 Mac 的承受能力，会发热并变慢。“自动”更流畅
+Больше, чем выдержит Mac без вентилятора: он нагреется и замедлится. «Авто» плавнее
+أكثر مما يتحمله جهاز Mac بلا مروحة، فيسخن ويتباطأ. «تلقائي» أكثر سلاسة
+Plus que ce qu'un Mac sans ventilateur peut tenir. Il chauffe et ralentit. Auto reste plus fluide
+बिना पंखे वाला Mac इतना नहीं संभाल सकता। वह गर्म होकर धीमा हो जाता है। ऑटो ज़्यादा स्मूद रहता है
+ファンのない Mac が保てる値を超えています。熱くなって遅くなります。自動の方が滑らかです
+팬 없는 Mac이 유지할 수 있는 값을 넘습니다. 뜨거워져 느려집니다. 자동이 더 부드럽습니다
+Más de lo que aguanta un Mac sin ventilador. Se calienta y se frena. Auto va más fluido
 
 The most frames the game renders each second
 游戏每秒最多渲染的帧数
@@ -904,6 +1298,9 @@ The most frames the game renders each second
 أقصى عدد إطارات ترسمها اللعبة في الثانية
 Le nombre maximal d’images que le jeu rend par seconde
 गेम एक सेकंड में ज़्यादा से ज़्यादा इतने फ़्रेम बनाता है
+ゲームが 1 秒間に描画する最大フレーム数
+게임이 1초에 렌더링하는 최대 프레임 수
+El máximo de fotogramas que el juego renderiza por segundo
 
 Auto
 自动
@@ -911,6 +1308,9 @@ Auto
 تلقائي
 Auto
 ऑटो
+自動
+자동
+Auto
 
 Frame generation
 帧生成
@@ -918,6 +1318,9 @@ Frame generation
 توليد الإطارات
 Génération d’images
 फ़्रेम जनरेशन
+フレーム生成
+프레임 생성
+Generación de fotogramas
 
 Needs macOS 26 or newer
 需要 macOS 26 或更高版本
@@ -925,6 +1328,9 @@ Needs macOS 26 or newer
 يتطلب macOS 26 أو أحدث
 Nécessite macOS 26 ou plus récent
 macOS 26 या नया चाहिए
+macOS 26 以降が必要です
+macOS 26 이상이 필요합니다
+Requiere macOS 26 o posterior
 
 Off
 关闭
@@ -932,6 +1338,9 @@ Off
 إيقاف
 Non
 बंद
+オフ
+끔
+No
 
 Only rendered frames
 仅渲染帧
@@ -939,6 +1348,9 @@ Only rendered frames
 إطارات مرسومة فقط
 Images rendues seulement
 सिर्फ़ रेंडर किए फ़्रेम
+描画フレームのみ
+렌더링한 프레임만
+Solo fotogramas renderizados
 
 {1} generated for each rendered frame
 每个渲染帧生成 {1} 帧
@@ -946,6 +1358,9 @@ Images rendues seulement
 {1} مولّد لكل إطار مرسوم
 {1} générée(s) par image rendue
 हर रेंडर फ़्रेम पर {1} बनाया गया
+描画 1 フレームにつき {1} フレームを生成
+렌더링 프레임 하나마다 {1}개 생성
+{1} generados por cada fotograma renderizado
 
 Up to {1} FPS
 最高 {1} FPS
@@ -953,6 +1368,9 @@ Up to {1} FPS
 حتى {1} FPS
 Jusqu’à {1} FPS
 {1} FPS तक
+最大 {1} FPS
+최대 {1} FPS
+Hasta {1} FPS
 
 {1} rendered, up to {2} FPS shown
 渲染 {1}，最高显示 {2} FPS
@@ -960,6 +1378,9 @@ Jusqu’à {1} FPS
 {1} مرسومة، ويُعرض حتى {2} FPS
 {1} rendues, jusqu’à {2} FPS affichés
 {1} रेंडर, {2} FPS तक दिखते हैं
+描画 {1}、表示は最大 {2} FPS
+렌더링 {1}, 최대 {2} FPS 표시
+{1} renderizados, hasta {2} FPS mostrados
 
 {1} rendered, the rest made by MetalFX
 渲染 {1} 帧，其余由 MetalFX 生成
@@ -967,6 +1388,9 @@ Jusqu’à {1} FPS
 {1} مرسومة، والباقي يصنعه MetalFX
 {1} rendues, le reste créé par MetalFX
 {1} रेंडर, बाकी MetalFX बनाता है
+描画 {1}、残りは MetalFX が生成
+렌더링 {1}, 나머지는 MetalFX가 생성
+{1} renderizados, el resto los crea MetalFX
 
 Every frame is rendered by the game
 每一帧都由游戏渲染
@@ -974,6 +1398,9 @@ Every frame is rendered by the game
 كل إطار ترسمه اللعبة
 Chaque image est rendue par le jeu
 हर फ़्रेम गेम ही बनाता है
+すべてのフレームをゲームが描画します
+모든 프레임을 게임이 렌더링합니다
+El juego renderiza todos los fotogramas
 
 How frames are made
 帧的生成方式
@@ -981,6 +1408,9 @@ How frames are made
 طريقة صنع الإطارات
 Méthode de génération
 फ़्रेम कैसे बनते हैं
+フレームの作り方
+프레임 생성 방식
+Cómo se crean los fotogramas
 
 This Mac uses MetalFX. The other methods need an M5 or newer
 这台 Mac 使用 MetalFX。其他方式需要 M5 或更新芯片
@@ -988,6 +1418,9 @@ This Mac uses MetalFX. The other methods need an M5 or newer
 يستخدم هذا الـ Mac تقنية MetalFX. الطرق الأخرى تحتاج إلى M5 أو أحدث
 Ce Mac utilise MetalFX. Les autres méthodes demandent un M5 ou plus récent
 यह Mac MetalFX इस्तेमाल करता है। बाकी तरीकों को M5 या नया चाहिए
+この Mac は MetalFX を使います。他の方式には M5 以降が必要です
+이 Mac은 MetalFX를 사용합니다. 다른 방식은 M5 이상이 필요합니다
+Este Mac usa MetalFX. Los otros métodos requieren un M5 o posterior
 
 3x and 4x always follow the game's own movement
 3x 和 4x 始终跟随游戏自身的运动
@@ -995,6 +1428,9 @@ Ce Mac utilise MetalFX. Les autres méthodes demandent un M5 ou plus récent
 3x و4x يتبعان دائمًا حركة اللعبة نفسها
 3x et 4x suivent toujours le mouvement du jeu
 3x और 4x हमेशा गेम की गति के साथ चलते हैं
+3x と 4x は常にゲーム自体の動きに従います
+3x와 4x는 항상 게임 자체의 움직임을 따릅니다
+3x y 4x siguen siempre el movimiento del propio juego
 
 Smart
 智能
@@ -1002,6 +1438,9 @@ Smart
 ذكي
 Intelligent
 स्मार्ट
+スマート
+스마트
+Inteligente
 
 Fast
 快速
@@ -1009,6 +1448,9 @@ Fast
 سريع
 Rapide
 तेज़
+高速
+빠름
+Rápido
 
 Checks every movement against both frames. The cleanest picture
 用前后两帧核对每个运动。画面最干净
@@ -1016,6 +1458,9 @@ Checks every movement against both frames. The cleanest picture
 يقارن كل حركة بالإطارين. أنقى صورة
 Vérifie chaque mouvement sur les deux images. L’image la plus propre
 हर हरकत दोनों फ़्रेम से जाँचता है। सबसे साफ़ तस्वीर
+すべての動きを前後のフレームと照合します。最もきれいです
+모든 움직임을 앞뒤 프레임과 비교합니다. 가장 깨끗한 화면입니다
+Comprueba cada movimiento con ambos fotogramas. La imagen más limpia
 
 Like Smart, with a quicker search. A little less exact on smoke and wires
 与“智能”相似，但搜索更快。烟雾和电线略不精确
@@ -1023,6 +1468,9 @@ Like Smart, with a quicker search. A little less exact on smoke and wires
 مثل «ذكي» مع بحث أسرع. أقل دقة قليلًا مع الدخان والأسلاك
 Comme Intelligent, en plus rapide. Un peu moins précis sur la fumée et les câbles
 स्मार्ट जैसा, पर तेज़ खोज। धुएँ और तारों पर थोड़ा कम सटीक
+スマートと同様で、探索が速い方式です。煙や電線の精度は少し落ちます
+스마트와 같지만 더 빨리 찾습니다. 연기와 전선은 조금 덜 정확합니다
+Como Inteligente, con una búsqueda más rápida. Algo menos exacto en humo y cables
 
 Moves the last frame along with the game. MetalFX takes over in hard spots
 让上一帧随游戏移动。困难区域由 MetalFX 处理
@@ -1030,6 +1478,9 @@ Moves the last frame along with the game. MetalFX takes over in hard spots
 يحرّك الإطار الأخير مع اللعبة. ويتولى MetalFX الأماكن الصعبة
 Déplace la dernière image avec le jeu. MetalFX prend le relais aux endroits difficiles
 पिछले फ़्रेम को गेम के साथ आगे बढ़ाता है। मुश्किल जगह MetalFX सँभालता है
+直前のフレームをゲームの動きに合わせて動かします。難しい部分は MetalFX が担当します
+마지막 프레임을 게임에 맞춰 움직입니다. 어려운 부분은 MetalFX가 맡습니다
+Mueve el último fotograma con el juego. MetalFX se encarga de las zonas difíciles
 
 Apple's own frame generation
 Apple 自家的帧生成
@@ -1037,6 +1488,9 @@ Apple 自家的帧生成
 توليد الإطارات من Apple
 La génération d’images d’Apple
 Apple का अपना फ़्रेम जनरेशन
+Apple 純正のフレーム生成
+Apple의 자체 프레임 생성
+La generación de fotogramas de Apple
 
 While you play
 游戏时
@@ -1044,6 +1498,9 @@ While you play
 أثناء اللعب
 Pendant le jeu
 खेलते समय
+プレイ中
+플레이하는 동안
+Mientras juegas
 
 Show frame rate
 显示帧率
@@ -1051,6 +1508,9 @@ Show frame rate
 إظهار معدل الإطارات
 Afficher la fréquence d’images
 फ़्रेम रेट दिखाएँ
+フレームレートを表示
+프레임 속도 표시
+Mostrar los FPS
 
 Frames on screen, CPU and GPU, in the corner of the game
 在游戏角落显示屏幕帧数、CPU 和 GPU
@@ -1058,6 +1518,9 @@ Frames on screen, CPU and GPU, in the corner of the game
 الإطارات على الشاشة وCPU وGPU في زاوية اللعبة
 Images à l’écran, CPU et GPU, dans un coin du jeu
 गेम के कोने में स्क्रीन के फ़्रेम, CPU और GPU
+画面の FPS、CPU、GPU をゲームの隅に表示
+화면 프레임, CPU, GPU를 게임 구석에 표시
+Fotogramas en pantalla, CPU y GPU, en la esquina del juego
 
 Ask about open apps
 询问已打开的应用
@@ -1065,6 +1528,9 @@ Ask about open apps
 السؤال عن التطبيقات المفتوحة
 Demander pour les apps ouvertes
 खुले ऐप्स के बारे में पूछें
+開いているアプリを確認
+열린 앱 확인
+Preguntar por las apps abiertas
 
 Before you play, offers to quit apps that use a lot of memory
 开始游戏前，提示退出占用大量内存的应用
@@ -1072,6 +1538,9 @@ Before you play, offers to quit apps that use a lot of memory
 قبل اللعب، يعرض إغلاق التطبيقات التي تستهلك ذاكرة كبيرة
 Avant de jouer, propose de quitter les apps qui utilisent beaucoup de mémoire
 खेलने से पहले ज़्यादा मेमोरी लेने वाले ऐप्स बंद करने को पूछता है
+プレイ前に、メモリを多く使うアプリの終了を提案します
+플레이하기 전에 메모리를 많이 쓰는 앱을 종료할지 묻습니다
+Antes de jugar, ofrece cerrar apps que usan mucha memoria
 
 Picture on the Play page
 主页图片
@@ -1079,6 +1548,9 @@ Picture on the Play page
 صورة في صفحة اللعب
 Image sur la page Jouer
 खेलें पेज पर तस्वीर
+プレイページの画像
+플레이 페이지의 그림
+Imagen en la página Jugar
 
 A frame from your last session. It stays on this Mac
 上次游戏的一帧画面。只保存在这台 Mac 上
@@ -1086,6 +1558,9 @@ A frame from your last session. It stays on this Mac
 إطار من جلستك الأخيرة. يبقى على هذا الـ Mac
 Une image de votre dernière session. Elle reste sur ce Mac
 पिछले सेशन का एक फ़्रेम। यह इसी Mac पर रहता है
+前回のセッションの 1 フレーム。この Mac の外には出ません
+지난 세션의 한 장면입니다. 이 Mac에만 남습니다
+Un fotograma de tu última sesión. Se queda en este Mac
 
 Rendered by the game
 游戏渲染
@@ -1093,6 +1568,9 @@ Rendered by the game
 ترسمه اللعبة
 Rendu par le jeu
 गेम ने रेंडर किया
+ゲームが描画
+게임이 렌더링
+Renderizado por el juego
 
 Built by MetalFX
 MetalFX 生成
@@ -1100,6 +1578,9 @@ MetalFX 生成
 يبنيه MetalFX
 Créé par MetalFX
 MetalFX ने बनाया
+MetalFX が生成
+MetalFX가 생성
+Construido por MetalFX
 
 Sharpened for your display
 为你的显示器锐化
@@ -1107,6 +1588,9 @@ Sharpened for your display
 موضّح لشاشتك
 Affiné pour votre écran
 आपकी स्क्रीन के लिए साफ़
+ディスプレイに合わせて鮮明化
+디스플레이에 맞춰 선명하게
+Afinado para tu pantalla
 
 Stretched by macOS
 由 macOS 拉伸
@@ -1114,6 +1598,9 @@ Stretched by macOS
 يمدّده macOS
 Étiré par macOS
 macOS ने फैलाया
+macOS が拡大
+macOS가 확대
+Ampliado por macOS
 
 Changed by you. Click to undo.
 你已更改。点按可撤销。
@@ -1121,6 +1608,9 @@ Changed by you. Click to undo.
 غيّرته أنت. انقر للتراجع.
 Modifié par vous. Cliquez pour annuler.
 आपने बदला। वापस करने के लिए क्लिक करें।
+変更済みです。クリックで元に戻します。
+직접 바꾼 값입니다. 클릭하면 되돌립니다.
+Lo cambiaste tú. Haz clic para deshacer.
 
 Undo your change to {1}
 撤销对“{1}”的更改
@@ -1128,6 +1618,9 @@ Undo your change to {1}
 التراجع عن تغيير {1}
 Annuler votre changement : {1}
 {1} में किया बदलाव वापस लें
+「{1}」の変更を元に戻す
+{1} 변경 되돌리기
+Deshacer tu cambio en {1}
 
 {1} frees the pointer. Fn F10 opens the in-game settings.
 {1} 释放鼠标指针。Fn F10 打开游戏内设置。
@@ -1135,6 +1628,9 @@ Annuler votre changement : {1}
 {1} يحرّر المؤشر. Fn F10 يفتح الإعدادات داخل اللعبة.
 {1} libère le pointeur. Fn F10 ouvre les réglages en jeu.
 {1} से पॉइंटर छूटता है। Fn F10 से गेम की सेटिंग्स खुलती हैं।
+{1} でポインタを解放します。Fn F10 でゲーム内設定が開きます。
+{1}(으)로 포인터를 풉니다. Fn F10은 게임 안 설정을 엽니다.
+{1} libera el puntero. Fn F10 abre los ajustes dentro del juego.
 
 Controller
 手柄
@@ -1142,6 +1638,9 @@ Controller
 يد التحكم
 Manette
 कंट्रोलर
+コントローラー
+컨트롤러
+Mando
 
 Keyboard and Mouse
 键盘和鼠标
@@ -1149,6 +1648,9 @@ Keyboard and Mouse
 لوحة المفاتيح والفأرة
 Clavier et souris
 कीबोर्ड और माउस
+キーボードとマウス
+키보드와 마우스
+Teclado y ratón
 
 On foot
 步行
@@ -1156,6 +1658,9 @@ On foot
 سيرًا على الأقدام
 À pied
 पैदल
+徒歩
+걸을 때
+A pie
 
 Move
 移动
@@ -1163,6 +1668,9 @@ Move
 الحركة
 Se déplacer
 चलना
+移動
+이동
+Moverse
 
 Sprint, jump
 冲刺、跳跃
@@ -1170,6 +1678,9 @@ Sprint, jump
 الركض والقفز
 Sprint, saut
 दौड़, कूद
+ダッシュ、ジャンプ
+달리기, 점프
+Correr, saltar
 
 Crouch, cover
 下蹲、掩体
@@ -1177,6 +1688,9 @@ Crouch, cover
 الانحناء والاحتماء
 S’accroupir, se couvrir
 झुकना, आड़
+しゃがむ、カバー
+앉기, 엄폐
+Agacharse, cubrirse
 
 Aim, fire
 瞄准、开火
@@ -1184,6 +1698,9 @@ Aim, fire
 التصويب والإطلاق
 Viser, tirer
 निशाना, फ़ायर
+照準、射撃
+조준, 발사
+Apuntar, disparar
 
 Right, left click
 右键、左键
@@ -1191,6 +1708,9 @@ Right, left click
 النقر الأيمن والأيسر
 Clic droit, gauche
 दायाँ, बायाँ क्लिक
+右クリック、左クリック
+오른쪽, 왼쪽 클릭
+Clic derecho, izquierdo
 
 Interact
 互动
@@ -1198,6 +1718,9 @@ Interact
 التفاعل
 Interagir
 इंटरैक्ट
+インタラクト
+상호작용
+Interactuar
 
 Weapon wheel
 武器轮盘
@@ -1205,6 +1728,9 @@ Weapon wheel
 عجلة الأسلحة
 Roue des armes
 हथियार व्हील
+武器ホイール
+무기 휠
+Rueda de armas
 
 Driving
 驾驶
@@ -1212,6 +1738,9 @@ Driving
 القيادة
 Conduite
 ड्राइविंग
+運転
+운전
+Conducir
 
 Get in or out
 上车或下车
@@ -1219,6 +1748,9 @@ Get in or out
 الركوب أو النزول
 Monter ou descendre
 चढ़ना या उतरना
+乗る・降りる
+타기, 내리기
+Subir o bajar
 
 Gas
 油门
@@ -1226,6 +1758,9 @@ Gas
 الوقود
 Accélérer
 गैस
+アクセル
+가속
+Acelerar
 
 Brake, reverse
 刹车、倒车
@@ -1233,6 +1768,9 @@ Brake, reverse
 الفرامل والرجوع
 Frein, marche arrière
 ब्रेक, रिवर्स
+ブレーキ、バック
+브레이크, 후진
+Frenar, marcha atrás
 
 Steer
 转向
@@ -1240,6 +1778,9 @@ Steer
 التوجيه
 Tourner
 मोड़ना
+ハンドル
+조향
+Girar
 
 Handbrake
 手刹
@@ -1247,6 +1788,9 @@ Handbrake
 فرملة اليد
 Frein à main
 हैंडब्रेक
+サイドブレーキ
+핸드브레이크
+Freno de mano
 
 Horn, radio
 喇叭、电台
@@ -1254,6 +1798,9 @@ Horn, radio
 البوق والراديو
 Klaxon, radio
 हॉर्न, रेडियो
+クラクション、ラジオ
+경적, 라디오
+Claxon, radio
 
 Phone and menus
 手机和菜单
@@ -1261,6 +1808,9 @@ Phone and menus
 الهاتف والقوائم
 Téléphone et menus
 फ़ोन और मेन्यू
+電話とメニュー
+전화와 메뉴
+Teléfono y menús
 
 Move, phone
 移动、手机
@@ -1268,6 +1818,9 @@ Move, phone
 التنقّل والهاتف
 Navigation, téléphone
 चुनना, फ़ोन
+移動、電話
+이동, 전화
+Moverse, teléfono
 
 Arrow keys
 方向键
@@ -1275,6 +1828,9 @@ Arrow keys
 مفاتيح الأسهم
 Touches fléchées
 ऐरो की
+矢印キー
+화살표 키
+Teclas de flecha
 
 Accept
 确认
@@ -1282,6 +1838,9 @@ Accept
 قبول
 Valider
 स्वीकार
+決定
+확인
+Aceptar
 
 Back
 返回
@@ -1289,6 +1848,9 @@ Back
 رجوع
 Retour
 वापस
+戻る
+뒤로
+Atrás
 
 Pause, view
 暂停、视角
@@ -1296,6 +1858,9 @@ Pause, view
 الإيقاف والعرض
 Pause, vue
 पॉज़, व्यू
+ポーズ、視点
+일시 정지, 시점
+Pausa, vista
 
 Change keys
 更改按键
@@ -1303,6 +1868,9 @@ Change keys
 تغيير المفاتيح
 Changer les touches
 की बदलें
+キーを変更
+키 변경
+Cambiar teclas
 
 Mouse and steering
 鼠标和转向
@@ -1310,6 +1878,9 @@ Mouse and steering
 الفأرة والتوجيه
 Souris et direction
 माउस और स्टीयरिंग
+マウスとハンドル
+마우스와 조향
+Ratón y dirección
 
 Mouse input
 鼠标输入
@@ -1317,6 +1888,9 @@ Mouse input
 إدخال الفأرة
 Utiliser la souris
 माउस इनपुट
+マウス入力
+마우스 입력
+Entrada del ratón
 
 Mouse sensitivity
 鼠标灵敏度
@@ -1324,6 +1898,9 @@ Mouse sensitivity
 حساسية الفأرة
 Sensibilité de la souris
 माउस की संवेदनशीलता
+マウス感度
+마우스 감도
+Sensibilidad del ratón
 
 Smooth steering
 平滑转向
@@ -1331,6 +1908,9 @@ Smooth steering
 توجيه سلس
 Direction fluide
 स्मूद स्टीयरिंग
+滑らかなハンドル
+부드러운 조향
+Dirección suave
 
 Reset Mouse and Steering
 重置鼠标和转向
@@ -1338,6 +1918,9 @@ Reset Mouse and Steering
 إعادة ضبط الفأرة والتوجيه
 Réinitialiser souris et direction
 माउस और स्टीयरिंग रीसेट करें
+マウスとハンドルをリセット
+마우스와 조향 초기화
+Restablecer ratón y dirección
 
 Keys you change in the game are kept for the next start.
 你在游戏中更改的按键会保留到下次启动。
@@ -1345,6 +1928,9 @@ Keys you change in the game are kept for the next start.
 تُحفظ المفاتيح التي تغيّرها في اللعبة للمرة القادمة.
 Les touches changées dans le jeu sont gardées pour la prochaine fois.
 गेम में बदली गई की अगली बार भी बनी रहती हैं।
+ゲーム内で変えたキーは、次回の起動でも保たれます。
+게임에서 바꾼 키는 다음 실행에도 유지됩니다.
+Las teclas que cambies en el juego se conservan para el próximo inicio.
 
 Connect a controller
 连接手柄
@@ -1352,6 +1938,9 @@ Connect a controller
 وصّل يد تحكم
 Connectez une manette
 कंट्रोलर जोड़ें
+コントローラーを接続
+컨트롤러 연결
+Conecta un mando
 
 Pair DualSense, DualShock or Xbox over Bluetooth, or plug it in.
 通过蓝牙配对 DualSense、DualShock 或 Xbox 手柄，或用线连接。
@@ -1359,6 +1948,9 @@ Pair DualSense, DualShock or Xbox over Bluetooth, or plug it in.
 اقرن DualSense أو DualShock أو Xbox عبر بلوتوث، أو وصّله بسلك.
 Jumelez une DualSense, DualShock ou Xbox en Bluetooth, ou branchez-la.
 DualSense, DualShock या Xbox को Bluetooth से जोड़ें, या केबल लगाएँ।
+DualSense、DualShock、Xbox を Bluetooth でペアリングするか、ケーブルで接続します。
+DualSense, DualShock, Xbox를 Bluetooth로 연결하거나 케이블로 꽂으세요.
+Enlaza un DualSense, DualShock o Xbox por Bluetooth, o conéctalo por cable.
 
 Press a button to test it.
 按任意按钮进行测试。
@@ -1366,6 +1958,9 @@ Press a button to test it.
 اضغط زرًا لاختباره.
 Appuyez sur un bouton pour la tester.
 जाँचने के लिए कोई बटन दबाएँ।
+ボタンを押してテストします。
+버튼을 눌러 시험해 보세요.
+Pulsa un botón para probarlo.
 
 Open Bluetooth
 打开蓝牙
@@ -1373,6 +1968,9 @@ Open Bluetooth
 فتح بلوتوث
 Ouvrir Bluetooth
 Bluetooth खोलें
+Bluetooth を開く
+Bluetooth 열기
+Abrir Bluetooth
 
 Input
 输入
@@ -1380,6 +1978,9 @@ Input
 الإدخال
 Entrée
 इनपुट
+入力
+입력
+Entrada
 
 Use controllers
 使用手柄
@@ -1387,6 +1988,9 @@ Use controllers
 استخدام أيدي التحكم
 Utiliser les manettes
 कंट्रोलर इस्तेमाल करें
+コントローラーを使う
+컨트롤러 사용
+Usar mandos
 
 Rumble
 震动
@@ -1394,6 +1998,9 @@ Rumble
 الاهتزاز
 Vibration
 वाइब्रेशन
+振動
+진동
+Vibración
 
 Where the controller supports it
 如果手柄支持
@@ -1401,6 +2008,9 @@ Where the controller supports it
 إذا كانت يد التحكم تدعمه
 Si la manette le permet
 अगर कंट्रोलर में हो
+対応するコントローラーのみ
+컨트롤러가 지원하는 경우
+Si el mando lo permite
 
 Sticks
 摇杆
@@ -1408,6 +2018,9 @@ Sticks
 العصي
 Sticks
 स्टिक
+スティック
+스틱
+Palancas
 
 Dead zone
 死区
@@ -1415,6 +2028,9 @@ Dead zone
 المنطقة الميتة
 Zone morte
 डेड ज़ोन
+デッドゾーン
+데드존
+Zona muerta
 
 Remap Buttons…
 重新映射按键…
@@ -1422,6 +2038,9 @@ Remap Buttons…
 إعادة تعيين الأزرار…
 Réattribuer les boutons…
 बटन बदलें…
+ボタンを割り当て直す…
+버튼 다시 지정…
+Reasignar botones…
 
 Changes apply the next time you play. Stick speed and curves are in the game: press Fn F10.
 更改将在下次游戏时生效。摇杆速度和曲线在游戏内设置：按 Fn F10。
@@ -1429,6 +2048,9 @@ Changes apply the next time you play. Stick speed and curves are in the game: pr
 تُطبَّق التغييرات في المرة القادمة. سرعة العصي ومنحنياتها داخل اللعبة: اضغط Fn F10.
 Les changements s’appliquent à la prochaine partie. La vitesse et les courbes des sticks sont dans le jeu : Fn F10.
 बदलाव अगली बार लागू होंगे। स्टिक की गति और कर्व गेम में हैं: Fn F10 दबाएँ।
+変更は次回のプレイから適用されます。スティックの速度と曲線はゲーム内で Fn F10 を押して変えます。
+변경 사항은 다음 플레이부터 적용됩니다. 스틱 속도와 곡선은 게임에서 Fn F10을 누르세요.
+Los cambios se aplican la próxima vez. La velocidad y curva de las palancas están en el juego: pulsa Fn F10.
 
 Button mapping
 按键映射
@@ -1436,6 +2058,9 @@ Button mapping
 تعيين الأزرار
 Attribution des boutons
 बटन मैपिंग
+ボタンの割り当て
+버튼 배치
+Asignación de botones
 
 Pick a physical button for each action. Occupied buttons swap places. Changes apply next launch.
 为每个操作选择一个实体按键。已占用的按键会互换。更改将在下次启动时生效。
@@ -1443,6 +2068,9 @@ Pick a physical button for each action. Occupied buttons swap places. Changes ap
 اختر زرًا فعليًا لكل إجراء. الأزرار المستخدمة تتبادل أماكنها. تُطبَّق التغييرات عند التشغيل القادم.
 Choisissez un bouton pour chaque action. Les boutons déjà pris échangent leur place. Appliqué au prochain lancement.
 हर काम के लिए एक बटन चुनें। पहले से लगे बटन आपस में बदल जाते हैं। अगली बार लागू होगा।
+各操作に使う実際のボタンを選びます。使用中のボタンは入れ替わります。変更は次回起動時に適用されます。
+각 동작에 쓸 실제 버튼을 고르세요. 이미 쓰는 버튼은 서로 바뀝니다. 다음 실행부터 적용됩니다.
+Elige un botón físico para cada acción. Los ocupados se intercambian. Se aplica en el próximo inicio.
 
 Restore defaults
 恢复默认
@@ -1450,6 +2078,9 @@ Restore defaults
 استعادة الافتراضي
 Rétablir par défaut
 डिफ़ॉल्ट लौटाएँ
+初期設定に戻す
+기본값 복원
+Restaurar valores
 
 Done
 完成
@@ -1457,6 +2088,9 @@ Done
 تم
 OK
 हो गया
+完了
+완료
+Hecho
 
 New games compile these on first run. Playing gets smoother once they finish.
 新游戏首次运行时会编译着色器。完成后游戏会更流畅。
@@ -1464,6 +2098,9 @@ New games compile these on first run. Playing gets smoother once they finish.
 تُجمّعها الألعاب الجديدة عند أول تشغيل. يصبح اللعب أكثر سلاسة بعد اكتمالها.
 Les nouveaux jeux les compilent au premier lancement. Le jeu devient plus fluide ensuite.
 नए गेम पहली बार इन्हें बनाते हैं। पूरा होने पर गेम ज़्यादा स्मूद चलता है।
+新しいゲームは初回にこれらをコンパイルします。終わると滑らかになります。
+새 게임은 처음 실행할 때 이것을 컴파일합니다. 끝나면 더 부드러워집니다.
+Los juegos nuevos los compilan la primera vez. Al terminar, todo va más fluido.
 
 Skip Waiting
 跳过等待
@@ -1471,6 +2108,9 @@ Skip Waiting
 تخطّي الانتظار
 Ne pas attendre
 इंतज़ार छोड़ें
+待たずに進む
+기다리지 않기
+Omitir la espera
 
 Skip
 跳过
@@ -1478,6 +2118,9 @@ Skip
 تخطّي
 Passer
 छोड़ें
+スキップ
+건너뛰기
+Omitir
 
 built this session
 本次已生成
@@ -1485,6 +2128,9 @@ built this session
 بُنيت في هذه الجلسة
 créés cette session
 इस सेशन में बने
+このセッションで作成
+이번 세션에 만듦
+creados en esta sesión
 
 left
 剩余
@@ -1492,6 +2138,9 @@ left
 المتبقي
 restants
 बाकी
+残り
+남음
+restantes
 
 time left
 剩余时间
@@ -1499,6 +2148,9 @@ time left
 الوقت المتبقي
 temps restant
 बचा समय
+残り時間
+남은 시간
+tiempo restante
 
 shaders saved
 已保存的着色器
@@ -1506,6 +2158,9 @@ shaders saved
 المظلّلات المحفوظة
 shaders enregistrés
 सहेजे गए शेडर
+保存済みシェーダー
+저장된 셰이더
+shaders guardados
 
 on this Mac
 占用空间
@@ -1513,6 +2168,9 @@ on this Mac
 على هذا الـ Mac
 sur ce Mac
 इस Mac पर
+この Mac 上
+이 Mac에
+en este Mac
 
 built again only after an update
 仅在更新后重新生成
@@ -1520,6 +2178,9 @@ built again only after an update
 تُبنى مجددًا بعد التحديث فقط
 recréés seulement après une mise à jour
 सिर्फ़ अपडेट के बाद फिर बनते हैं
+作り直すのはアップデート後だけ
+업데이트 후에만 다시 만듦
+solo se rehacen tras una actualización
 
 Ready
 就绪
@@ -1527,6 +2188,9 @@ Ready
 جاهز
 Prêt
 तैयार
+準備完了
+준비됨
+Listo
 
 No recent queue readings. Check the in-game counter or the bridge setup guide.
 没有最新的队列数据。请查看游戏内计数器或安装指南。
@@ -1534,6 +2198,9 @@ No recent queue readings. Check the in-game counter or the bridge setup guide.
 لا توجد قراءات حديثة للقائمة. راجع العدّاد داخل اللعبة أو دليل الإعداد.
 Pas de données récentes. Regardez le compteur en jeu ou le guide d’installation.
 कतार का नया डेटा नहीं है। गेम का काउंटर या सेटअप गाइड देखें।
+最近のキュー情報がありません。ゲーム内カウンターか、ブリッジの設定ガイドを確認してください。
+최근 대기열 정보가 없습니다. 게임 안 표시나 브리지 설정 가이드를 확인하세요.
+Sin lecturas recientes de la cola. Mira el contador del juego o la guía del puente.
 
 Start a game in Silvex to see the current shader queue.
 在 Silvex 中启动游戏即可查看当前着色器队列。
@@ -1541,6 +2208,9 @@ Start a game in Silvex to see the current shader queue.
 ابدأ لعبة في Silvex لترى قائمة المظلّلات الحالية.
 Lancez un jeu dans Silvex pour voir la file des shaders.
 शेडर की कतार देखने के लिए Silvex में गेम चलाएँ।
+現在のシェーダーキューを見るには、Silvex でゲームを起動します。
+현재 셰이더 대기열을 보려면 Silvex에서 게임을 시작하세요.
+Inicia un juego en Silvex para ver la cola de shaders.
 
 The current queue is clear. New scenes can add more shaders.
 当前队列已清空。新场景可能会添加更多着色器。
@@ -1548,6 +2218,9 @@ The current queue is clear. New scenes can add more shaders.
 القائمة الحالية فارغة. قد تضيف المشاهد الجديدة المزيد.
 La file est vide. De nouvelles scènes peuvent en ajouter.
 अभी कतार खाली है। नए सीन और शेडर जोड़ सकते हैं।
+現在のキューは空です。新しい場面でシェーダーが増えることがあります。
+현재 대기열이 비었습니다. 새로운 장면에서 셰이더가 더 생길 수 있습니다.
+La cola está vacía. Las escenas nuevas pueden añadir más shaders.
 
 The estimate follows recent compilation speed. New scenes can add more work.
 预计时间基于最近的编译速度。新场景可能会增加工作量。
@@ -1555,6 +2228,9 @@ The estimate follows recent compilation speed. New scenes can add more work.
 يعتمد التقدير على سرعة التجميع الأخيرة. قد تضيف المشاهد الجديدة عملًا.
 L’estimation suit la vitesse récente. De nouvelles scènes peuvent ajouter du travail.
 अंदाज़ा हाल की रफ़्तार से है। नए सीन काम बढ़ा सकते हैं।
+予測は最近のコンパイル速度に基づきます。新しい場面で作業が増えることがあります。
+예상 시간은 최근 컴파일 속도를 따릅니다. 새로운 장면에서 작업이 늘 수 있습니다.
+La estimación sigue la velocidad reciente. Las escenas nuevas pueden añadir trabajo.
 
 Select a game in your library first.
 请先在游戏库中选择一个游戏。
@@ -1562,6 +2238,9 @@ Select a game in your library first.
 اختر لعبة من مكتبتك أولًا.
 Choisissez d’abord un jeu.
 पहले अपनी लाइब्रेरी से गेम चुनें।
+先にライブラリでゲームを選んでください。
+먼저 라이브러리에서 게임을 선택하세요.
+Selecciona antes un juego de tu biblioteca.
 
 {1} shaders, {2}
 {1} 个着色器，{2}
@@ -1569,6 +2248,9 @@ Choisissez d’abord un jeu.
 {1} من المظلّلات، {2}
 {1} shaders, {2}
 {1} शेडर, {2}
+シェーダー {1} 個、{2}
+셰이더 {1}개, {2}
+{1} shaders, {2}
 
 Measuring cache…
 正在统计缓存…
@@ -1576,6 +2258,9 @@ Measuring cache…
 جارٍ قياس الذاكرة المخبأة…
 Mesure du cache…
 कैश नापा जा रहा है…
+キャッシュを計測中…
+캐시 측정 중…
+Midiendo la caché…
 
 No Metal cache found for this installation.
 未找到此安装的 Metal 缓存。
@@ -1583,6 +2268,9 @@ No Metal cache found for this installation.
 لم يُعثر على ذاكرة Metal مخبأة لهذا التثبيت.
 Aucun cache Metal pour cette installation.
 इस इंस्टॉलेशन का Metal कैश नहीं मिला।
+このインストールの Metal キャッシュは見つかりません。
+이 설치에서 Metal 캐시를 찾지 못했습니다.
+No hay caché de Metal para esta instalación.
 
 Options
 选项
@@ -1590,6 +2278,9 @@ Options
 الخيارات
 Options
 विकल्प
+オプション
+옵션
+Opciones
 
 Wait for shaders
 等待着色器
@@ -1597,6 +2288,9 @@ Wait for shaders
 انتظار المظلّلات
 Attendre les shaders
 शेडर का इंतज़ार करें
+シェーダーを待つ
+셰이더 기다리기
+Esperar a los shaders
 
 Wait
 等待
@@ -1604,6 +2298,9 @@ Wait
 انتظار
 Attendre
 इंतज़ार
+待つ
+기다리기
+Esperar
 
 Shows a small panel until the queue is empty. You can skip it
 在队列清空前显示一个小面板。可以跳过
@@ -1611,6 +2308,9 @@ Shows a small panel until the queue is empty. You can skip it
 يعرض لوحة صغيرة حتى تفرغ القائمة. يمكنك تخطّيها
 Affiche un petit panneau jusqu’à la fin de la file. Vous pouvez le passer
 कतार खाली होने तक छोटा पैनल दिखाता है। आप इसे छोड़ सकते हैं
+キューが空になるまで小さなパネルを表示します。スキップもできます
+대기열이 빌 때까지 작은 창을 띄웁니다. 건너뛸 수 있습니다
+Muestra un panel pequeño hasta que la cola se vacíe. Puedes omitirlo
 
 Saved shaders
 已保存的着色器
@@ -1618,6 +2318,9 @@ Saved shaders
 المظلّلات المحفوظة
 Shaders enregistrés
 सहेजे गए शेडर
+保存したシェーダー
+저장된 셰이더
+Shaders guardados
 
 Refresh
 刷新
@@ -1625,6 +2328,9 @@ Refresh
 تحديث
 Actualiser
 रीफ़्रेश
+更新
+새로 고침
+Actualizar
 
 Back Up…
 备份…
@@ -1632,6 +2338,9 @@ Back Up…
 نسخ احتياطي…
 Sauvegarder…
 बैकअप लें…
+バックアップ…
+백업…
+Copia de seguridad…
 
 Close the game before backing up. Keep shader files private.
 备份前请关闭游戏。请勿公开着色器文件。
@@ -1639,6 +2348,9 @@ Close the game before backing up. Keep shader files private.
 أغلق اللعبة قبل النسخ. أبقِ ملفات المظلّلات خاصة.
 Fermez le jeu avant la sauvegarde. Gardez les fichiers de shaders pour vous.
 बैकअप से पहले गेम बंद करें। शेडर फ़ाइलें निजी रखें।
+バックアップの前にゲームを閉じてください。シェーダーファイルは共有しないでください。
+백업하기 전에 게임을 닫으세요. 셰이더 파일은 공유하지 마세요.
+Cierra el juego antes de copiar. No compartas los archivos de shaders.
 
 Queue data unavailable
 无队列数据
@@ -1646,6 +2358,9 @@ Queue data unavailable
 بيانات القائمة غير متاحة
 Données de la file indisponibles
 कतार का डेटा नहीं है
+キュー情報がありません
+대기열 정보 없음
+Sin datos de la cola
 
 queue data unavailable
 无队列数据
@@ -1653,6 +2368,9 @@ queue data unavailable
 بيانات القائمة غير متاحة
 données de la file indisponibles
 कतार का डेटा नहीं है
+キュー情報がありません
+대기열 정보 없음
+sin datos de la cola
 
 Queue clear
 队列已清空
@@ -1660,6 +2378,9 @@ Queue clear
 القائمة فارغة
 File vide
 कतार खाली
+キューは空です
+대기열 비어 있음
+Cola vacía
 
 queue clear
 队列已清空
@@ -1667,6 +2388,9 @@ queue clear
 القائمة فارغة
 file vide
 कतार खाली
+キューは空です
+대기열 비어 있음
+cola vacía
 
 Compiling shaders
 正在编译着色器
@@ -1674,6 +2398,9 @@ Compiling shaders
 جارٍ تجميع المظلّلات
 Compilation des shaders
 शेडर बन रहे हैं
+シェーダーをコンパイル中
+셰이더 컴파일 중
+Compilando shaders
 
 compiling shaders
 正在编译着色器
@@ -1681,6 +2408,9 @@ compiling shaders
 جارٍ تجميع المظلّلات
 compilation des shaders
 शेडर बन रहे हैं
+シェーダーをコンパイル中
+셰이더 컴파일 중
+compilando shaders
 
 Checking the queue
 正在检查队列
@@ -1688,6 +2418,9 @@ Checking the queue
 جارٍ فحص القائمة
 Vérification de la file
 कतार जाँची जा रही है
+キューを確認中
+대기열 확인 중
+Comprobando la cola
 
 checking the queue
 正在检查队列
@@ -1695,6 +2428,9 @@ checking the queue
 جارٍ فحص القائمة
 vérification de la file
 कतार जाँची जा रही है
+キューを確認中
+대기열 확인 중
+comprobando la cola
 
 Waiting for the engine
 正在等待引擎
@@ -1702,6 +2438,9 @@ Waiting for the engine
 في انتظار المحرّك
 En attente du moteur
 इंजन का इंतज़ार
+エンジンを待っています
+엔진 기다리는 중
+Esperando al motor
 
 No session running
 没有正在运行的游戏
@@ -1709,6 +2448,9 @@ No session running
 لا توجد جلسة قيد التشغيل
 Aucune partie en cours
 कोई सेशन नहीं चल रहा
+実行中のセッションはありません
+실행 중인 세션 없음
+Ninguna sesión en curso
 
 Frames detected. Waiting for the shader queue.
 已检测到画面。正在等待着色器队列。
@@ -1716,6 +2458,9 @@ Frames detected. Waiting for the shader queue.
 ظهرت الإطارات. في انتظار قائمة المظلّلات.
 Images détectées. En attente de la file des shaders.
 फ़्रेम मिले। शेडर कतार का इंतज़ार।
+フレームを検出しました。シェーダーキューを待っています。
+프레임을 감지했습니다. 셰이더 대기열을 기다립니다.
+Fotogramas detectados. Esperando la cola de shaders.
 
 First launch can take a few minutes while the engine builds components.
 首次启动时引擎需要生成组件，可能需要几分钟。
@@ -1723,6 +2468,9 @@ First launch can take a few minutes while the engine builds components.
 قد يستغرق أول تشغيل بضع دقائق بينما يبني المحرّك مكوّناته.
 Le premier lancement peut prendre quelques minutes, le temps que le moteur prépare ses composants.
 पहली बार कुछ मिनट लग सकते हैं, इंजन अपने हिस्से बनाता है।
+初回起動は、エンジンが部品を作るため数分かかることがあります。
+첫 실행은 엔진이 구성 요소를 만드느라 몇 분 걸릴 수 있습니다.
+El primer inicio puede tardar unos minutos mientras el motor crea sus componentes.
 
 First launch can take a few minutes while the engine builds components. {1}
 首次启动时引擎需要生成组件，可能需要几分钟。{1}
@@ -1730,6 +2478,9 @@ First launch can take a few minutes while the engine builds components. {1}
 قد يستغرق أول تشغيل بضع دقائق بينما يبني المحرّك مكوّناته. {1}
 Le premier lancement peut prendre quelques minutes, le temps que le moteur prépare ses composants. {1}
 पहली बार कुछ मिनट लग सकते हैं, इंजन अपने हिस्से बनाता है। {1}
+初回起動は、エンジンが部品を作るため数分かかることがあります。{1}
+첫 실행은 엔진이 구성 요소를 만드느라 몇 분 걸릴 수 있습니다. {1}
+El primer inicio puede tardar unos minutos mientras el motor crea sus componentes. {1}
 
 Starting the engine. Waiting for the first frame.
 正在启动引擎，等待第一帧画面。
@@ -1737,6 +2488,9 @@ Starting the engine. Waiting for the first frame.
 جارٍ بدء المحرّك. في انتظار أول إطار.
 Démarrage du moteur. En attente de la première image.
 इंजन शुरू हो रहा है। पहले फ़्रेम का इंतज़ार।
+エンジンを起動しています。最初のフレームを待っています。
+엔진을 시작합니다. 첫 프레임을 기다립니다.
+Iniciando el motor. Esperando el primer fotograma.
 
 Starting the engine. Waiting for the first frame. {1}
 正在启动引擎，等待第一帧画面。{1}
@@ -1744,6 +2498,9 @@ Starting the engine. Waiting for the first frame. {1}
 جارٍ بدء المحرّك. في انتظار أول إطار. {1}
 Démarrage du moteur. En attente de la première image. {1}
 इंजन शुरू हो रहा है। पहले फ़्रेम का इंतज़ार। {1}
+エンジンを起動しています。最初のフレームを待っています。{1}
+엔진을 시작합니다. 첫 프레임을 기다립니다. {1}
+Iniciando el motor. Esperando el primer fotograma. {1}
 
 Starting the engine
 正在启动引擎
@@ -1751,6 +2508,9 @@ Starting the engine
 جارٍ بدء المحرّك
 Démarrage du moteur
 इंजन शुरू हो रहा है
+エンジンを起動中
+엔진 시작 중
+Iniciando el motor
 
 Engine running
 引擎正在运行
@@ -1758,6 +2518,9 @@ Engine running
 المحرّك قيد التشغيل
 Le moteur est en marche
 इंजन चल रहा है
+エンジン動作中
+엔진 실행 중
+Motor en marcha
 
 Shader queue clear
 着色器队列已清空
@@ -1765,6 +2528,9 @@ Shader queue clear
 قائمة المظلّلات فارغة
 File des shaders vide
 शेडर कतार खाली
+シェーダーキューは空です
+셰이더 대기열 비어 있음
+Cola de shaders vacía
 
 waiting for shaders
 等待着色器
@@ -1772,6 +2538,9 @@ waiting for shaders
 في انتظار المظلّلات
 en attente des shaders
 शेडर का इंतज़ार
+シェーダーを待っています
+셰이더 기다리는 중
+esperando a los shaders
 
 This game uses its own launcher.
 这个游戏使用自己的启动器。
@@ -1779,6 +2548,9 @@ This game uses its own launcher.
 تستخدم هذه اللعبة مشغّلها الخاص.
 Ce jeu utilise son propre lanceur.
 यह गेम अपना लॉन्चर इस्तेमाल करता है।
+このゲームは独自のランチャーを使います。
+이 게임은 자체 런처를 사용합니다.
+Este juego usa su propio lanzador.
 
 Finish the steps below. Silvex then installs its engine by itself.
 完成下面的步骤，Silvex 会自动安装自带的引擎。
@@ -1786,6 +2558,9 @@ Finish the steps below. Silvex then installs its engine by itself.
 أكمل الخطوات أدناه، ثم يثبّت Silvex محرّكه تلقائيًا.
 Terminez les étapes ci-dessous. Silvex installe ensuite son moteur tout seul.
 नीचे के कदम पूरे करें। फिर Silvex अपना इंजन खुद इंस्टॉल करता है।
+下の手順を済ませてください。その後、Silvex がエンジンを自動でインストールします。
+아래 단계를 마치세요. 그러면 Silvex가 엔진을 알아서 설치합니다.
+Completa los pasos de abajo. Después Silvex instala su motor por sí solo.
 
 Updates keep your games and saves.
 更新会保留你的游戏和存档。
@@ -1793,6 +2568,9 @@ Updates keep your games and saves.
 تحافظ التحديثات على ألعابك وملفات الحفظ.
 Les mises à jour gardent vos jeux et vos sauvegardes.
 अपडेट से आपके गेम और सेव सुरक्षित रहते हैं।
+アップデートしてもゲームとセーブは残ります。
+업데이트해도 게임과 세이브는 유지됩니다.
+Las actualizaciones conservan tus juegos y partidas.
 
 {1} free
 {1} 可用
@@ -1800,6 +2578,9 @@ Les mises à jour gardent vos jeux et vos sauvegardes.
 {1} متاحة
 {1} libres
 {1} खाली
+空き {1}
+{1} 사용 가능
+{1} libres
 
 Example installation
 示例安装
@@ -1807,6 +2588,9 @@ Example installation
 تثبيت تجريبي
 Installation d’exemple
 नमूना इंस्टॉलेशन
+インストールの例
+설치 예시
+Instalación de ejemplo
 
 Space unknown
 空间未知
@@ -1814,6 +2598,9 @@ Space unknown
 المساحة غير معروفة
 Espace inconnu
 जगह पता नहीं
+容量不明
+공간 알 수 없음
+Espacio desconocido
 
 Engine
 引擎
@@ -1821,6 +2608,9 @@ Engine
 المحرّك
 Moteur
 इंजन
+エンジン
+엔진
+Motor
 
 Install
 安装
@@ -1828,6 +2618,9 @@ Install
 تثبيت
 Installer
 इंस्टॉल करें
+インストール
+설치
+Instalar
 
 Open Page
 打开页面
@@ -1835,6 +2628,9 @@ Open Page
 فتح الصفحة
 Ouvrir la page
 पेज खोलें
+ページを開く
+페이지 열기
+Abrir la página
 
 Choose .dmg
 选择 .dmg
@@ -1842,6 +2638,9 @@ Choose .dmg
 اختيار .dmg
 Choisir le .dmg
 .dmg चुनें
+.dmg を選択
+.dmg 선택
+Elegir .dmg
 
 Retry
 重试
@@ -1849,6 +2648,9 @@ Retry
 إعادة المحاولة
 Réessayer
 फिर कोशिश करें
+再試行
+다시 시도
+Reintentar
 
 Retry & Play
 重试并开始
@@ -1856,6 +2658,9 @@ Retry & Play
 أعد المحاولة والعب
 Réessayer et jouer
 फिर कोशिश करके खेलें
+再試行してプレイ
+다시 시도 후 플레이
+Reintentar y jugar
 
 A newer build is ready, with better water. It takes about a minute.
 有更新的版本，水面效果更好。大约需要一分钟。
@@ -1863,6 +2668,9 @@ A newer build is ready, with better water. It takes about a minute.
 يتوفر إصدار أحدث بماء أفضل. يستغرق نحو دقيقة.
 Une version plus récente est prête, avec une eau améliorée. Environ une minute.
 नया बिल्ड तैयार है, पानी बेहतर है। लगभग एक मिनट लगेगा।
+水が改善された新しいビルドがあります。約 1 分かかります。
+물이 개선된 새 빌드가 준비되었습니다. 약 1분 걸립니다.
+Hay una versión más nueva, con mejor agua. Tarda alrededor de un minuto.
 
 A new engine is ready: the game's full picture, 2x to 4x frame generation and any frame rate.
 新引擎已就绪：完整画面、2x 到 4x 帧生成和任意帧率。
@@ -1870,6 +2678,9 @@ A new engine is ready: the game's full picture, 2x to 4x frame generation and an
 محرّك جديد جاهز: صورة كاملة وتوليد إطارات من 2x إلى 4x وأي معدل إطارات.
 Un nouveau moteur est prêt : image complète, génération d’images 2x à 4x et toute fréquence.
 नया इंजन तैयार है: पूरी तस्वीर, 2x से 4x फ़्रेम जनरेशन और कोई भी फ़्रेम रेट।
+新しいエンジンがあります。ゲーム本来の画面、2x〜4x のフレーム生成、自由なフレームレートに対応します。
+새 엔진이 준비되었습니다. 게임의 온전한 화면, 2x~4x 프레임 생성, 원하는 프레임 속도를 지원합니다.
+Hay un motor nuevo: la imagen completa del juego, generación de 2x a 4x y cualquier tasa de fotogramas.
 
 Update available for steadier frames and less memory.
 有更新：帧更稳定，内存占用更少。
@@ -1877,6 +2688,9 @@ Update available for steadier frames and less memory.
 يتوفر تحديث لإطارات أثبت وذاكرة أقل.
 Mise à jour disponible : images plus stables et moins de mémoire.
 अपडेट उपलब्ध: स्थिर फ़्रेम और कम मेमोरी।
+フレームが安定し、メモリも減るアップデートがあります。
+프레임이 더 안정되고 메모리를 덜 쓰는 업데이트가 있습니다.
+Actualización disponible: fotogramas más estables y menos memoria.
 
 Update available for smoother audio.
 有更新：声音更流畅。
@@ -1884,6 +2698,9 @@ Update available for smoother audio.
 يتوفر تحديث لصوت أكثر سلاسة.
 Mise à jour disponible pour un son plus fluide.
 अपडेट उपलब्ध: बेहतर आवाज़।
+音が滑らかになるアップデートがあります。
+소리가 더 매끄러운 업데이트가 있습니다.
+Actualización disponible: sonido más fluido.
 
 Update Engine
 更新引擎
@@ -1891,6 +2708,9 @@ Update Engine
 تحديث المحرّك
 Mettre à jour
 इंजन अपडेट करें
+エンジンをアップデート
+엔진 업데이트
+Actualizar el motor
 
 Repair
 修复
@@ -1898,6 +2718,9 @@ Repair
 إصلاح
 Réparer
 ठीक करें
+修復
+복구
+Reparar
 
 Check Setup
 检查设置
@@ -1905,6 +2728,9 @@ Check Setup
 فحص الإعداد
 Vérifier
 सेटअप जाँचें
+設定を確認
+설정 확인
+Comprobar la instalación
 
 Game and saves
 游戏和存档
@@ -1912,6 +2738,9 @@ Game and saves
 اللعبة وملفات الحفظ
 Jeu et sauvegardes
 गेम और सेव
+ゲームとセーブ
+게임과 세이브
+Juego y partidas
 
 Local game
 本地游戏
@@ -1919,6 +2748,9 @@ Local game
 لعبة محلية
 Jeu local
 लोकल गेम
+ローカルのゲーム
+로컬 게임
+Juego local
 
 Choose your own game folder or .exe.
 选择你自己的游戏文件夹或 .exe。
@@ -1926,6 +2758,9 @@ Choose your own game folder or .exe.
 اختر مجلد لعبتك أو ملف .exe.
 Choisissez le dossier de votre jeu ou son .exe.
 अपने गेम का फ़ोल्डर या .exe चुनें।
+自分のゲームフォルダか .exe を選んでください。
+내 게임 폴더나 .exe를 선택하세요.
+Elige la carpeta de tu juego o su .exe.
 
 Rename
 重命名
@@ -1933,6 +2768,9 @@ Rename
 إعادة التسمية
 Renommer
 नाम बदलें
+名前を変更
+이름 변경
+Cambiar nombre
 
 Remove
 移除
@@ -1940,6 +2778,9 @@ Remove
 إزالة
 Retirer
 हटाएँ
+取り除く
+제거
+Quitar
 
 Add Game
 添加游戏
@@ -1947,6 +2788,9 @@ Add Game
 إضافة لعبة
 Ajouter un jeu
 गेम जोड़ें
+ゲームを追加
+게임 추가
+Añadir juego
 
 Saves
 存档
@@ -1954,6 +2798,9 @@ Saves
 ملفات الحفظ
 Sauvegardes
 सेव
+セーブ
+세이브
+Partidas
 
 You do not need any saves to play.
 无需存档即可游戏。
@@ -1961,6 +2808,9 @@ You do not need any saves to play.
 لا تحتاج إلى ملفات حفظ لتلعب.
 Aucune sauvegarde n’est nécessaire pour jouer.
 खेलने के लिए सेव की ज़रूरत नहीं।
+プレイにセーブデータは必要ありません。
+플레이하는 데 세이브는 필요 없습니다.
+No necesitas ninguna partida para jugar.
 
 Kept by Silvex for every game.
 由 Silvex 为每个游戏保存。
@@ -1968,6 +2818,9 @@ Silvex хранит их для каждой игры.
 يحتفظ بها Silvex لكل لعبة.
 Gardées par Silvex pour chaque jeu.
 Silvex हर गेम के लिए सँभालता है।
+すべてのゲームについて Silvex が保管します。
+모든 게임의 세이브를 Silvex가 보관합니다.
+Silvex las guarda para cada juego.
 
 None yet. The game makes its first save as you play.
 暂无存档。游戏会在你游玩时创建第一个存档。
@@ -1975,6 +2828,9 @@ None yet. The game makes its first save as you play.
 لا يوجد بعد. تنشئ اللعبة أول ملف حفظ أثناء لعبك.
 Aucune pour l’instant. Le jeu crée la première pendant que vous jouez.
 अभी कोई नहीं। खेलते समय गेम पहला सेव बनाता है।
+まだありません。プレイ中にゲームが最初のセーブを作ります。
+아직 없습니다. 플레이하면 게임이 첫 세이브를 만듭니다.
+Aún no hay. El juego crea la primera mientras juegas.
 
 You can play without choosing one. It is only for backups.
 不选择也可以游戏。仅用于备份。
@@ -1982,6 +2838,9 @@ You can play without choosing one. It is only for backups.
 يمكنك اللعب دون اختيار أي منها. هي للنسخ الاحتياطي فقط.
 Vous pouvez jouer sans choisir. C’est seulement pour les copies.
 बिना चुने भी खेल सकते हैं। यह सिर्फ़ बैकअप के लिए है।
+選ばなくてもプレイできます。バックアップにだけ使います。
+선택하지 않아도 플레이할 수 있습니다. 백업에만 쓰입니다.
+Puedes jugar sin elegir ninguna. Solo sirve para las copias.
 
 Back up before playing
 游戏前备份
@@ -1989,6 +2848,9 @@ Back up before playing
 نسخ احتياطي قبل اللعب
 Sauvegarder avant de jouer
 खेलने से पहले बैकअप
+プレイ前にバックアップ
+플레이 전에 백업
+Copiar antes de jugar
 
 Before play
 游戏前
@@ -1996,6 +2858,9 @@ Before play
 قبل اللعب
 Avant de jouer
 खेलने से पहले
+プレイ前
+플레이 전
+Antes de jugar
 
 Save up to ten verified local copies. Originals are left in place.
 最多保存十份经过验证的本地副本。原文件保持不变。
@@ -2003,6 +2868,9 @@ Save up to ten verified local copies. Originals are left in place.
 يحفظ حتى عشر نسخ محلية موثّقة. تبقى الأصول في مكانها.
 Jusqu’à dix copies locales vérifiées. Les originaux restent en place.
 दस तक जाँची हुई कॉपी। असली फ़ाइलें अपनी जगह रहती हैं।
+確認済みのローカルコピーを 10 個まで保存します。元のデータはそのままです。
+검증된 로컬 사본을 10개까지 저장합니다. 원본은 그대로 둡니다.
+Guarda hasta diez copias locales verificadas. Los originales no se tocan.
 
 Show backups
 显示备份
@@ -2010,6 +2878,9 @@ Show backups
 إظهار النسخ
 Voir les copies
 बैकअप दिखाएँ
+バックアップを表示
+백업 보기
+Ver copias
 
 Choose Saves
 选择存档
@@ -2017,6 +2888,9 @@ Choose Saves
 اختيار ملفات الحفظ
 Choisir les sauvegardes
 सेव चुनें
+セーブを選択
+세이브 선택
+Elegir partidas
 
 About
 关于
@@ -2024,6 +2898,9 @@ About
 حول
 À propos
 परिचय
+情報
+정보
+Acerca de
 
 Build {1}. New versions are listed on GitHub.
 版本号 {1}。新版本发布在 GitHub。
@@ -2031,6 +2908,9 @@ Build {1}. New versions are listed on GitHub.
 الإصدار {1}. تُنشر الإصدارات الجديدة على GitHub.
 Build {1}. Les nouvelles versions sont sur GitHub.
 बिल्ड {1}। नए वर्शन GitHub पर मिलते हैं।
+ビルド {1}。新しいバージョンは GitHub にあります。
+빌드 {1}. 새 버전은 GitHub에 올라옵니다.
+Compilación {1}. Las versiones nuevas se publican en GitHub.
 
 See Releases
 查看版本
@@ -2038,6 +2918,9 @@ See Releases
 عرض الإصدارات
 Voir les versions
 वर्शन देखें
+リリースを見る
+릴리스 보기
+Ver versiones
 
 Setup guide
 安装指南
@@ -2045,6 +2928,9 @@ Setup guide
 دليل الإعداد
 Guide d’installation
 सेटअप गाइड
+設定ガイド
+설정 가이드
+Guía de instalación
 
 Requirements, game compatibility and troubleshooting.
 系统要求、游戏兼容性和故障排除。
@@ -2052,6 +2938,9 @@ Requirements, game compatibility and troubleshooting.
 المتطلبات وتوافق الألعاب وحل المشكلات.
 Configuration requise, compatibilité des jeux et dépannage.
 ज़रूरतें, गेम की अनुकूलता और समस्या समाधान।
+必要条件、ゲームの対応状況、困ったとき。
+요구 사항, 게임 호환성, 문제 해결.
+Requisitos, compatibilidad y solución de problemas.
 
 Open Guide
 打开指南
@@ -2059,6 +2948,9 @@ Open Guide
 فتح الدليل
 Ouvrir le guide
 गाइड खोलें
+ガイドを開く
+가이드 열기
+Abrir la guía
 
 Help
 帮助
@@ -2066,6 +2958,9 @@ Help
 مساعدة
 Aide
 मदद
+ヘルプ
+도움말
+Ayuda
 
 Ask questions in the Silvex group on Telegram.
 在 Silvex 的 Telegram 群组中提问。
@@ -2073,6 +2968,9 @@ Ask questions in the Silvex group on Telegram.
 اطرح أسئلتك في مجموعة Silvex على تيليجرام.
 Posez vos questions dans le groupe Telegram de Silvex.
 Telegram पर Silvex ग्रुप में सवाल पूछें।
+Telegram の Silvex グループで質問できます。
+Telegram의 Silvex 그룹에서 질문하세요.
+Haz tus preguntas en el grupo de Silvex en Telegram.
 
 Only play games you own and trust. Wine can read the files on your Mac.
 只玩你拥有并信任的游戏。Wine 可以读取你 Mac 上的文件。
@@ -2080,6 +2978,9 @@ Only play games you own and trust. Wine can read the files on your Mac.
 العب فقط الألعاب التي تملكها وتثق بها. يمكن لـ Wine قراءة الملفات على جهازك.
 Ne jouez qu’à des jeux que vous possédez et en qui vous avez confiance. Wine peut lire les fichiers de votre Mac.
 सिर्फ़ वही गेम खेलें जो आपके हैं और जिन पर भरोसा है। Wine आपके Mac की फ़ाइलें पढ़ सकता है।
+所有していて信頼できるゲームだけをプレイしてください。Wine は Mac 上のファイルを読めます。
+소유하고 신뢰하는 게임만 플레이하세요. Wine은 Mac의 파일을 읽을 수 있습니다.
+Juega solo a juegos tuyos y de confianza. Wine puede leer los archivos de tu Mac.
 
 Get the engine
 获取引擎
@@ -2087,6 +2988,9 @@ Get the engine
 الحصول على المحرّك
 Obtenir le moteur
 इंजन लें
+エンジンを入手
+엔진 받기
+Obtener el motor
 
 Step {1}
 第 {1} 步
@@ -2094,6 +2998,9 @@ Step {1}
 الخطوة {1}
 Étape {1}
 कदम {1}
+手順 {1}
+{1}단계
+Paso {1}
 
 Checking…
 正在检查…
@@ -2101,6 +3008,9 @@ Checking…
 جارٍ الفحص…
 Vérification…
 जाँच हो रही है…
+確認中…
+확인 중…
+Comprobando…
 
 Apple's Command Line Tools
 Apple 命令行工具
@@ -2108,6 +3018,9 @@ Apple 命令行工具
 أدوات سطر الأوامر من Apple
 Les outils de ligne de commande d’Apple
 Apple के कमांड लाइन टूल
+Apple の Command Line Tools
+Apple Command Line Tools
+Command Line Tools de Apple
 
 Apple's Game Porting Toolkit
 Apple 游戏移植工具包 (Game Porting Toolkit)
@@ -2115,6 +3028,9 @@ Apple Game Porting Toolkit
 حزمة Game Porting Toolkit من Apple
 Le Game Porting Toolkit d’Apple
 Apple का Game Porting Toolkit
+Apple の Game Porting Toolkit
+Apple Game Porting Toolkit
+Game Porting Toolkit de Apple
 
 Select Apple’s Game Porting Toolkit
 选择 Apple 的 Game Porting Toolkit
@@ -2122,6 +3038,9 @@ Select Apple’s Game Porting Toolkit
 اختر Game Porting Toolkit من Apple
 Choisir le Game Porting Toolkit d’Apple
 Apple का Game Porting Toolkit चुनें
+Apple の Game Porting Toolkit を選択
+Apple Game Porting Toolkit 선택
+Selecciona el Game Porting Toolkit de Apple
 
 Install Rosetta
 安装 Rosetta
@@ -2129,6 +3048,9 @@ Install Rosetta
 تثبيت Rosetta
 Installer Rosetta
 Rosetta इंस्टॉल करें
+Rosetta をインストール
+Rosetta 설치
+Instalar Rosetta
 
 Click Install, then follow Apple's window.
 点按“安装”，然后按 Apple 的窗口提示操作。
@@ -2136,6 +3058,9 @@ Click Install, then follow Apple's window.
 انقر «تثبيت» ثم اتبع نافذة Apple.
 Cliquez sur Installer, puis suivez la fenêtre d’Apple.
 इंस्टॉल पर क्लिक करें, फिर Apple की विंडो के अनुसार करें।
+「インストール」をクリックし、Apple のウインドウに従ってください。
+‘설치’를 누른 뒤 Apple 창의 안내를 따르세요.
+Haz clic en Instalar y sigue la ventana de Apple.
 
 Copies Apple's install command. Paste it into Terminal and press Return.
 复制 Apple 的安装命令。将其粘贴到“终端”并按回车键。
@@ -2143,6 +3068,9 @@ Copies Apple's install command. Paste it into Terminal and press Return.
 ينسخ أمر التثبيت من Apple. الصقه في Terminal واضغط Return.
 Copie la commande d’Apple. Collez-la dans le Terminal et appuyez sur Retour.
 Apple का इंस्टॉल कमांड कॉपी करता है। Terminal में पेस्ट करके Return दबाएँ।
+Apple のインストールコマンドをコピーします。ターミナルに貼り付けて Return を押してください。
+Apple의 설치 명령을 복사합니다. 터미널에 붙여 넣고 Return을 누르세요.
+Copia el comando de Apple. Pégalo en Terminal y pulsa Intro.
 
 Sign in to Apple, download the .dmg, then choose it here.
 登录 Apple，下载 .dmg，然后在此处选择。
@@ -2150,6 +3078,9 @@ Sign in to Apple, download the .dmg, then choose it here.
 سجّل الدخول إلى Apple ونزّل ملف .dmg ثم اختره هنا.
 Connectez-vous à Apple, téléchargez le .dmg, puis choisissez-le ici.
 Apple में साइन इन करें, .dmg डाउनलोड करें, फिर यहाँ चुनें।
+Apple にサインインして .dmg をダウンロードし、ここで選んでください。
+Apple에 로그인해 .dmg를 내려받은 뒤 여기서 선택하세요.
+Inicia sesión en Apple, descarga el .dmg y elígelo aquí.
 
 Install Engine
 安装引擎
@@ -2157,6 +3088,9 @@ Install Engine
 تثبيت المحرّك
 Installer le moteur
 इंजन इंस्टॉल करें
+エンジンをインストール
+엔진 설치
+Instalar el motor
 
 Finish the steps above first. Then this takes about a minute and 2 GB.
 请先完成上面的步骤。之后大约需要一分钟和 2 GB 空间。
@@ -2164,6 +3098,9 @@ Finish the steps above first. Then this takes about a minute and 2 GB.
 أكمل الخطوات أعلاه أولًا. ثم يستغرق نحو دقيقة و2 GB.
 Terminez d’abord les étapes ci-dessus. Ensuite, environ une minute et 2 Go.
 पहले ऊपर के कदम पूरे करें। फिर लगभग एक मिनट और 2 GB लगेंगे।
+先に上の手順を済ませてください。その後は約 1 分、2 GB で完了します。
+위 단계를 먼저 마치세요. 그다음 약 1분, 2 GB가 필요합니다.
+Completa antes los pasos de arriba. Después tarda un minuto y ocupa 2 GB.
 
 It is already inside Silvex. Takes about a minute and 2 GB.
 已包含在 Silvex 中。大约需要一分钟和 2 GB 空间。
@@ -2171,6 +3108,9 @@ It is already inside Silvex. Takes about a minute and 2 GB.
 موجود بالفعل داخل Silvex. يستغرق نحو دقيقة و2 GB.
 Il est déjà dans Silvex. Environ une minute et 2 Go.
 यह पहले से Silvex में है। लगभग एक मिनट और 2 GB लगेंगे।
+すでに Silvex に入っています。約 1 分、2 GB です。
+이미 Silvex 안에 있습니다. 약 1분, 2 GB가 필요합니다.
+Ya viene dentro de Silvex. Tarda un minuto y ocupa 2 GB.
 
 Hide Small Window
 隐藏小窗口
@@ -2178,6 +3118,9 @@ Hide Small Window
 إخفاء النافذة الصغيرة
 Masquer la petite fenêtre
 छोटी विंडो छिपाएँ
+小さなウインドウを隠す
+작은 창 숨기기
+Ocultar la ventana pequeña
 
 Show Small Window
 显示小窗口
@@ -2185,6 +3128,9 @@ Show Small Window
 إظهار النافذة الصغيرة
 Afficher la petite fenêtre
 छोटी विंडो दिखाएँ
+小さなウインドウを表示
+작은 창 보기
+Mostrar la ventana pequeña
 
 Don't Open the Game
 不要打开游戏
@@ -2192,6 +3138,9 @@ Don't Open the Game
 عدم فتح اللعبة
 Ne pas ouvrir le jeu
 गेम न खोलें
+ゲームを開かない
+게임 열지 않기
+No abrir el juego
 
 done
 已完成
@@ -2199,6 +3148,9 @@ done
 مكتمل
 terminé
 पूरा
+完了
+완료
+hecho
 
 elapsed
 已用时间
@@ -2206,6 +3158,9 @@ elapsed
 الوقت المنقضي
 écoulé
 बीता समय
+経過
+경과
+transcurrido
 
 Your game opens when setup finishes. Your game files stay where they are.
 安装完成后将打开游戏。你的游戏文件保持原位。
@@ -2213,6 +3168,9 @@ Your game opens when setup finishes. Your game files stay where they are.
 تُفتح لعبتك عند انتهاء الإعداد. تبقى ملفاتها في مكانها.
 Votre jeu s’ouvre à la fin. Ses fichiers restent où ils sont.
 सेटअप पूरा होने पर गेम खुलेगा। गेम की फ़ाइलें अपनी जगह रहेंगी।
+設定が終わるとゲームが開きます。ゲームファイルは今の場所のままです。
+설정이 끝나면 게임이 열립니다. 게임 파일은 제자리에 있습니다.
+Tu juego se abre al terminar. Sus archivos se quedan donde están.
 
 You can keep using your Mac. Your game files stay where they are.
 你可以继续使用 Mac。你的游戏文件保持原位。
@@ -2220,6 +3178,9 @@ You can keep using your Mac. Your game files stay where they are.
 يمكنك مواصلة استخدام جهازك. تبقى ملفات اللعبة في مكانها.
 Vous pouvez continuer à utiliser votre Mac. Les fichiers du jeu restent où ils sont.
 आप Mac इस्तेमाल करते रह सकते हैं। गेम की फ़ाइलें अपनी जगह रहेंगी।
+そのまま Mac を使えます。ゲームファイルは今の場所のままです。
+Mac을 계속 써도 됩니다. 게임 파일은 제자리에 있습니다.
+Puedes seguir usando tu Mac. Los archivos del juego se quedan donde están.
 
 Keep Silvex open until this finishes.
 完成前请保持 Silvex 打开。
@@ -2227,6 +3188,9 @@ Keep Silvex open until this finishes.
 أبقِ Silvex مفتوحًا حتى ينتهي هذا.
 Gardez Silvex ouvert jusqu’à la fin.
 पूरा होने तक Silvex खुला रखें।
+終わるまで Silvex を開いたままにしてください。
+끝날 때까지 Silvex를 열어 두세요.
+Deja Silvex abierto hasta que termine.
 
 Setting up Silvex
 正在安装 Silvex
@@ -2234,6 +3198,9 @@ Setting up Silvex
 جارٍ إعداد Silvex
 Installation de Silvex
 Silvex सेटअप हो रहा है
+Silvex を準備中
+Silvex 설정 중
+Configurando Silvex
 
 Hide this. Setup continues.
 隐藏。安装会继续。
@@ -2241,6 +3208,9 @@ Hide this. Setup continues.
 إخفاء. يستمر الإعداد.
 Masquer. L’installation continue.
 छिपाएँ। सेटअप चलता रहेगा।
+隠します。設定は続きます。
+숨기기. 설정은 계속됩니다.
+Ocultar. La instalación continúa.
 
 Hide progress
 隐藏进度
@@ -2248,6 +3218,9 @@ Hide progress
 إخفاء التقدّم
 Masquer la progression
 प्रगति छिपाएँ
+進行状況を隠す
+진행 상황 숨기기
+Ocultar el progreso
 
 Current step
 当前步骤
@@ -2255,6 +3228,9 @@ Current step
 الخطوة الحالية
 Étape en cours
 मौजूदा कदम
+現在の手順
+현재 단계
+Paso actual
 
 Upcoming
 即将进行
@@ -2262,6 +3238,9 @@ Upcoming
 القادم
 À venir
 आगे
+次の手順
+다음 단계
+Siguiente
 
 Check
 检查
@@ -2269,6 +3248,9 @@ Check
 فحص
 Contrôle
 जाँच
+確認
+확인
+Comprobar
 
 Unpack
 解压
@@ -2276,6 +3258,9 @@ Unpack
 فك الضغط
 Extraction
 खोलना
+展開
+압축 풀기
+Extraer
 
 First start
 首次启动
@@ -2283,6 +3268,9 @@ First start
 أول تشغيل
 Premier démarrage
 पहली शुरुआत
+初回起動
+첫 시작
+Primer inicio
 
 Verify
 验证
@@ -2290,6 +3278,9 @@ Verify
 تحقّق
 Validation
 पुष्टि
+検証
+검증
+Verificar
 
 Checking this Mac
 正在检查这台 Mac
@@ -2297,6 +3288,9 @@ Checking this Mac
 جارٍ فحص هذا الـ Mac
 Vérification de ce Mac
 इस Mac की जाँच
+この Mac を確認中
+이 Mac 확인 중
+Comprobando este Mac
 
 Checking the engine
 正在检查引擎
@@ -2304,6 +3298,9 @@ Checking the engine
 جارٍ فحص المحرّك
 Vérification du moteur
 इंजन की जाँच
+エンジンを確認中
+엔진 확인 중
+Comprobando el motor
 
 Unpacking the engine
 正在解压引擎
@@ -2311,6 +3308,9 @@ Unpacking the engine
 جارٍ فك ضغط المحرّك
 Extraction du moteur
 इंजन खोला जा रहा है
+エンジンを展開中
+엔진 압축 푸는 중
+Extrayendo el motor
 
 Adding Apple graphics
 正在添加 Apple 图形组件
@@ -2318,6 +3318,9 @@ Adding Apple graphics
 جارٍ إضافة رسومات Apple
 Ajout des graphismes d’Apple
 Apple ग्राफ़िक्स जोड़े जा रहे हैं
+Apple のグラフィックを追加中
+Apple 그래픽 추가 중
+Añadiendo los gráficos de Apple
 
 Starting Wine for the first time
 首次启动 Wine
@@ -2325,6 +3328,9 @@ Starting Wine for the first time
 تشغيل Wine لأول مرة
 Premier démarrage de Wine
 Wine पहली बार शुरू हो रहा है
+Wine を初めて起動中
+Wine 첫 시작 중
+Iniciando Wine por primera vez
 
 Checking the finished engine
 正在检查完成的引擎
@@ -2332,6 +3338,9 @@ Checking the finished engine
 جارٍ فحص المحرّك المكتمل
 Vérification du moteur terminé
 तैयार इंजन की जाँच
+完成したエンジンを確認中
+완성된 엔진 확인 중
+Comprobando el motor terminado
 
 Making sure the engine inside Silvex is complete.
 确认 Silvex 中的引擎完整。
@@ -2339,6 +3348,9 @@ Making sure the engine inside Silvex is complete.
 التأكد من اكتمال المحرّك داخل Silvex.
 On vérifie que le moteur de Silvex est complet.
 जाँच हो रही है कि Silvex का इंजन पूरा है।
+Silvex に入っているエンジンが完全か確かめています。
+Silvex 안의 엔진이 온전한지 확인합니다.
+Comprueba que el motor incluido en Silvex esté completo.
 
 Copying the engine to your Silvex folder.
 正在将引擎复制到 Silvex 文件夹。
@@ -2346,6 +3358,9 @@ Copying the engine to your Silvex folder.
 نسخ المحرّك إلى مجلد Silvex.
 Copie du moteur dans votre dossier Silvex.
 इंजन आपके Silvex फ़ोल्डर में कॉपी हो रहा है।
+エンジンを Silvex のフォルダにコピーしています。
+엔진을 Silvex 폴더로 복사합니다.
+Copia el motor a tu carpeta de Silvex.
 
 Adding the graphics framework from Apple’s Game Porting Toolkit.
 正在添加 Apple Game Porting Toolkit 的图形框架。
@@ -2353,6 +3368,9 @@ Adding the graphics framework from Apple’s Game Porting Toolkit.
 إضافة إطار الرسومات من Game Porting Toolkit.
 Ajout des graphismes du Game Porting Toolkit d’Apple.
 Apple के Game Porting Toolkit से ग्राफ़िक्स जोड़े जा रहे हैं।
+Apple の Game Porting Toolkit からグラフィックのフレームワークを追加しています。
+Apple Game Porting Toolkit의 그래픽 프레임워크를 추가합니다.
+Añade el framework gráfico del Game Porting Toolkit de Apple.
 
 Wine sets up its Windows folder once. This can take a minute.
 Wine 会设置一次 Windows 文件夹。可能需要一分钟。
@@ -2360,6 +3378,9 @@ Wine один раз создаёт папку Windows. Это может зан
 يُعدّ Wine مجلد Windows مرة واحدة. قد يستغرق دقيقة.
 Wine prépare son dossier Windows une seule fois. Cela peut prendre une minute.
 Wine एक बार अपना Windows फ़ोल्डर बनाता है। एक मिनट लग सकता है।
+Wine が Windows フォルダを一度だけ作ります。1 分ほどかかることがあります。
+Wine이 Windows 폴더를 한 번 만듭니다. 1분쯤 걸릴 수 있습니다.
+Wine crea su carpeta de Windows una sola vez. Puede tardar un minuto.
 
 Checking that everything is in place before you play.
 在你开始游戏前确认一切就绪。
@@ -2367,6 +3388,9 @@ Checking that everything is in place before you play.
 التحقق من أن كل شيء في مكانه قبل أن تلعب.
 On vérifie que tout est en place avant de jouer.
 खेलने से पहले सब कुछ जाँचा जा रहा है।
+プレイ前に、すべてそろっているか確認しています。
+플레이하기 전에 모두 갖춰졌는지 확인합니다.
+Comprueba que todo esté en su sitio antes de jugar.
 
 Installing the engine…
 正在安装引擎…
@@ -2374,6 +3398,9 @@ Installing the engine…
 جارٍ تثبيت المحرّك…
 Installation du moteur…
 इंजन इंस्टॉल हो रहा है…
+エンジンをインストール中…
+엔진 설치 중…
+Instalando el motor…
 
 Checking setup…
 正在检查设置…
@@ -2381,6 +3408,9 @@ Checking setup…
 جارٍ فحص الإعداد…
 Vérification…
 सेटअप जाँचा जा रहा है…
+設定を確認中…
+설정 확인 중…
+Comprobando la instalación…
 
 Backing up saves…
 正在备份存档…
@@ -2388,6 +3418,9 @@ Backing up saves…
 جارٍ نسخ ملفات الحفظ…
 Copie des sauvegardes…
 सेव का बैकअप हो रहा है…
+セーブをバックアップ中…
+세이브 백업 중…
+Copiando las partidas…
 
 Verifying shader backup…
 正在验证着色器备份…
@@ -2395,6 +3428,9 @@ Verifying shader backup…
 جارٍ التحقق من نسخة المظلّلات…
 Vérification de la copie des shaders…
 शेडर बैकअप जाँचा जा रहा है…
+シェーダーのバックアップを検証中…
+셰이더 백업 검증 중…
+Verificando la copia de shaders…
 
 Shader backup verified
 着色器备份已验证
@@ -2402,6 +3438,9 @@ Shader backup verified
 تم التحقق من نسخة المظلّلات
 Copie des shaders vérifiée
 शेडर बैकअप सही है
+シェーダーのバックアップを確認しました
+셰이더 백업 확인됨
+Copia de shaders verificada
 
 Backup verified
 备份已验证
@@ -2409,6 +3448,9 @@ Backup verified
 تم التحقق من النسخة
 Copie vérifiée
 बैकअप सही है
+バックアップを確認しました
+백업 확인됨
+Copia verificada
 
 Setup checked
 设置检查完毕
@@ -2416,6 +3458,9 @@ Setup checked
 تم فحص الإعداد
 Installation vérifiée
 सेटअप जाँचा गया
+設定を確認しました
+설정 확인됨
+Instalación comprobada
 
 Session ended
 游戏已结束
@@ -2423,6 +3468,9 @@ Session ended
 انتهت الجلسة
 Session terminée
 सेशन ख़त्म
+セッション終了
+세션 종료
+Sesión terminada
 
 Session interrupted
 游戏中断
@@ -2430,6 +3478,9 @@ Session interrupted
 انقطعت الجلسة
 Session interrompue
 सेशन बीच में रुका
+セッションが中断されました
+세션 중단됨
+Sesión interrumpida
 
 Check Graphics
 请检查画面设置
@@ -2437,6 +3488,9 @@ Check Graphics
 راجع الرسومات
 Vérifiez les graphismes
 ग्राफ़िक्स देखें
+グラフィックを確認
+그래픽 확인
+Revisa los gráficos
 
 Check your setup
 请检查设置
@@ -2444,6 +3498,9 @@ Check your setup
 راجع الإعداد
 Vérifiez l’installation
 सेटअप देखें
+設定を確認してください
+설정을 확인하세요
+Revisa la instalación
 
 Setup paused
 安装已暂停
@@ -2451,6 +3508,9 @@ Setup paused
 توقّف الإعداد
 Installation en pause
 सेटअप रुका है
+設定を一時停止
+설정 일시 중지됨
+Instalación en pausa
 
 Engine ready
 引擎已就绪
@@ -2458,6 +3518,9 @@ Engine ready
 المحرّك جاهز
 Le moteur est prêt
 इंजन तैयार है
+エンジンの準備完了
+엔진 준비됨
+Motor listo
 
 Toolkit selected
 已选择工具包
@@ -2465,6 +3528,9 @@ Toolkit selected
 تم اختيار الحزمة
 Toolkit choisi
 टूलकिट चुना गया
+Toolkit を選択しました
+Toolkit 선택됨
+Toolkit seleccionado
 
 Game location updated
 游戏位置已更新
@@ -2472,6 +3538,9 @@ Game location updated
 تم تحديث موقع اللعبة
 Emplacement du jeu mis à jour
 गेम की जगह अपडेट हुई
+ゲームの場所を更新しました
+게임 위치 업데이트됨
+Ubicación del juego actualizada
 
 Restored last successful profile
 已恢复上次可用的设置
@@ -2479,6 +3548,9 @@ Restored last successful profile
 تمت استعادة آخر إعداد ناجح
 Derniers réglages valides rétablis
 पिछली सही सेटिंग लौटाई गई
+最後に成功した設定を復元しました
+마지막으로 성공한 설정을 복원했습니다
+Se restauró el último perfil que funcionó
 
 Graphics saved for next launch
 画面设置已保存，下次启动生效
@@ -2486,6 +3558,9 @@ Graphics saved for next launch
 حُفظت الرسومات للتشغيل القادم
 Graphismes enregistrés pour le prochain lancement
 अगली बार के लिए ग्राफ़िक्स सहेजे गए
+グラフィックを次回起動用に保存しました
+다음 실행용 그래픽을 저장했습니다
+Gráficos guardados para el próximo inicio
 
 Previous graphics restored
 已恢复之前的画面设置
@@ -2493,6 +3568,9 @@ Previous graphics restored
 تمت استعادة الرسومات السابقة
 Graphismes précédents rétablis
 पुराने ग्राफ़िक्स लौटाए गए
+前のグラフィックを復元しました
+이전 그래픽을 복원했습니다
+Gráficos anteriores restaurados
 
 Close other apps first?
 先关闭其他应用？
@@ -2500,6 +3578,9 @@ Close other apps first?
 هل تغلق التطبيقات الأخرى أولًا؟
 Fermer d’abord les autres apps ?
 पहले दूसरे ऐप्स बंद करें?
+先に他のアプリを閉じますか？
+먼저 다른 앱을 닫을까요?
+¿Cerrar antes otras apps?
 
 This app is using {1} of memory. The game needs about 11 GB, and this Mac has {2} GB. With fewer apps open, it runs smoother and the sound breaks up less.
 这个应用占用了 {1} 内存。游戏大约需要 11 GB，而这台 Mac 有 {2} GB。打开的应用越少，游戏越流畅，声音也更少断续。
@@ -2507,6 +3588,9 @@ This app is using {1} of memory. The game needs about 11 GB, and this Mac has {2
 يستهلك هذا التطبيق {1} من الذاكرة. تحتاج اللعبة إلى نحو 11 GB، وفي هذا الـ Mac {2} GB. كلما قلّت التطبيقات المفتوحة زادت السلاسة وقلّ تقطّع الصوت.
 Cette app utilise {1} de mémoire. Le jeu a besoin d’environ 11 Go, et ce Mac en a {2}. Avec moins d’apps ouvertes, il est plus fluide et le son se coupe moins.
 यह ऐप {1} मेमोरी ले रहा है। गेम को लगभग 11 GB चाहिए, और इस Mac में {2} GB है। कम ऐप्स खुले हों तो गेम ज़्यादा स्मूद चलता है और आवाज़ कम टूटती है।
+このアプリは {1} のメモリを使っています。ゲームには約 11 GB が必要で、この Mac は {2} GB です。開いているアプリが少ないほど滑らかになり、音切れも減ります。
+이 앱이 메모리 {1}을(를) 쓰고 있습니다. 게임에는 약 11 GB가 필요하고 이 Mac은 {2} GB입니다. 열린 앱이 적을수록 더 부드럽고 소리 끊김도 줄어듭니다.
+Esta app usa {1} de memoria. El juego necesita unos 11 GB y este Mac tiene {2} GB. Con menos apps abiertas va más fluido y el sonido se corta menos.
 
 These apps are using {1} of memory. The game needs about 11 GB, and this Mac has {2} GB. With fewer apps open, it runs smoother and the sound breaks up less.
 这些应用占用了 {1} 内存。游戏大约需要 11 GB，而这台 Mac 有 {2} GB。打开的应用越少，游戏越流畅，声音也更少断续。
@@ -2514,6 +3598,9 @@ These apps are using {1} of memory. The game needs about 11 GB, and this Mac has
 تستهلك هذه التطبيقات {1} من الذاكرة. تحتاج اللعبة إلى نحو 11 GB، وفي هذا الـ Mac {2} GB. كلما قلّت التطبيقات المفتوحة زادت السلاسة وقلّ تقطّع الصوت.
 Ces apps utilisent {1} de mémoire. Le jeu a besoin d’environ 11 Go, et ce Mac en a {2}. Avec moins d’apps ouvertes, il est plus fluide et le son se coupe moins.
 ये ऐप्स {1} मेमोरी ले रहे हैं। गेम को लगभग 11 GB चाहिए, और इस Mac में {2} GB है। कम ऐप्स खुले हों तो गेम ज़्यादा स्मूद चलता है और आवाज़ कम टूटती है।
+これらのアプリは {1} のメモリを使っています。ゲームには約 11 GB が必要で、この Mac は {2} GB です。開いているアプリが少ないほど滑らかになり、音切れも減ります。
+이 앱들이 메모리 {1}을(를) 쓰고 있습니다. 게임에는 약 11 GB가 필요하고 이 Mac은 {2} GB입니다. 열린 앱이 적을수록 더 부드럽고 소리 끊김도 줄어듭니다.
+Estas apps usan {1} de memoria. El juego necesita unos 11 GB y este Mac tiene {2} GB. Con menos apps abiertas va más fluido y el sonido se corta menos.
 
 Each app can still ask you to save your work.
 每个应用仍会提示你保存工作。
@@ -2521,6 +3608,9 @@ Each app can still ask you to save your work.
 سيظل بإمكان كل تطبيق أن يطلب منك حفظ عملك.
 Chaque app peut encore vous demander d’enregistrer votre travail.
 हर ऐप आपसे काम सहेजने को पूछ सकता है।
+各アプリが作業の保存を確認することがあります。
+각 앱이 작업을 저장할지 물을 수 있습니다.
+Cada app puede pedirte que guardes tu trabajo.
 
 Show this before I play
 开始游戏前显示此提示
@@ -2528,6 +3618,9 @@ Show this before I play
 إظهار هذا قبل أن ألعب
 Afficher ceci avant de jouer
 खेलने से पहले यह दिखाएँ
+プレイ前にこれを表示
+플레이하기 전에 표시
+Mostrar esto antes de jugar
 
 Cancel
 取消
@@ -2535,6 +3628,9 @@ Cancel
 إلغاء
 Annuler
 रद्द करें
+キャンセル
+취소
+Cancelar
 
 Play Anyway
 仍然开始
@@ -2542,6 +3638,9 @@ Play Anyway
 العب على أي حال
 Jouer quand même
 फिर भी खेलें
+このままプレイ
+그냥 플레이
+Jugar igualmente
 
 Closing…
 正在关闭…
@@ -2549,6 +3648,9 @@ Closing…
 جارٍ الإغلاق…
 Fermeture…
 बंद हो रहा है…
+閉じています…
+닫는 중…
+Cerrando…
 
 Closing {a}…
 正在关闭 {a}…
@@ -2556,6 +3658,9 @@ Closing {a}…
 جارٍ إغلاق {a}…
 Fermeture de {a}…
 {a} बंद हो रहा है…
+{a} を閉じています…
+{a} 닫는 중…
+Cerrando {a}…
 
 Quit {a} and Play
 退出 {a} 并开始
@@ -2563,6 +3668,9 @@ Quit {a} and Play
 أغلق {a} والعب
 Jouer sans {a}
 {a} बंद करके खेलें
+{a} を終了してプレイ
+{a} 종료 후 플레이
+Cerrar {a} y jugar
 
 Quit {1} Apps and Play
 退出 {1} 个应用并开始
@@ -2570,6 +3678,9 @@ Quit {1} Apps and Play
 أغلق {1} من التطبيقات والعب
 Quitter {1} apps et jouer
 {1} ऐप्स बंद करके खेलें
+{1} 個のアプリを終了してプレイ
+앱 {1}개 종료 후 플레이
+Cerrar {1} apps y jugar
 
 {a} is still open. Finish there, then try again, or play anyway.
 {a} 仍处于打开状态。请先处理完再重试，或直接开始游戏。
@@ -2577,6 +3688,9 @@ Quitter {1} apps et jouer
 ما زال {a} مفتوحًا. أنهِ عملك هناك ثم حاول مجددًا، أو العب على أي حال.
 {a} est encore ouvert. Terminez-y, puis réessayez, ou jouez quand même.
 {a} अभी खुला है। वहाँ काम पूरा करके फिर कोशिश करें, या फिर भी खेलें।
+{a} がまだ開いています。そちらを終えてもう一度試すか、このままプレイしてください。
+{a}이(가) 아직 열려 있습니다. 거기서 마무리한 뒤 다시 시도하거나 그냥 플레이하세요.
+{a} sigue abierta. Termina allí y prueba otra vez, o juega igualmente.
 
 {a} are still open. Finish there, then try again, or play anyway.
 {a} 仍处于打开状态。请先处理完再重试，或直接开始游戏。
@@ -2584,6 +3698,9 @@ Quitter {1} apps et jouer
 ما زالت {a} مفتوحة. أنهِ عملك هناك ثم حاول مجددًا، أو العب على أي حال.
 {a} sont encore ouverts. Terminez-y, puis réessayez, ou jouez quand même.
 {a} अभी खुले हैं। वहाँ काम पूरा करके फिर कोशिश करें, या फिर भी खेलें।
+{a} がまだ開いています。そちらを終えてもう一度試すか、このままプレイしてください。
+{a}이(가) 아직 열려 있습니다. 거기서 마무리한 뒤 다시 시도하거나 그냥 플레이하세요.
+{a} siguen abiertas. Termina allí y prueba otra vez, o juega igualmente.
 
 Counts the frames your Mac really renders. Results vary by scene and heat.
 统计 Mac 实际渲染的帧数。结果因场景和温度而异。
@@ -2591,6 +3708,9 @@ Counts the frames your Mac really renders. Results vary by scene and heat.
 يحسب الإطارات التي يرسمها جهازك فعلًا. تختلف النتائج حسب المشهد والحرارة.
 Compte les images que votre Mac rend vraiment. Le résultat varie selon la scène et la chaleur.
 आपका Mac असल में जितने फ़्रेम बनाता है, उन्हें गिनता है। नतीजे सीन और गर्मी पर निर्भर हैं।
+Mac が実際に描画したフレームを数えます。結果は場面と温度で変わります。
+Mac이 실제로 렌더링한 프레임을 셉니다. 결과는 장면과 온도에 따라 다릅니다.
+Cuenta los fotogramas que tu Mac renderiza de verdad. Varía según la escena y el calor.
 
 Back to Graphics
 返回画面
@@ -2598,6 +3718,9 @@ Back to Graphics
 العودة إلى الرسومات
 Retour aux graphismes
 ग्राफ़िक्स पर वापस
+グラフィックに戻る
+그래픽으로 돌아가기
+Volver a Gráficos
 
 Cancel Test
 取消测试
@@ -2605,6 +3728,9 @@ Cancel Test
 إلغاء الاختبار
 Annuler le test
 टेस्ट रद्द करें
+テストを中止
+테스트 취소
+Cancelar la prueba
 
 Start Test
 开始测试
@@ -2612,6 +3738,9 @@ Start Test
 بدء الاختبار
 Lancer le test
 टेस्ट शुरू करें
+テスト開始
+테스트 시작
+Iniciar la prueba
 
 rendered FPS
 渲染 FPS
@@ -2619,6 +3748,9 @@ rendered FPS
 FPS المرسومة
 FPS rendus
 रेंडर FPS
+描画 FPS
+렌더링 FPS
+FPS renderizados
 
 FPS on screen
 屏幕 FPS
@@ -2626,6 +3758,9 @@ FPS на экране
 FPS على الشاشة
 FPS à l’écran
 स्क्रीन पर FPS
+画面の FPS
+화면 FPS
+FPS en pantalla
 
 1% low
 1% 最低
@@ -2633,6 +3768,9 @@ FPS à l’écran
 أدنى 1%
 1 % les plus bas
 1% सबसे कम
+下位 1%
+하위 1%
+1 % más bajo
 
 1% low {1}
 1% 最低 {1}
@@ -2640,6 +3778,9 @@ FPS à l’écran
 أدنى 1% {1}
 1 % bas {1}
 1% सबसे कम {1}
+下位 1% {1}
+하위 1% {1}
+1 % más bajo {1}
 
 Waiting for the shaders to finish. Go back to the game.
 正在等待着色器完成。请回到游戏。
@@ -2647,6 +3788,9 @@ Waiting for the shaders to finish. Go back to the game.
 في انتظار اكتمال المظلّلات. عد إلى اللعبة.
 En attente de la fin des shaders. Retournez au jeu.
 शेडर पूरे होने का इंतज़ार। गेम में वापस जाएँ।
+シェーダーの完了を待っています。ゲームに戻ってください。
+셰이더가 끝나기를 기다립니다. 게임으로 돌아가세요.
+Esperando a que terminen los shaders. Vuelve al juego.
 
 Keep playing the same route. {1} of {2}
 继续走同一条路线。{1} / {2}
@@ -2654,6 +3798,9 @@ Keep playing the same route. {1} of {2}
 واصل اللعب على المسار نفسه. {1} من {2}
 Continuez sur le même trajet. {1} sur {2}
 उसी रास्ते पर खेलते रहें। {2} में से {1}
+同じルートを続けてください。{1} / {2}
+같은 경로로 계속 플레이하세요. {1} / {2}
+Sigue por la misma ruta. {1} de {2}
 
 Shader data is unavailable. Check the engine in Setup.
 没有着色器数据。请在“设置”中检查引擎。
@@ -2661,6 +3808,9 @@ Shader data is unavailable. Check the engine in Setup.
 بيانات المظلّلات غير متاحة. افحص المحرّك في الإعدادات.
 Données des shaders indisponibles. Vérifiez le moteur dans Réglages.
 शेडर डेटा नहीं है। सेटिंग्स में इंजन जाँचें।
+シェーダー情報がありません。設定でエンジンを確認してください。
+셰이더 정보가 없습니다. 설정에서 엔진을 확인하세요.
+No hay datos de shaders. Revisa el motor en Ajustes.
 
 Waiting for the first frames.
 正在等待第一批画面。
@@ -2668,6 +3818,9 @@ Waiting for the first frames.
 في انتظار أول الإطارات.
 En attente des premières images.
 पहले फ़्रेम का इंतज़ार।
+最初のフレームを待っています。
+첫 프레임을 기다립니다.
+Esperando los primeros fotogramas.
 
 Start the test, then go back to the game and play a route you can repeat.
 开始测试，然后回到游戏，走一条可以重复的路线。
@@ -2675,6 +3828,9 @@ Start the test, then go back to the game and play a route you can repeat.
 ابدأ الاختبار ثم عد إلى اللعبة واسلك مسارًا يمكنك تكراره.
 Lancez le test, retournez au jeu et suivez un trajet que vous pourrez refaire.
 टेस्ट शुरू करें, फिर गेम में ऐसा रास्ता खेलें जिसे दोहरा सकें।
+テストを始めてからゲームに戻り、繰り返せるルートをプレイしてください。
+테스트를 시작한 뒤 게임으로 돌아가 반복할 수 있는 경로로 플레이하세요.
+Inicia la prueba, vuelve al juego y sigue una ruta que puedas repetir.
 
 Play first, then start a test here and go back to the game.
 先开始游戏，然后在此开始测试并回到游戏。
@@ -2682,6 +3838,9 @@ Play first, then start a test here and go back to the game.
 العب أولًا، ثم ابدأ الاختبار هنا وعد إلى اللعبة.
 Lancez d’abord le jeu, puis démarrez un test ici et retournez au jeu.
 पहले खेलें, फिर यहाँ टेस्ट शुरू करके गेम में लौटें।
+先にプレイを始め、ここでテストを開始してゲームに戻ってください。
+먼저 플레이한 다음 여기서 테스트를 시작하고 게임으로 돌아가세요.
+Empieza a jugar, inicia aquí una prueba y vuelve al juego.
 
 Length
 时长
@@ -2689,6 +3848,9 @@ Length
 المدة
 Durée
 अवधि
+長さ
+길이
+Duración
 
 60 seconds
 60 秒
@@ -2696,6 +3858,9 @@ Durée
 60 ثانية
 60 secondes
 60 सेकंड
+60 秒
+60초
+60 segundos
 
 15 minutes
 15 分钟
@@ -2703,6 +3868,9 @@ Durée
 15 دقيقة
 15 minutes
 15 मिनट
+15 分
+15분
+15 minutos
 
 Suggestions
 建议
@@ -2710,6 +3878,9 @@ Suggestions
 اقتراحات
 Suggestions
 सुझाव
+提案
+제안
+Sugerencias
 
 Frame generation off and lighter traffic, for the lowest input delay
 关闭帧生成并减少车流，操作延迟最低
@@ -2717,6 +3888,9 @@ Frame generation off and lighter traffic, for the lowest input delay
 دون توليد إطارات وبحركة مرور أخف، لأقل تأخير
 Sans génération d’images et avec moins de circulation, pour le délai le plus court
 फ़्रेम जनरेशन बंद और कम ट्रैफ़िक, सबसे कम देरी के लिए
+フレーム生成なし、交通量少なめで、入力の遅れを最小にします
+프레임 생성을 끄고 교통량을 줄여 입력 지연을 최소로
+Sin generación de fotogramas y con menos tráfico, para el menor retardo
 
 Undo
 撤销
@@ -2724,6 +3898,9 @@ Undo
 تراجع
 Annuler
 वापस लें
+元に戻す
+되돌리기
+Deshacer
 
 In Use
 使用中
@@ -2731,6 +3908,9 @@ In Use
 مستخدم
 Utilisé
 चालू है
+使用中
+사용 중
+En uso
 
 Use
 使用
@@ -2738,6 +3918,9 @@ Use
 استخدام
 Utiliser
 इस्तेमाल करें
+使う
+사용
+Usar
 
 Try next: {1}
 接下来试试：{1}
@@ -2745,6 +3928,9 @@ Try next: {1}
 جرّب بعدها: {1}
 À essayer : {1}
 आगे आज़माएँ: {1}
+次に試す: {1}
+다음 시도: {1}
+Prueba ahora: {1}
 
 Recent tests
 最近的测试
@@ -2752,6 +3938,9 @@ Recent tests
 الاختبارات الأخيرة
 Tests récents
 हाल के टेस्ट
+最近のテスト
+최근 테스트
+Pruebas recientes
 
 Nothing yet. Compare three runs on the same route.
 暂无记录。请在同一路线上比较三次测试。
@@ -2759,12 +3948,18 @@ Nothing yet. Compare three runs on the same route.
 لا شيء بعد. قارن ثلاث مرات على المسار نفسه.
 Rien pour l’instant. Comparez trois passages sur le même trajet.
 अभी कुछ नहीं। एक ही रास्ते पर तीन बार की तुलना करें।
+まだありません。同じルートで 3 回比べてください。
+아직 없습니다. 같은 경로로 세 번 비교하세요.
+Nada aún. Compara tres pruebas en la misma ruta.
 
 {1}, GPU {2}%
 {1}，GPU {2}%
 {1}, GPU {2}%
 {1}، GPU {2}%
 {1}, GPU {2} %
+{1}, GPU {2}%
+{1}、GPU {2}%
+{1}, GPU {2}%
 {1}, GPU {2}%
 
 Mac was hot
@@ -2773,6 +3968,9 @@ Mac был горячим
 كان الـ Mac ساخنًا
 Mac chaud
 Mac गर्म था
+Mac が熱い状態でした
+Mac이 뜨거웠음
+El Mac estaba caliente
 
 Low memory
 内存不足
@@ -2780,6 +3978,9 @@ Low memory
 ذاكرة منخفضة
 Mémoire faible
 कम मेमोरी
+メモリ不足
+메모리 부족
+Poca memoria
 
 Generated frames
 含生成帧
@@ -2787,6 +3988,9 @@ Generated frames
 إطارات مولّدة
 Images générées
 बनाए गए फ़्रेम
+生成フレーム
+생성된 프레임
+Fotogramas generados
 
 Reached 35
 达到 35
@@ -2794,6 +3998,9 @@ Reached 35
 بلغ 35
 35 atteints
 35 तक पहुँचा
+35 に到達
+35 달성
+Llegó a 35
 
 Below 35
 低于 35
@@ -2801,6 +4008,9 @@ Below 35
 أقل من 35
 Moins de 35
 35 से कम
+35 未満
+35 미만
+Por debajo de 35
 
 Choose your own game folder or its main .exe
 选择你自己的游戏文件夹或主 .exe
@@ -2808,6 +4018,9 @@ Choose your own game folder or its main .exe
 اختر مجلد لعبتك أو ملف .exe الرئيسي
 Choisissez le dossier de votre jeu ou son .exe principal
 अपने गेम का फ़ोल्डर या मुख्य .exe चुनें
+自分のゲームフォルダか、メインの .exe を選択
+내 게임 폴더나 메인 .exe 선택
+Elige la carpeta de tu juego o su .exe principal
 
 Locate the same game folder or executable
 找到同一个游戏的文件夹或程序
@@ -2815,6 +4028,9 @@ Locate the same game folder or executable
 حدّد مجلد اللعبة نفسها أو برنامجها
 Localisez le dossier ou le programme du même jeu
 उसी गेम का फ़ोल्डर या प्रोग्राम चुनें
+同じゲームのフォルダか実行ファイルを指定
+같은 게임 폴더나 실행 파일 지정
+Localiza la misma carpeta o ejecutable del juego
 
 Choose the Game Porting Toolkit .dmg downloaded from Apple.
 选择从 Apple 下载的 Game Porting Toolkit .dmg。
@@ -2822,6 +4038,9 @@ Choose the Game Porting Toolkit .dmg downloaded from Apple.
 اختر ملف .dmg لحزمة Game Porting Toolkit الذي نزّلته من Apple.
 Choisissez le .dmg du Game Porting Toolkit téléchargé chez Apple.
 Apple से डाउनलोड किया Game Porting Toolkit .dmg चुनें।
+Apple からダウンロードした Game Porting Toolkit の .dmg を選択してください。
+Apple에서 내려받은 Game Porting Toolkit .dmg를 선택하세요.
+Elige el .dmg del Game Porting Toolkit descargado de Apple.
 
 Choose a local shader backup destination
 选择着色器备份位置
@@ -2829,6 +4048,9 @@ Choose a local shader backup destination
 اختر مكانًا محليًا لنسخة المظلّلات
 Choisissez où copier les shaders
 शेडर बैकअप की जगह चुनें
+シェーダーのバックアップ先をこの Mac 上で選択
+셰이더를 백업할 로컬 위치 선택
+Elige un destino local para la copia de shaders
 
 Choose a backup destination outside your saves
 选择存档文件夹以外的备份位置
@@ -2836,6 +4058,9 @@ Choose a backup destination outside your saves
 اختر مكانًا للنسخ خارج مجلد الحفظ
 Choisissez un emplacement hors de vos sauvegardes
 सेव फ़ोल्डर के बाहर बैकअप की जगह चुनें
+セーブフォルダの外にバックアップ先を選択
+세이브 폴더 밖의 백업 위치 선택
+Elige un destino para la copia fuera de tus partidas
 
 Remove {a} from Silvex?
 从 Silvex 中移除 {a}？
@@ -2843,6 +4068,9 @@ Remove {a} from Silvex?
 هل تريد إزالة {a} من Silvex؟
 Retirer {a} de Silvex ?
 {a} को Silvex से हटाएँ?
+{a} を Silvex から取り除きますか？
+Silvex에서 {a}을(를) 제거할까요?
+¿Quitar {a} de Silvex?
 
 Your game files and saves will stay on disk.
 你的游戏文件和存档会保留在磁盘上。
@@ -2850,6 +4078,9 @@ Your game files and saves will stay on disk.
 ستبقى ملفات اللعبة والحفظ على القرص.
 Les fichiers du jeu et les sauvegardes restent sur le disque.
 गेम की फ़ाइलें और सेव डिस्क पर रहेंगे।
+ゲームファイルとセーブはディスクに残ります。
+게임 파일과 세이브는 디스크에 남습니다.
+Los archivos del juego y las partidas se quedan en el disco.
 
 Game title
 游戏名称
@@ -2857,6 +4088,9 @@ Game title
 اسم اللعبة
 Nom du jeu
 गेम का नाम
+ゲームの名前
+게임 이름
+Nombre del juego
 
 Save
 保存
@@ -2864,6 +4098,9 @@ Save
 حفظ
 Enregistrer
 सहेजें
+保存
+저장
+Guardar
 
 Play {a}?
 开始 {a}？
@@ -2871,6 +4108,9 @@ Play {a}?
 هل تريد لعب {a}؟
 Jouer à {a} ?
 {a} खेलें?
+{a} をプレイしますか？
+{a}을(를) 플레이할까요?
+¿Jugar a {a}?
 
 Only run compatible files you own and trust. The engine runs local scripts. Wine can access your files.\n\n{a}
 只运行你拥有并信任的兼容文件。引擎会运行本地脚本。Wine 可以访问你的文件。\n\n{a}
@@ -2878,6 +4118,9 @@ Only run compatible files you own and trust. The engine runs local scripts. Wine
 شغّل فقط ملفات متوافقة تملكها وتثق بها. يشغّل المحرّك نصوصًا محلية. يمكن لـ Wine الوصول إلى ملفاتك.\n\n{a}
 Ne lancez que des fichiers compatibles que vous possédez et en qui vous avez confiance. Le moteur exécute des scripts locaux. Wine peut accéder à vos fichiers.\n\n{a}
 सिर्फ़ वही सही फ़ाइलें चलाएँ जो आपकी हैं और भरोसेमंद हैं। इंजन लोकल स्क्रिप्ट चलाता है। Wine आपकी फ़ाइलें देख सकता है।\n\n{a}
+所有していて信頼できる対応ファイルだけを実行してください。エンジンはローカルのスクリプトを実行します。Wine はあなたのファイルにアクセスできます。\n\n{a}
+소유하고 신뢰하는 호환 파일만 실행하세요. 엔진은 로컬 스크립트를 실행합니다. Wine은 내 파일에 접근할 수 있습니다.\n\n{a}
+Ejecuta solo archivos compatibles, tuyos y de confianza. El motor ejecuta scripts locales. Wine puede acceder a tus archivos.\n\n{a}
 
 Restore last working graphics?
 恢复上次可用的画面设置？
@@ -2885,6 +4128,9 @@ Restore last working graphics?
 هل تريد استعادة آخر رسومات عملت؟
 Rétablir les derniers graphismes valides ?
 पिछले सही ग्राफ़िक्स लौटाएँ?
+最後に動いたグラフィックを復元しますか？
+마지막으로 작동한 그래픽을 복원할까요?
+¿Restaurar los últimos gráficos que funcionaron?
 
 The previous session did not finish normally. Restore your last successful profile or cancel to review it.
 上次游戏没有正常结束。可恢复上次可用的设置，或取消并自行检查。
@@ -2892,6 +4138,9 @@ The previous session did not finish normally. Restore your last successful profi
 لم تنتهِ الجلسة السابقة بشكل طبيعي. استعد آخر إعداد ناجح أو ألغِ لمراجعته.
 La dernière session ne s’est pas terminée normalement. Rétablissez les derniers réglages valides ou annulez pour les revoir.
 पिछला सेशन ठीक से ख़त्म नहीं हुआ। पिछली सही सेटिंग लौटाएँ, या देखने के लिए रद्द करें।
+前回のセッションは正常に終わりませんでした。最後に成功した設定を復元するか、キャンセルして確認してください。
+지난 세션이 정상적으로 끝나지 않았습니다. 마지막으로 성공한 설정을 복원하거나 취소하고 살펴보세요.
+La última sesión no terminó bien. Restaura el último perfil que funcionó o cancela para revisarlo.
 
 Restore
 恢复
@@ -2899,6 +4148,9 @@ Restore
 استعادة
 Rétablir
 लौटाएँ
+復元
+복원
+Restaurar
 
 Update the engine?
 更新引擎？
@@ -2906,6 +4158,9 @@ Update the engine?
 هل تريد تحديث المحرّك؟
 Mettre à jour le moteur ?
 इंजन अपडेट करें?
+エンジンをアップデートしますか？
+엔진을 업데이트할까요?
+¿Actualizar el motor?
 
 Repair the engine?
 修复引擎？
@@ -2913,6 +4168,9 @@ Repair the engine?
 هل تريد إصلاح المحرّك؟
 Réparer le moteur ?
 इंजन ठीक करें?
+エンジンを修復しますか？
+엔진을 복구할까요?
+¿Reparar el motor?
 
 Install the engine and play?
 安装引擎并开始游戏？
@@ -2920,6 +4178,9 @@ Install the engine and play?
 هل تريد تثبيت المحرّك واللعب؟
 Installer le moteur et jouer ?
 इंजन इंस्टॉल करके खेलें?
+エンジンをインストールしてプレイしますか？
+엔진을 설치하고 플레이할까요?
+¿Instalar el motor y jugar?
 
 Install the engine?
 安装引擎？
@@ -2927,6 +4188,9 @@ Install the engine?
 هل تريد تثبيت المحرّك؟
 Installer le moteur ?
 इंजन इंस्टॉल करें?
+エンジンをインストールしますか？
+엔진을 설치할까요?
+¿Instalar el motor?
 
 Update
 更新
@@ -2934,6 +4198,9 @@ Update
 تحديث
 Mettre à jour
 अपडेट
+アップデート
+업데이트
+Actualizar
 
 Install & Play
 安装并开始
@@ -2941,6 +4208,9 @@ Install & Play
 ثبّت والعب
 Installer et jouer
 इंस्टॉल करके खेलें
+インストールしてプレイ
+설치 후 플레이
+Instalar y jugar
 
 Silvex replaces the engine files with the newer build it came with. Your games, saves and finished shaders stay in place. This takes about a minute.
 Silvex 会用自带的新版本替换引擎文件。你的游戏、存档和已完成的着色器都会保留。大约需要一分钟。
@@ -2948,6 +4218,9 @@ Silvex заменит файлы движка на новую сборку из 
 يستبدل Silvex ملفات المحرّك بالإصدار الأحدث المرفق معه. تبقى ألعابك وملفات الحفظ والمظلّلات المكتملة. يستغرق نحو دقيقة.
 Silvex remplace les fichiers du moteur par la version plus récente fournie. Vos jeux, sauvegardes et shaders restent en place. Environ une minute.
 Silvex इंजन की फ़ाइलों को अपने साथ आए नए बिल्ड से बदलता है। गेम, सेव और तैयार शेडर वहीं रहते हैं। लगभग एक मिनट लगेगा।
+Silvex がエンジンのファイルを同梱の新しいビルドに置き換えます。ゲーム、セーブ、作成済みシェーダーはそのままです。約 1 分かかります。
+Silvex가 엔진 파일을 함께 들어 있는 새 빌드로 바꿉니다. 게임, 세이브, 완성된 셰이더는 그대로입니다. 약 1분 걸립니다.
+Silvex cambia los archivos del motor por la versión nueva que trae. Tus juegos, partidas y shaders terminados se quedan. Tarda alrededor de un minuto.
 
 Silvex puts the engine files back. Your games and saves stay in place.
 Silvex 会恢复引擎文件。你的游戏和存档会保留。
@@ -2955,6 +4228,9 @@ Silvex восстановит файлы движка. Игры и сохран�
 يعيد Silvex ملفات المحرّك. تبقى ألعابك وملفات الحفظ في مكانها.
 Silvex remet les fichiers du moteur. Vos jeux et sauvegardes restent en place.
 Silvex इंजन की फ़ाइलें वापस रखता है। गेम और सेव वहीं रहते हैं।
+Silvex がエンジンのファイルを元に戻します。ゲームとセーブはそのままです。
+Silvex가 엔진 파일을 되돌려 놓습니다. 게임과 세이브는 그대로입니다.
+Silvex repone los archivos del motor. Tus juegos y partidas se quedan.
 
 Silvex unpacks its new engine beside the one you have, and copies your saves to it. The old engine and its saves stay where they are. This takes about a minute and 2 GB.
 Silvex 会在现有引擎旁解压新引擎，并复制你的存档。旧引擎及其存档保持原位。大约需要一分钟和 2 GB 空间。
@@ -2962,6 +4238,9 @@ Silvex распакует новый движок рядом со старым �
 يفك Silvex محرّكه الجديد بجانب الحالي وينسخ إليه ملفات الحفظ. يبقى المحرّك القديم وملفاته في مكانها. يستغرق نحو دقيقة و2 GB.
 Silvex installe son nouveau moteur à côté de l’ancien et y copie vos sauvegardes. L’ancien moteur et ses sauvegardes restent en place. Environ une minute et 2 Go.
 Silvex नया इंजन पुराने के पास खोलता है और आपके सेव उसमें कॉपी करता है। पुराना इंजन और उसके सेव वहीं रहते हैं। लगभग एक मिनट और 2 GB लगेंगे।
+Silvex が新しいエンジンを今のものの隣に展開し、セーブをコピーします。古いエンジンとそのセーブはそのまま残ります。約 1 分、2 GB です。
+Silvex가 새 엔진을 기존 엔진 옆에 풀고 세이브를 복사합니다. 이전 엔진과 세이브는 그대로 있습니다. 약 1분, 2 GB가 필요합니다.
+Silvex extrae su motor nuevo junto al que tienes y copia allí tus partidas. El motor anterior y sus partidas se quedan donde están. Tarda un minuto y ocupa 2 GB.
 
 Silvex unpacks the engine that came with it and adds Apple's graphics from your toolkit. This takes about a minute and 2 GB.
 Silvex 会解压自带的引擎，并从你的工具包添加 Apple 图形组件。大约需要一分钟和 2 GB 空间。
@@ -2969,6 +4248,9 @@ Silvex распакует свой движок и добавит графику
 يفك Silvex المحرّك المرفق ويضيف رسومات Apple من حزمتك. يستغرق نحو دقيقة و2 GB.
 Silvex extrait le moteur fourni et ajoute les graphismes d’Apple depuis votre toolkit. Environ une minute et 2 Go.
 Silvex अपने साथ आया इंजन खोलता है और आपके टूलकिट से Apple ग्राफ़िक्स जोड़ता है। लगभग एक मिनट और 2 GB लगेंगे।
+Silvex が同梱のエンジンを展開し、Toolkit から Apple のグラフィックを追加します。約 1 分、2 GB です。
+Silvex가 함께 들어 있는 엔진을 풀고 Toolkit에서 Apple 그래픽을 추가합니다. 약 1분, 2 GB가 필요합니다.
+Silvex extrae el motor que trae y añade los gráficos de Apple desde tu toolkit. Tarda un minuto y ocupa 2 GB.
 
 {1}\n\nAfter setup, Wine will run the following file and can access your files. Continue only if you own and trust this game.\n\n{a}
 {1}\n\n安装完成后，Wine 将运行以下文件，并可访问你的文件。仅当你拥有并信任此游戏时才继续。\n\n{a}
@@ -2976,6 +4258,9 @@ Silvex अपने साथ आया इंजन खोलता है औ�
 {1}\n\nبعد الإعداد سيشغّل Wine الملف التالي ويمكنه الوصول إلى ملفاتك. تابع فقط إذا كنت تملك هذه اللعبة وتثق بها.\n\n{a}
 {1}\n\nEnsuite, Wine lancera ce fichier et pourra accéder à vos fichiers. Continuez seulement si ce jeu est à vous et que vous lui faites confiance.\n\n{a}
 {1}\n\nसेटअप के बाद Wine यह फ़ाइल चलाएगा और आपकी फ़ाइलें देख सकेगा। तभी आगे बढ़ें जब गेम आपका हो और भरोसेमंद हो।\n\n{a}
+{1}\n\n設定後、Wine が次のファイルを実行し、あなたのファイルにアクセスできます。このゲームを所有し、信頼している場合だけ続けてください。\n\n{a}
+{1}\n\n설정이 끝나면 Wine이 다음 파일을 실행하며 내 파일에 접근할 수 있습니다. 소유하고 신뢰하는 게임일 때만 계속하세요.\n\n{a}
+{1}\n\nAl terminar, Wine ejecutará este archivo y podrá acceder a tus archivos. Continúa solo si el juego es tuyo y confías en él.\n\n{a}
 
 The engine needs {1} GB available. Your home drive has {2}.
 引擎需要 {1} GB 可用空间。你的磁盘有 {2}。
@@ -2983,6 +4268,9 @@ The engine needs {1} GB available. Your home drive has {2}.
 يحتاج المحرّك إلى {1} GB. في قرصك {2}.
 Le moteur demande {1} Go. Votre disque a {2}.
 इंजन को {1} GB जगह चाहिए। आपकी डिस्क पर {2}।
+エンジンには {1} GB の空きが必要です。ホームのドライブの空きは {2} です。
+엔진에는 {1} GB의 여유 공간이 필요합니다. 홈 드라이브에는 {2}이(가) 있습니다.
+El motor necesita {1} GB libres. Tu disco tiene {2}.
 
 Finish the current session before quitting Silvex. You can minimize the window.
 退出 Silvex 前请先结束当前游戏。你可以最小化窗口。
@@ -2990,6 +4278,9 @@ Finish the current session before quitting Silvex. You can minimize the window.
 أنهِ الجلسة الحالية قبل إنهاء Silvex. يمكنك تصغير النافذة.
 Terminez la session en cours avant de quitter Silvex. Vous pouvez réduire la fenêtre.
 Silvex बंद करने से पहले मौजूदा सेशन ख़त्म करें। आप विंडो छोटी कर सकते हैं।
+Silvex を終了する前に、現在のセッションを終えてください。ウインドウはしまえます。
+Silvex를 종료하기 전에 현재 세션을 마치세요. 창은 최소화할 수 있습니다.
+Termina la sesión actual antes de salir de Silvex. Puedes minimizar la ventana.
 
 The game stopped unexpectedly. If this keeps happening, choose Automatic in Graphics, then change one setting at a time.
 游戏意外停止。如果反复出现，请在“画面”中选择“自动”，然后逐项更改设置。
@@ -2997,6 +4288,9 @@ The game stopped unexpectedly. If this keeps happening, choose Automatic in Grap
 توقفت اللعبة فجأة. إذا تكرر ذلك، اختر «تلقائي» في الرسومات ثم غيّر إعدادًا واحدًا كل مرة.
 Le jeu s’est arrêté. Si cela se répète, choisissez Automatique dans Graphismes, puis changez un réglage à la fois.
 गेम अचानक बंद हो गया। बार-बार हो तो ग्राफ़िक्स में ऑटोमैटिक चुनें, फिर एक-एक सेटिंग बदलें।
+ゲームが予期せず停止しました。続く場合は、グラフィックで「自動」を選び、設定を 1 つずつ変えてください。
+게임이 예기치 않게 멈췄습니다. 계속되면 그래픽에서 ‘자동’을 고른 뒤 설정을 하나씩 바꾸세요.
+El juego se detuvo de forma inesperada. Si se repite, elige Automático en Gráficos y cambia los ajustes de uno en uno.
 
 The engine exited with code {1}. Check your installation.
 引擎已退出，代码 {1}。请检查安装。
@@ -3004,6 +4298,9 @@ The engine exited with code {1}. Check your installation.
 توقف المحرّك بالرمز {1}. افحص التثبيت.
 Le moteur s’est arrêté avec le code {1}. Vérifiez l’installation.
 इंजन कोड {1} के साथ बंद हुआ। इंस्टॉलेशन जाँचें।
+エンジンがコード {1} で終了しました。インストールを確認してください。
+엔진이 코드 {1}(으)로 종료되었습니다. 설치를 확인하세요.
+El motor terminó con el código {1}. Revisa la instalación.
 
 There is more than one game here. Open the folder of the one you want and select its main .exe.
 这里有多个游戏。请打开你想要的游戏文件夹并选择主 .exe。
@@ -3011,6 +4308,9 @@ There is more than one game here. Open the folder of the one you want and select
 يوجد أكثر من لعبة هنا. افتح مجلد اللعبة التي تريدها واختر ملف .exe الرئيسي.
 Il y a plusieurs jeux ici. Ouvrez le dossier voulu et choisissez son .exe principal.
 यहाँ एक से ज़्यादा गेम हैं। जो चाहिए उसका फ़ोल्डर खोलें और मुख्य .exe चुनें।
+ここには複数のゲームがあります。目的のゲームのフォルダを開き、メインの .exe を選んでください。
+여기에 게임이 둘 이상 있습니다. 원하는 게임의 폴더를 열고 메인 .exe를 선택하세요.
+Aquí hay más de un juego. Abre la carpeta del que quieras y selecciona su .exe principal.
 
 The game was not found in this folder. Choose the extracted folder that has the main .exe and the .rpf files.
 在此文件夹中未找到游戏。请选择包含主 .exe 和 .rpf 文件的解压文件夹。
@@ -3018,6 +4318,9 @@ The game was not found in this folder. Choose the extracted folder that has the 
 لم يُعثر على اللعبة في هذا المجلد. اختر المجلد المستخرج الذي يحوي ملف .exe الرئيسي وملفات .rpf.
 Aucun jeu dans ce dossier. Choisissez le dossier extrait qui contient le .exe principal et les fichiers .rpf.
 इस फ़ोल्डर में गेम नहीं मिला। वह फ़ोल्डर चुनें जिसमें मुख्य .exe और .rpf फ़ाइलें हों।
+このフォルダにゲームは見つかりません。メインの .exe と .rpf ファイルがある、展開済みのフォルダを選んでください。
+이 폴더에서 게임을 찾지 못했습니다. 메인 .exe와 .rpf 파일이 있는 압축 푼 폴더를 선택하세요.
+No se encontró el juego en esta carpeta. Elige la carpeta extraída que contiene el .exe principal y los .rpf.
 
 This folder contains several programs. Open it and select the main game .exe.
 此文件夹包含多个程序。请打开它并选择游戏主 .exe。
@@ -3025,6 +4328,9 @@ This folder contains several programs. Open it and select the main game .exe.
 يحوي هذا المجلد عدة برامج. افتحه واختر ملف .exe الرئيسي للعبة.
 Ce dossier contient plusieurs programmes. Ouvrez-le et choisissez le .exe principal du jeu.
 इस फ़ोल्डर में कई प्रोग्राम हैं। इसे खोलकर गेम का मुख्य .exe चुनें।
+このフォルダには複数のプログラムがあります。開いて、ゲームのメインの .exe を選んでください。
+이 폴더에 프로그램이 여러 개 있습니다. 폴더를 열어 게임의 메인 .exe를 선택하세요.
+Esta carpeta contiene varios programas. Ábrela y selecciona el .exe principal del juego.
 
 Choose a local .exe outside Silvex from a game you own.
 请选择 Silvex 之外、你拥有的游戏的本地 .exe。
@@ -3032,6 +4338,9 @@ Choose a local .exe outside Silvex from a game you own.
 اختر ملف .exe محليًا خارج Silvex من لعبة تملكها.
 Choisissez un .exe local, hors de Silvex, d’un jeu que vous possédez.
 Silvex के बाहर अपने गेम की .exe चुनें।
+Silvex の外にある、お持ちのゲームの .exe を選んでください。
+Silvex 밖에 있는, 소유한 게임의 로컬 .exe를 선택하세요.
+Elige un .exe local, fuera de Silvex, de un juego que sea tuyo.
 
 Choose the original 64-bit x86 game executable. This file has an unsupported or incomplete header.
 请选择原始的 64 位 x86 游戏程序。此文件的文件头不受支持或不完整。
@@ -3039,6 +4348,9 @@ Choose the original 64-bit x86 game executable. This file has an unsupported or 
 اختر ملف اللعبة الأصلي 64-bit x86. ترويسة هذا الملف غير مدعومة أو غير مكتملة.
 Choisissez l’exécutable x86 64 bits d’origine. L’en-tête de ce fichier n’est pas pris en charge ou est incomplet.
 गेम की असली 64-bit x86 फ़ाइल चुनें। इस फ़ाइल का हेडर सही नहीं या अधूरा है।
+元の 64 ビット x86 のゲーム実行ファイルを選んでください。このファイルのヘッダーは未対応か不完全です。
+원본 64비트 x86 게임 실행 파일을 선택하세요. 이 파일의 헤더는 지원되지 않거나 불완전합니다.
+Elige el ejecutable original de 64 bits x86. La cabecera de este archivo está incompleta o no es compatible.
 
 The startup file appdata0.rpf must be beside the game executable. Select the complete extracted game folder.
 启动文件 appdata0.rpf 必须与游戏程序在同一文件夹。请选择完整解压的游戏文件夹。
@@ -3046,6 +4358,9 @@ The startup file appdata0.rpf must be beside the game executable. Select the com
 يجب أن يكون ملف appdata0.rpf بجانب ملف اللعبة. اختر مجلد اللعبة المستخرج كاملًا.
 Le fichier appdata0.rpf doit être à côté du programme du jeu. Choisissez le dossier complet extrait.
 appdata0.rpf फ़ाइल गेम की .exe के साथ होनी चाहिए। पूरा निकाला हुआ गेम फ़ोल्डर चुनें।
+起動ファイル appdata0.rpf はゲームの実行ファイルと同じ場所に必要です。展開済みの完全なゲームフォルダを選んでください。
+시작 파일 appdata0.rpf가 게임 실행 파일 옆에 있어야 합니다. 압축을 모두 푼 게임 폴더를 선택하세요.
+El archivo appdata0.rpf debe estar junto al ejecutable. Selecciona la carpeta completa del juego ya extraída.
 
 Nothing to back up yet. The game makes its first save as you play.
 还没有可备份的内容。游戏会在你游玩时创建第一个存档。
@@ -3053,6 +4368,9 @@ Nothing to back up yet. The game makes its first save as you play.
 لا يوجد ما يُنسخ بعد. تنشئ اللعبة أول ملف حفظ أثناء لعبك.
 Rien à copier pour l’instant. Le jeu crée sa première sauvegarde pendant que vous jouez.
 अभी बैकअप के लिए कुछ नहीं। खेलते समय गेम पहला सेव बनाता है।
+バックアップするものはまだありません。プレイ中にゲームが最初のセーブを作ります。
+아직 백업할 것이 없습니다. 플레이하면 게임이 첫 세이브를 만듭니다.
+Aún no hay nada que copiar. El juego crea su primera partida mientras juegas.
 
 The game is starting, but your saves were not backed up first. {1}
 游戏正在启动，但未能先备份存档。{1}
@@ -3060,6 +4378,9 @@ The game is starting, but your saves were not backed up first. {1}
 اللعبة تبدأ الآن، لكن لم تُنسخ ملفات الحفظ أولًا. {1}
 Le jeu démarre, mais vos sauvegardes n’ont pas été copiées. {1}
 गेम शुरू हो रहा है, पर सेव का बैकअप नहीं हो पाया। {1}
+ゲームは起動しますが、事前のセーブのバックアップはできませんでした。{1}
+게임은 시작되지만 세이브를 먼저 백업하지 못했습니다. {1}
+El juego se está iniciando, pero no se copiaron antes tus partidas. {1}
 
 Choose the Game Porting Toolkit disk image from Apple, then try again.
 请选择 Apple 的 Game Porting Toolkit 磁盘映像，然后重试。
@@ -3067,6 +4388,9 @@ Choose the Game Porting Toolkit disk image from Apple, then try again.
 اختر صورة قرص Game Porting Toolkit من Apple ثم حاول مجددًا.
 Choisissez l’image disque du Game Porting Toolkit d’Apple, puis réessayez.
 Apple का Game Porting Toolkit .dmg चुनें, फिर कोशिश करें।
+Apple の Game Porting Toolkit のディスクイメージを選び、もう一度試してください。
+Apple Game Porting Toolkit 디스크 이미지를 선택한 뒤 다시 시도하세요.
+Elige la imagen de disco del Game Porting Toolkit de Apple y prueba otra vez.
 
 {a} is not the Game Porting Toolkit. Choose the .dmg named Game_Porting_Toolkit.
 {a} 不是 Game Porting Toolkit。请选择名为 Game_Porting_Toolkit 的 .dmg。
@@ -3074,6 +4398,9 @@ Apple का Game Porting Toolkit .dmg चुनें, फिर कोशि�
 {a} ليس Game Porting Toolkit. اختر ملف .dmg المسمى Game_Porting_Toolkit.
 {a} n’est pas le Game Porting Toolkit. Choisissez le .dmg nommé Game_Porting_Toolkit.
 {a} Game Porting Toolkit नहीं है। Game_Porting_Toolkit नाम की .dmg चुनें।
+{a} は Game Porting Toolkit ではありません。Game_Porting_Toolkit という名前の .dmg を選んでください。
+{a}은(는) Game Porting Toolkit이 아닙니다. 이름이 Game_Porting_Toolkit인 .dmg를 선택하세요.
+{a} no es el Game Porting Toolkit. Elige el .dmg llamado Game_Porting_Toolkit.
 
 Free at least 2 GB on your startup disk, then try again.
 请在启动磁盘上至少腾出 2 GB 空间，然后重试。
@@ -3081,6 +4408,9 @@ Free at least 2 GB on your startup disk, then try again.
 وفّر 2 GB على الأقل في قرص بدء التشغيل ثم حاول مجددًا.
 Libérez au moins 2 Go sur le disque de démarrage, puis réessayez.
 स्टार्टअप डिस्क पर कम से कम 2 GB खाली करें, फिर कोशिश करें।
+起動ディスクに 2 GB 以上の空きを作り、もう一度試してください。
+시동 디스크에 2 GB 이상 비운 뒤 다시 시도하세요.
+Libera al menos 2 GB en el disco de arranque y prueba otra vez.
 
 The engine inside Silvex is damaged. Download Silvex again.
 Silvex 中的引擎已损坏。请重新下载 Silvex。
@@ -3088,6 +4418,9 @@ Silvex 中的引擎已损坏。请重新下载 Silvex。
 المحرّك داخل Silvex تالف. نزّل Silvex مرة أخرى.
 Le moteur de Silvex est endommagé. Téléchargez Silvex à nouveau.
 Silvex के अंदर का इंजन ख़राब है। Silvex दोबारा डाउनलोड करें।
+Silvex 内のエンジンが壊れています。Silvex をもう一度ダウンロードしてください。
+Silvex 안의 엔진이 손상되었습니다. Silvex를 다시 내려받으세요.
+El motor incluido en Silvex está dañado. Descarga Silvex de nuevo.
 
 Wine did not start. Try again, or see the setup guide.
 Wine 未能启动。请重试或查看安装指南。
@@ -3095,6 +4428,9 @@ Wine не запустился. Повторите или откройте ин�
 لم يبدأ Wine. حاول مجددًا أو راجع دليل الإعداد.
 Wine n’a pas démarré. Réessayez ou consultez le guide.
 Wine शुरू नहीं हुआ। फिर कोशिश करें या सेटअप गाइड देखें।
+Wine が起動しませんでした。もう一度試すか、設定ガイドを見てください。
+Wine이 시작되지 않았습니다. 다시 시도하거나 설정 가이드를 보세요.
+Wine no se inició. Prueba otra vez o consulta la guía de instalación.
 
 The engine is incomplete. Choose Repair in Setup.
 引擎不完整。请在“设置”中选择“修复”。
@@ -3102,6 +4438,9 @@ The engine is incomplete. Choose Repair in Setup.
 المحرّك غير مكتمل. اختر «إصلاح» في الإعدادات.
 Le moteur est incomplet. Choisissez Réparer dans Réglages.
 इंजन अधूरा है। सेटिंग्स में "ठीक करें" चुनें।
+エンジンが不完全です。設定で「修復」を選んでください。
+엔진이 불완전합니다. 설정에서 ‘복구’를 선택하세요.
+El motor está incompleto. Elige Reparar en Ajustes.
 
 The engine is out of date. Choose Repair in Setup.
 引擎版本过旧。请在“设置”中选择“修复”。
@@ -3109,6 +4448,9 @@ The engine is out of date. Choose Repair in Setup.
 المحرّك قديم. اختر «إصلاح» في الإعدادات.
 Le moteur n’est plus à jour. Choisissez Réparer dans Réglages.
 इंजन पुराना है। सेटिंग्स में "ठीक करें" चुनें।
+エンジンが古くなっています。設定で「修復」を選んでください。
+엔진이 오래되었습니다. 설정에서 ‘복구’를 선택하세요.
+El motor está desactualizado. Elige Reparar en Ajustes.
 
 Could not prepare your saves. Nothing was changed. Free some disk space, then try again.
 无法准备你的存档。没有任何更改。请腾出一些磁盘空间后重试。
@@ -3116,6 +4458,9 @@ Could not prepare your saves. Nothing was changed. Free some disk space, then tr
 تعذّر تجهيز ملفات الحفظ. لم يتغير شيء. وفّر بعض المساحة ثم حاول مجددًا.
 Impossible de préparer vos sauvegardes. Rien n’a changé. Libérez de l’espace, puis réessayez.
 आपके सेव तैयार नहीं हो सके। कुछ नहीं बदला। थोड़ी जगह खाली करके फिर कोशिश करें।
+セーブを準備できませんでした。何も変更していません。ディスクの空きを増やして、もう一度試してください。
+세이브를 준비하지 못했습니다. 아무것도 바뀌지 않았습니다. 디스크 공간을 비운 뒤 다시 시도하세요.
+No se pudieron preparar tus partidas. No se cambió nada. Libera espacio y prueba otra vez.
 
 Move Silvex to Applications first
 请先将 Silvex 移到“应用程序”
@@ -3123,6 +4468,9 @@ Move Silvex to Applications first
 انقل Silvex إلى التطبيقات أولًا
 Placez d’abord Silvex dans Applications
 पहले Silvex को Applications में ले जाएँ
+先に Silvex を「アプリケーション」に移動してください
+먼저 Silvex를 응용 프로그램으로 옮기세요
+Mueve antes Silvex a Aplicaciones
 
 In Finder, drag Silvex onto the Applications folder. Then open it from Applications.\n\nYour games, saves and settings stay where they are.
 在访达中将 Silvex 拖到“应用程序”文件夹，然后从那里打开。\n\n你的游戏、存档和设置保持不变。
@@ -3130,6 +4478,9 @@ In Finder, drag Silvex onto the Applications folder. Then open it from Applicati
 في Finder اسحب Silvex إلى مجلد التطبيقات ثم افتحه من هناك.\n\nتبقى ألعابك وملفات الحفظ والإعدادات في مكانها.
 Dans le Finder, faites glisser Silvex dans le dossier Applications, puis ouvrez-le depuis ce dossier.\n\nVos jeux, sauvegardes et réglages restent en place.
 Finder में Silvex को Applications फ़ोल्डर पर खींचें, फिर वहीं से खोलें।\n\nआपके गेम, सेव और सेटिंग्स अपनी जगह रहेंगे।
+Finder で Silvex を「アプリケーション」フォルダにドラッグし、そこから開いてください。\n\nゲーム、セーブ、設定は今の場所のままです。
+Finder에서 Silvex를 응용 프로그램 폴더로 끌어 놓은 뒤 거기서 여세요.\n\n게임, 세이브, 설정은 제자리에 있습니다.
+En el Finder, arrastra Silvex a la carpeta Aplicaciones y ábrelo desde allí.\n\nTus juegos, partidas y ajustes se quedan donde están.
 
 Open Applications
 打开“应用程序”
@@ -3137,6 +4488,9 @@ Open Applications
 فتح التطبيقات
 Ouvrir Applications
 Applications खोलें
+「アプリケーション」を開く
+응용 프로그램 열기
+Abrir Aplicaciones
 
 Quit
 退出
@@ -3144,6 +4498,9 @@ Quit
 إنهاء
 Quitter
 बंद करें
+終了
+종료
+Salir
 
 OK
 好
@@ -3151,6 +4508,9 @@ OK
 حسنًا
 OK
 ठीक है
+OK
+확인
+Aceptar
 
 About Silvex
 关于 Silvex
@@ -3158,6 +4518,9 @@ About Silvex
 حول Silvex
 À propos de Silvex
 Silvex के बारे में
+Silvex について
+Silvex에 관하여
+Acerca de Silvex
 
 See Releases…
 查看版本…
@@ -3165,6 +4528,9 @@ See Releases…
 عرض الإصدارات…
 Voir les versions…
 वर्शन देखें…
+リリースを見る…
+릴리스 보기…
+Ver versiones…
 
 Get Help on Telegram…
 在 Telegram 上获取帮助…
@@ -3172,6 +4538,9 @@ Get Help on Telegram…
 مساعدة على تيليجرام…
 Aide sur Telegram…
 Telegram पर मदद लें…
+Telegram でヘルプを得る…
+Telegram에서 도움받기…
+Obtener ayuda en Telegram…
 
 Buy Me a Coffee…
 请我喝杯咖啡…
@@ -3179,6 +4548,9 @@ Buy Me a Coffee…
 ادعمني بقهوة…
 Offrir un café…
 कॉफ़ी पिलाएँ…
+コーヒーをおごる…
+커피 한 잔 사주기…
+Invitar a un café…
 
 Hide Silvex
 隐藏 Silvex
@@ -3186,6 +4558,9 @@ Hide Silvex
 إخفاء Silvex
 Masquer Silvex
 Silvex छिपाएँ
+Silvex を隠す
+Silvex 가리기
+Ocultar Silvex
 
 Quit Silvex
 退出 Silvex
@@ -3193,6 +4568,9 @@ Quit Silvex
 إنهاء Silvex
 Quitter Silvex
 Silvex बंद करें
+Silvex を終了
+Silvex 종료
+Salir de Silvex
 
 Edit
 编辑
@@ -3200,6 +4578,9 @@ Edit
 تحرير
 Édition
 संपादन
+編集
+편집
+Edición
 
 Cut
 剪切
@@ -3207,6 +4588,9 @@ Cut
 قص
 Couper
 कट
+カット
+오려두기
+Cortar
 
 Copy
 拷贝
@@ -3214,6 +4598,9 @@ Copy
 نسخ
 Copier
 कॉपी
+コピー
+복사하기
+Copiar
 
 Paste
 粘贴
@@ -3221,6 +4608,9 @@ Paste
 لصق
 Coller
 पेस्ट
+ペースト
+붙여넣기
+Pegar
 
 Select All
 全选
@@ -3228,6 +4618,9 @@ Select All
 تحديد الكل
 Tout sélectionner
 सभी चुनें
+すべてを選択
+전체 선택
+Seleccionar todo
 
 Window
 窗口
@@ -3235,6 +4628,9 @@ Window
 النافذة
 Fenêtre
 विंडो
+ウインドウ
+윈도우
+Ventana
 
 Minimize
 最小化
@@ -3242,6 +4638,9 @@ Minimize
 تصغير
 Réduire
 छोटा करें
+しまう
+최소화
+Minimizar
 
 Zoom
 缩放
@@ -3249,6 +4648,9 @@ Zoom
 تكبير/تصغير
 Réduire/agrandir
 ज़ूम
+拡大／縮小
+확대/축소
+Zoom
 
 Enter Full Screen
 进入全屏幕
@@ -3256,6 +4658,9 @@ Enter Full Screen
 الدخول إلى ملء الشاشة
 Activer le mode plein écran
 फ़ुल स्क्रीन करें
+フルスクリーンにする
+전체 화면 시작
+Usar pantalla completa
 
 Close
 关闭
@@ -3263,6 +4668,9 @@ Close
 إغلاق
 Fermer
 बंद करें
+閉じる
+닫기
+Cerrar
 
 High thermal pressure. Let the Mac cool before comparing runs.
 Mac 过热。请先让它冷却再比较测试。
@@ -3270,6 +4678,9 @@ Mac сильно нагрелся. Дайте ему остыть перед с�
 حرارة عالية. دع الـ Mac يبرد قبل مقارنة النتائج.
 Le Mac est très chaud. Laissez-le refroidir avant de comparer.
 Mac बहुत गर्म है। तुलना से पहले ठंडा होने दें।
+温度が高くなっています。比べる前に Mac を冷ましてください。
+발열이 심합니다. 비교하기 전에 Mac을 식히세요.
+Mucho calor. Deja enfriar el Mac antes de comparar.
 
 Memory pressure detected. Close unused apps before retesting.
 内存紧张。请关闭不用的应用再重新测试。
@@ -3277,6 +4688,9 @@ Memory pressure detected. Close unused apps before retesting.
 الذاكرة تحت ضغط. أغلق التطبيقات غير المستخدمة قبل إعادة الاختبار.
 La mémoire est saturée. Fermez les apps inutiles avant de recommencer.
 मेमोरी पर दबाव है। दोबारा टेस्ट से पहले बेकार ऐप्स बंद करें।
+メモリ不足を検出しました。使わないアプリを閉じて、もう一度テストしてください。
+메모리 부족이 감지되었습니다. 쓰지 않는 앱을 닫고 다시 테스트하세요.
+Falta memoria. Cierra las apps que no uses y repite la prueba.
 
 Try experimental 40 FPS pacing to test the 35 FPS target.
 试试实验性的 40 FPS 设置，以测试 35 FPS 目标。
@@ -3284,6 +4698,9 @@ Try experimental 40 FPS pacing to test the 35 FPS target.
 جرّب إعداد 40 FPS التجريبي لاختبار هدف 35 FPS.
 Essayez le réglage expérimental à 40 FPS pour viser 35 FPS.
 35 FPS के लक्ष्य के लिए प्रयोगात्मक 40 FPS आज़माएँ।
+実験的な 40 FPS のペースで、35 FPS の目標を試してください。
+실험적인 40 FPS 속도로 35 FPS 목표를 시험해 보세요.
+Prueba el ritmo experimental de 40 FPS para comprobar el objetivo de 35.
 
 Repeat with frame generation off to verify the rendered target.
 关闭帧生成后重测，以确认渲染目标。
@@ -3291,6 +4708,9 @@ Repeat with frame generation off to verify the rendered target.
 أعد الاختبار دون توليد الإطارات للتحقق من الهدف المرسوم.
 Recommencez sans génération d’images pour vérifier le rendu réel.
 असली रेंडर जाँचने के लिए फ़्रेम जनरेशन बंद करके दोहराएँ।
+描画の目標を確かめるため、フレーム生成をオフにしてもう一度試してください。
+렌더링 목표를 확인하려면 프레임 생성을 끄고 다시 하세요.
+Repite sin generación de fotogramas para verificar el objetivo renderizado.
 
 Shader activity affected {1} s. Repeat the same route.
 着色器编译影响了 {1} 秒。请重复同一路线。
@@ -3298,6 +4718,9 @@ Shader activity affected {1} s. Repeat the same route.
 أثّرت المظلّلات على {1} ث. كرّر المسار نفسه.
 Les shaders ont gêné {1} s. Refaites le même trajet.
 शेडर से {1} सेकंड पर असर पड़ा। वही रास्ता दोहराएँ।
+シェーダーの作業が {1} 秒影響しました。同じルートをもう一度試してください。
+셰이더 작업이 {1}초 동안 영향을 주었습니다. 같은 경로를 반복하세요.
+Los shaders afectaron a {1} s. Repite la misma ruta.
 
 Long frame gaps detected. Repeat the route after the cache warms.
 检测到长时间卡顿。缓存就绪后请重复路线。
@@ -3305,6 +4728,9 @@ Long frame gaps detected. Repeat the route after the cache warms.
 رُصدت توقفات طويلة. كرّر المسار بعد امتلاء الذاكرة المخبأة.
 De longues pauses détectées. Refaites le trajet une fois le cache prêt.
 लंबे अटकाव मिले। कैश तैयार होने पर रास्ता दोहराएँ।
+フレームの長い途切れがありました。キャッシュが整ったら同じルートを試してください。
+긴 프레임 끊김이 감지되었습니다. 캐시가 채워진 뒤 경로를 반복하세요.
+Hubo pausas largas entre fotogramas. Repite la ruta cuando la caché esté lista.
 
 35+ rendered FPS on this run. Repeat the test in a busier scene.
 本次渲染达到 35+ FPS。请在更繁忙的场景重测。
@@ -3312,6 +4738,9 @@ De longues pauses détectées. Refaites le trajet une fois le cache prêt.
 أكثر من 35 FPS في هذا الاختبار. أعده في مشهد أكثر ازدحامًا.
 Plus de 35 FPS rendus. Recommencez dans une scène plus chargée.
 इस बार 35+ FPS मिले। ज़्यादा भीड़ वाले सीन में दोहराएँ।
+今回は描画 35 FPS 以上でした。もっと混雑した場面でも試してください。
+이번에 렌더링 35 FPS를 넘었습니다. 더 복잡한 장면에서 반복하세요.
+Más de 35 FPS renderizados. Repite la prueba en una escena más cargada.
 
 Below target. The default engine can limit rendering to 30 FPS.
 低于目标。默认引擎可能将渲染限制为 30 FPS。
@@ -3319,6 +4748,9 @@ Below target. The default engine can limit rendering to 30 FPS.
 أقل من الهدف. قد يحدّ المحرّك الرسم عند 30 FPS.
 Sous l’objectif. Le moteur peut limiter le rendu à 30 FPS.
 लक्ष्य से कम। इंजन रेंडर को 30 FPS तक सीमित कर सकता है।
+目標未満です。標準のエンジンは描画を 30 FPS に制限することがあります。
+목표에 못 미쳤습니다. 기본 엔진은 렌더링을 30 FPS로 제한할 수 있습니다.
+Por debajo del objetivo. El motor predeterminado puede limitar a 30 FPS.
 
 High system GPU load. Try a lower render scale and retest.
 GPU 负载很高。请降低渲染比例后重测。
@@ -3326,6 +4758,9 @@ GPU сильно загружен. Уменьшите масштаб отрис�
 حمل GPU مرتفع. جرّب مقياس رسم أقل وأعد الاختبار.
 GPU très chargé. Baissez l’échelle de rendu et recommencez.
 GPU पर बहुत लोड है। रेंडर स्केल घटाकर फिर टेस्ट करें।
+GPU の負荷が高めです。描画スケールを下げて、もう一度テストしてください。
+GPU 부하가 높습니다. 렌더링 배율을 낮추고 다시 테스트하세요.
+Mucha carga en la GPU. Baja la escala de renderizado y repite la prueba.
 
 Below 35 rendered FPS. Compare the same route after tuning.
 渲染低于 35 FPS。调整后请在同一路线比较。
@@ -3333,6 +4768,9 @@ Below 35 rendered FPS. Compare the same route after tuning.
 أقل من 35 FPS. قارن المسار نفسه بعد الضبط.
 Moins de 35 FPS rendus. Comparez le même trajet après réglage.
 35 से कम FPS। सेटिंग बदलकर वही रास्ता फिर जाँचें।
+描画が 35 FPS 未満です。調整後に同じルートで比べてください。
+렌더링이 35 FPS 미만입니다. 조정한 뒤 같은 경로로 비교하세요.
+Menos de 35 FPS renderizados. Ajusta y compara la misma ruta.
 
 There are no compiled shaders to back up yet.
 还没有可备份的着色器。
@@ -3340,6 +4778,9 @@ There are no compiled shaders to back up yet.
 لا توجد مظلّلات مكتملة لنسخها بعد.
 Aucun shader compilé à sauvegarder pour l’instant.
 बैकअप के लिए अभी कोई शेडर नहीं है।
+バックアップできるコンパイル済みシェーダーはまだありません。
+아직 백업할 컴파일된 셰이더가 없습니다.
+Aún no hay shaders compilados que copiar.
 
 Choose a regular save folder and a separate backup destination.
 请选择普通的存档文件夹和另一个备份位置。
@@ -3347,13 +4788,19 @@ Choose a regular save folder and a separate backup destination.
 اختر مجلد حفظ عاديًا ومكانًا منفصلًا للنسخ.
 Choisissez un dossier de sauvegardes normal et un autre emplacement pour la copie.
 सामान्य सेव फ़ोल्डर और बैकअप की अलग जगह चुनें।
+通常のセーブフォルダと、別のバックアップ先を選んでください。
+일반 세이브 폴더와 별도의 백업 위치를 선택하세요.
+Elige una carpeta normal de partidas y un destino de copia distinto.
 
-10 automatic backups saved. Move older copies from Backups or switch off automatic backup in Setup.
-已保存 10 份自动备份。请移走旧副本，或在“设置”中关闭自动备份。
-Уже есть 10 автоматических копий. Перенесите старые или отключите копирование в настройках.
-حُفظت 10 نسخ تلقائية. انقل النسخ القديمة أو أوقف النسخ التلقائي في الإعدادات.
-10 copies automatiques enregistrées. Déplacez les anciennes ou désactivez la copie automatique dans Réglages.
-10 ऑटोमैटिक बैकअप हो चुके हैं। पुराने हटाएँ या सेटिंग्स में ऑटो बैकअप बंद करें।
+100 automatic backups saved. Move older copies from Backups or switch off automatic backup in Setup.
+已保存 100 份自动备份。请移走旧副本，或在“设置”中关闭自动备份。
+Уже есть 100 автоматических копий. Перенесите старые или отключите копирование в настройках.
+حُفظت 100 نسخ تلقائية. انقل النسخ القديمة أو أوقف النسخ التلقائي في الإعدادات.
+100 copies automatiques enregistrées. Déplacez les anciennes ou désactivez la copie automatique dans Réglages.
+100 ऑटोमैटिक बैकअप हो चुके हैं। पुराने हटाएँ या सेटिंग्स में ऑटो बैकअप बंद करें।
+自動バックアップが 100 個あります。「Backups」から古いコピーを移すか、設定で自動バックアップをオフにしてください。
+자동 백업이 100개 저장되었습니다. Backups에서 오래된 사본을 옮기거나 설정에서 자동 백업을 끄세요.
+Hay 100 copias automáticas. Mueve las antiguas fuera de Backups o desactiva la copia automática en Ajustes.
 
 Temporal
 时间
@@ -3361,6 +4808,9 @@ Temporal
 زمني
 Temporel
 टेम्पोरल
+テンポラル
+템포럴
+Temporal
 
 FG on
 帧生成开
@@ -3368,6 +4818,9 @@ FG on
 توليد: نعم
 FG oui
 FG चालू
+FG オン
+FG 켬
+FG activada
 
 FG off
 帧生成关
@@ -3375,6 +4828,9 @@ FG off
 توليد: لا
 FG non
 FG बंद
+FG オフ
+FG 끔
+FG desactivada
 
 Look up
 向上看
@@ -3382,6 +4838,9 @@ Look up
 انظر لأعلى
 Regarder en haut
 ऊपर देखें
+上を見る
+위 보기
+Mirar arriba
 
 Look down
 向下看
@@ -3389,6 +4848,9 @@ Look down
 انظر لأسفل
 Regarder en bas
 नीचे देखें
+下を見る
+아래 보기
+Mirar abajo
 
 Look left
 向左看
@@ -3396,6 +4858,9 @@ Look left
 انظر لليسار
 Regarder à gauche
 बाएँ देखें
+左を見る
+왼쪽 보기
+Mirar a la izquierda
 
 Look right
 向右看
@@ -3403,6 +4868,9 @@ Look right
 انظر لليمين
 Regarder à droite
 दाएँ देखें
+右を見る
+오른쪽 보기
+Mirar a la derecha
 
 Just now
 刚刚
@@ -3410,6 +4878,9 @@ Just now
 الآن
 À l’instant
 अभी
+たった今
+방금
+Ahora mismo
 
 No recent output. Some steps take several minutes. Check for a prompt or a lost connection.
 最近没有输出。有些步骤需要几分钟。请检查是否有提示或网络断开。
@@ -3417,6 +4888,9 @@ No recent output. Some steps take several minutes. Check for a prompt or a lost 
 لا يوجد نشاط حديث. تستغرق بعض الخطوات عدة دقائق. تحقق من وجود طلب أو انقطاع الاتصال.
 Pas d’activité récente. Certaines étapes durent plusieurs minutes. Vérifiez s’il y a une demande ou une coupure.
 कुछ देर से हलचल नहीं। कुछ कदम कई मिनट लेते हैं। कोई सवाल या टूटा कनेक्शन देखें।
+最近の出力がありません。数分かかる手順もあります。確認の表示や接続の切断がないか見てください。
+최근 출력이 없습니다. 몇 분 걸리는 단계도 있습니다. 확인 창이나 끊긴 연결이 있는지 보세요.
+Sin actividad reciente. Algunos pasos tardan varios minutos. Mira si hay un aviso o se cortó la conexión.
 
 Remap Buttons and Keys…
 重新映射按键…
@@ -3424,6 +4898,9 @@ Remap Buttons and Keys…
 إعادة تعيين الأزرار والمفاتيح…
 Réattribuer boutons et touches…
 बटन और की बदलें…
+ボタンとキーを割り当て直す…
+버튼과 키 다시 지정…
+Reasignar botones y teclas…
 
 The linked game manages its own input.
 链接的游戏自行管理输入。
@@ -3431,6 +4908,9 @@ The linked game manages its own input.
 تدير اللعبة المرتبطة إدخالها بنفسها.
 Le jeu lié gère ses propres commandes.
 लिंक किया गेम अपना इनपुट खुद सँभालता है।
+リンクしたゲームは入力を自分で管理します。
+연결된 게임은 입력을 직접 관리합니다.
+El juego vinculado gestiona su propia entrada.
 
 Add a game and update the engine in Setup to remap buttons.
 请在“设置”中添加游戏并更新引擎，然后才能重新映射按键。
@@ -3438,6 +4918,9 @@ Add a game and update the engine in Setup to remap buttons.
 أضف لعبة وحدّث المحرّك في الإعدادات لتغيير الأزرار.
 Ajoutez un jeu et mettez à jour le moteur dans Réglages pour changer les boutons.
 बटन बदलने के लिए सेटिंग्स में गेम जोड़ें और इंजन अपडेट करें।
+ボタンを割り当て直すには、ゲームを追加し、設定でエンジンをアップデートしてください。
+버튼을 다시 지정하려면 게임을 추가하고 설정에서 엔진을 업데이트하세요.
+Añade un juego y actualiza el motor en Ajustes para reasignar botones.
 
 Button pictures in the game
 游戏中的按键图标
@@ -3445,6 +4928,9 @@ Button pictures in the game
 صور الأزرار في اللعبة
 Images des boutons dans le jeu
 गेम में बटन के चित्र
+ゲーム内のボタン表示
+게임 안 버튼 그림
+Iconos de botones en el juego
 
 Automatic changes them to the device you used last. Choose PlayStation to see its symbols.
 “自动”会按你最后使用的设备切换图标。想看 PlayStation 符号，请选择 PlayStation。
@@ -3452,6 +4938,9 @@ Automatic changes them to the device you used last. Choose PlayStation to see it
 يعرض الخيار التلقائي أزرار آخر جهاز استخدمته. اختر PlayStation لرؤية رموزه.
 Automatique suit le dernier appareil utilisé. Choisissez PlayStation pour voir ses symboles.
 ऑटोमैटिक आपके आखिरी इस्तेमाल किए डिवाइस के बटन दिखाता है। PlayStation के चिह्न देखने के लिए PlayStation चुनें।
+自動では、最後に使ったデバイスに合わせます。PlayStation を選ぶと、その記号が表示されます。
+자동은 마지막에 쓴 기기에 맞춥니다. PlayStation 기호를 보려면 PlayStation을 고르세요.
+Automático sigue el último dispositivo usado. Elige PlayStation para ver sus símbolos.
 
 Keyboard
 键盘
@@ -3459,6 +4948,9 @@ Keyboard
 لوحة المفاتيح
 Clavier
 कीबोर्ड
+キーボード
+키보드
+Teclado
 
 The engine was not found. Open Setup to install it.
 找不到引擎。请打开“设置”进行安装。
@@ -3466,6 +4958,9 @@ The engine was not found. Open Setup to install it.
 لم يُعثر على المحرّك. افتح الإعدادات لتثبيته.
 Le moteur est introuvable. Ouvrez Réglages pour l’installer.
 इंजन नहीं मिला। इसे इंस्टॉल करने के लिए सेटिंग्स खोलें।
+エンジンが見つかりません。「設定」を開いてインストールしてください。
+엔진을 찾지 못했습니다. 설정을 열어 설치하세요.
+No se encontró el motor. Abre Ajustes para instalarlo.
 
 Installed. It came with Silvex.
 已安装。随 Silvex 附带。
@@ -3473,6 +4968,9 @@ Installed. It came with Silvex.
 مثبّت. جاء مع Silvex.
 Installé. Il est fourni avec Silvex.
 इंस्टॉल है। यह Silvex के साथ आया।
+インストール済み。Silvex に付属しています。
+설치됨. Silvex에 함께 들어 있습니다.
+Instalado. Venía con Silvex.
 
 Install the engine
 安装引擎
@@ -3480,6 +4978,9 @@ Install the engine
 ثبّت المحرّك
 Installez le moteur
 इंजन इंस्टॉल करें
+エンジンをインストール
+엔진 설치
+Instala el motor
 
 Loading every shader
 正在加载全部着色器
@@ -3487,6 +4988,9 @@ Loading every shader
 جارٍ تحميل كل المظلّلات
 Chargement de tous les shaders
 सभी शेडर लोड हो रहे हैं
+すべてのシェーダーを準備中
+모든 셰이더 불러오는 중
+Cargando todos los shaders
 
 Loading every shader. About 20 minutes, only once.
 正在加载全部着色器。大约需要 20 分钟，只需一次。
@@ -3494,6 +4998,9 @@ Loading every shader. About 20 minutes, only once.
 جارٍ تحميل كل المظلّلات. نحو 20 دقيقة، مرة واحدة فقط.
 Chargement de tous les shaders. Environ 20 minutes, une seule fois.
 सभी शेडर लोड हो रहे हैं। लगभग 20 मिनट, सिर्फ़ एक बार।
+すべてのシェーダーを準備中。約 20 分、一度だけです。
+모든 셰이더를 불러옵니다. 약 20분, 한 번만 걸립니다.
+Cargando todos los shaders. Unos 20 minutos, solo una vez.
 
 Loading every shader · {1}%
 正在加载全部着色器 · {1}%
@@ -3501,6 +5008,9 @@ Loading every shader · {1}%
 جارٍ تحميل كل المظلّلات · {1}%
 Chargement de tous les shaders · {1} %
 सभी शेडर लोड हो रहे हैं · {1}%
+すべてのシェーダーを準備中 · {1}%
+모든 셰이더 불러오는 중 · {1}%
+Cargando todos los shaders · {1} %
 
 Load every shader first
 先加载全部着色器
@@ -3508,6 +5018,9 @@ Load every shader first
 تحميل كل المظلّلات أولاً
 Charger tous les shaders d'abord
 पहले सभी शेडर लोड करें
+先に全シェーダーを準備
+모든 셰이더 먼저 불러오기
+Cargar antes todos los shaders
 
 Takes about 20 minutes and 4 GB, only once. New places then stutter less
 大约需要 20 分钟和 4 GB，只需一次。之后进入新地点时卡顿更少
@@ -3515,6 +5028,9 @@ Takes about 20 minutes and 4 GB, only once. New places then stutter less
 يستغرق نحو 20 دقيقة و4 غيغابايت، مرة واحدة فقط. بعدها يقل التقطّع في الأماكن الجديدة
 Environ 20 minutes et 4 Go, une seule fois. Les nouveaux lieux saccadent moins ensuite
 लगभग 20 मिनट और 4 GB, सिर्फ़ एक बार। इसके बाद नई जगहों पर कम अटकाव
+約 20 分と 4 GB が一度だけ必要です。新しい場所でのカクつきが減ります
+약 20분과 4 GB가 한 번만 필요합니다. 새로운 장소에서 끊김이 줄어듭니다
+Tarda unos 20 minutos y ocupa 4 GB, solo una vez. Los lugares nuevos darán menos tirones
 
 Load
 加载
@@ -3522,6 +5038,9 @@ Load
 تحميل
 Charger
 लोड करें
+準備
+불러오기
+Cargar
 
 Installed.
 已安装。
@@ -3529,6 +5048,9 @@ Installed.
 مثبّت.
 Installé.
 इंस्टॉल है।
+インストール済み。
+설치됨.
+Instalado.
 
 It is already inside Silvex, and installs by itself after the steps above.
 它已包含在 Silvex 中，完成上面的步骤后会自动安装。
@@ -3536,6 +5058,9 @@ It is already inside Silvex, and installs by itself after the steps above.
 إنه موجود داخل Silvex، ويُثبَّت تلقائيًا بعد الخطوات أعلاه.
 Il est déjà dans Silvex et s’installe tout seul après les étapes ci-dessus.
 यह Silvex के अंदर ही है और ऊपर के कदमों के बाद खुद इंस्टॉल होता है।
+すでに Silvex に入っていて、上の手順の後に自動でインストールされます。
+이미 Silvex 안에 있으며 위 단계가 끝나면 알아서 설치됩니다.
+Ya viene dentro de Silvex y se instala solo tras los pasos de arriba.
 
 Held its limit of {1} rendered FPS. Frame generation adds the rest.
 保持了 {1} FPS 的渲染上限。其余由帧生成补足。
@@ -3543,6 +5068,9 @@ Held its limit of {1} rendered FPS. Frame generation adds the rest.
 حافظ على حدّه البالغ {1} FPS. يضيف توليد الإطارات الباقي.
 Tient sa limite de {1} FPS rendus. La génération d’images ajoute le reste.
 {1} FPS की अपनी सीमा बनाए रखी। बाकी फ़्रेम जनरेशन जोड़ता है।
+描画 {1} FPS の制限を保ちました。残りはフレーム生成が補います。
+렌더링 {1} FPS 제한을 유지했습니다. 나머지는 프레임 생성이 채웁니다.
+Mantuvo su límite de {1} FPS renderizados. La generación de fotogramas añade el resto.
 
 Below its limit of {1} rendered FPS. Try a lower render scale and retest.
 低于 {1} FPS 的渲染上限。请降低渲染比例后重测。
@@ -3550,6 +5078,9 @@ Below its limit of {1} rendered FPS. Try a lower render scale and retest.
 أقل من حدّه البالغ {1} FPS. جرّب مقياس رسم أقل وأعد الاختبار.
 Sous sa limite de {1} FPS rendus. Baissez l’échelle de rendu et recommencez.
 {1} FPS की अपनी सीमा से कम। रेंडर स्केल घटाकर फिर टेस्ट करें।
+描画 {1} FPS の制限に届きません。描画スケールを下げて、もう一度テストしてください。
+렌더링 {1} FPS 제한에 못 미쳤습니다. 렌더링 배율을 낮추고 다시 테스트하세요.
+Por debajo de su límite de {1} FPS renderizados. Baja la escala de renderizado y repite.
 
 This run is from an older engine. Test again to compare.
 此结果来自旧版引擎。请重新测试后再比较。
@@ -3557,6 +5088,9 @@ This run is from an older engine. Test again to compare.
 هذا الاختبار من محرّك أقدم. أعد الاختبار للمقارنة.
 Ce test vient d’un ancien moteur. Recommencez pour comparer.
 यह टेस्ट पुराने इंजन का है। तुलना के लिए फिर टेस्ट करें।
+これは古いエンジンの結果です。比べるにはもう一度テストしてください。
+이전 엔진의 결과입니다. 비교하려면 다시 테스트하세요.
+Esta prueba es de un motor anterior. Repítela para comparar.
 
 Held its limit
 保持在上限
@@ -3564,6 +5098,9 @@ Held its limit
 حافظ على حدّه
 Limite tenue
 सीमा बनाए रखी
+制限を維持
+제한 유지함
+Mantuvo su límite
 
 Below its limit
 低于上限
@@ -3571,6 +5108,9 @@ Below its limit
 أقل من حدّه
 Sous sa limite
 सीमा से कम
+制限に届かず
+제한에 못 미침
+Por debajo de su límite
 
 Add your game
 添加你的游戏
@@ -3578,6 +5118,9 @@ Add your game
 أضف لعبتك
 Ajoutez votre jeu
 अपना गेम जोड़ें
+ゲームを追加
+게임 추가
+Añade tu juego
 
 Choose Your Game
 选择你的游戏
@@ -3585,6 +5128,9 @@ Choose Your Game
 اختر لعبتك
 Choisir votre jeu
 अपना गेम चुनें
+ゲームを選択
+게임 선택
+Elegir tu juego
 
 The first start is slow, once
 首次启动较慢，仅此一次
@@ -3592,6 +5138,9 @@ The first start is slow, once
 التشغيل الأول بطيء، مرة واحدة فقط
 Le premier démarrage est lent, une seule fois
 पहली शुरुआत धीमी है, बस एक बार
+遅いのは最初の一度だけ
+첫 시작만 느립니다
+El primer inicio es lento, solo una vez
 
 Your saves are kept
 你的存档会保留
@@ -3599,6 +5148,9 @@ Your saves are kept
 تبقى ملفات حفظك
 Vos parties sont conservées
 आपके सेव बने रहते हैं
+セーブは保たれます
+세이브는 유지됩니다
+Tus partidas se conservan
 
 Close other large apps
 关闭其他大型应用
@@ -3606,6 +5158,9 @@ Close other large apps
 أغلق التطبيقات الكبيرة الأخرى
 Fermez les autres grandes apps
 दूसरे बड़े ऐप बंद करें
+他の大きなアプリを閉じる
+다른 큰 앱 닫기
+Cierra otras apps grandes
 
 A browser alone can use the memory your game needs.
 仅一个浏览器就可能占用游戏所需的内存。
@@ -3613,6 +5168,9 @@ A browser alone can use the memory your game needs.
 قد يستهلك المتصفح وحده الذاكرة التي تحتاجها لعبتك.
 Un navigateur seul peut prendre la mémoire dont votre jeu a besoin.
 अकेला ब्राउज़र ही वह मेमोरी ले सकता है जो गेम को चाहिए।
+ブラウザだけで、ゲームに必要なメモリを使い切ることがあります。
+브라우저 하나만으로도 게임에 필요한 메모리를 쓸 수 있습니다.
+Un solo navegador puede ocupar la memoria que necesita tu juego.
 
 Choose your language
 选择语言
@@ -3620,6 +5178,9 @@ Choose your language
 اختر لغتك
 Choisissez votre langue
 अपनी भाषा चुनें
+言語を選択
+언어 선택
+Elige tu idioma
 
 You can change it later in Setup.
 稍后可以在“设置”中更改。
@@ -3627,6 +5188,9 @@ You can change it later in Setup.
 يمكنك تغييرها لاحقًا في الإعدادات.
 Vous pourrez la changer plus tard dans Réglages.
 इसे बाद में सेटिंग्स में बदल सकते हैं।
+後から設定で変えられます。
+나중에 설정에서 바꿀 수 있습니다.
+Puedes cambiarlo después en Ajustes.
 
 Welcome to Silvex
 欢迎使用 Silvex
@@ -3634,6 +5198,9 @@ Welcome to Silvex
 مرحبًا بك في Silvex
 Bienvenue dans Silvex
 Silvex में आपका स्वागत है
+Silvex へようこそ
+Silvex에 오신 것을 환영합니다
+Te damos la bienvenida a Silvex
 
 Made for this Mac
 适合这台 Mac
@@ -3641,6 +5208,9 @@ Made for this Mac
 مهيأ لهذا الـ Mac
 Adapté à ce Mac
 इस Mac के लिए तैयार
+この Mac に合わせました
+이 Mac에 맞춤
+Hecho para este Mac
 
 Your game is added
 游戏已添加
@@ -3648,6 +5218,9 @@ Your game is added
 أُضيفت لعبتك
 Votre jeu est ajouté
 आपका गेम जुड़ गया
+ゲームを追加しました
+게임이 추가되었습니다
+Tu juego está añadido
 
 Silvex opens it from where it is.
 Silvex 会从原来的位置打开它。
@@ -3655,6 +5228,9 @@ Silvex открывает её там, где она лежит.
 يفتحها Silvex من مكانها.
 Silvex l’ouvre là où il se trouve.
 Silvex इसे वहीं से खोलता है जहाँ यह है।
+Silvex は今ある場所から開きます。
+Silvex는 지금 있는 위치에서 엽니다.
+Silvex lo abre desde donde está.
 
 Change…
 更改…
@@ -3662,6 +5238,9 @@ Change…
 تغيير…
 Changer…
 बदलें…
+変更…
+변경…
+Cambiar…
 
 Not sure? Keep Automatic. You can change it at any time.
 不确定？保留“自动”即可。随时可以更改。
@@ -3669,6 +5248,9 @@ Not sure? Keep Automatic. You can change it at any time.
 لست متأكدًا؟ اترك الخيار التلقائي. يمكنك تغييره في أي وقت.
 Pas sûr ? Gardez Automatique. Vous pouvez changer à tout moment.
 पक्का नहीं? ऑटोमैटिक रहने दें। इसे कभी भी बदल सकते हैं।
+迷ったら「自動」のままで大丈夫です。いつでも変えられます。
+잘 모르겠다면 ‘자동’으로 두세요. 언제든 바꿀 수 있습니다.
+¿No lo tienes claro? Deja Automático. Puedes cambiarlo cuando quieras.
 
 Installing the engine
 正在安装引擎
@@ -3676,6 +5258,9 @@ Installing the engine
 جارٍ تثبيت المحرك
 Installation du moteur
 इंजन इंस्टॉल हो रहा है
+エンジンをインストール中
+엔진 설치 중
+Instalando el motor
 
 Open Silvex
 打开 Silvex
@@ -3683,6 +5268,9 @@ Open Silvex
 فتح Silvex
 Ouvrir Silvex
 Silvex खोलें
+Silvex を開く
+Silvex 열기
+Abrir Silvex
 
 Hide This
 隐藏
@@ -3690,6 +5278,9 @@ Hide This
 إخفاء
 Masquer
 छिपाएँ
+隠す
+숨기기
+Ocultar
 
 Finish Later
 稍后完成
@@ -3697,6 +5288,9 @@ Finish Later
 الإكمال لاحقًا
 Terminer plus tard
 बाद में पूरा करें
+後で続ける
+나중에 마치기
+Terminar más tarde
 
 Skip Setup
 跳过设置
@@ -3704,6 +5298,9 @@ Skip Setup
 تخطي الإعداد
 Passer
 सेटअप छोड़ें
+設定をスキップ
+설정 건너뛰기
+Omitir la configuración
 
 Run Setup Again
 重新运行设置向导
@@ -3711,6 +5308,9 @@ Run Setup Again
 تشغيل الإعداد مجددًا
 Refaire la préparation
 सेटअप फिर से चलाएँ
+設定をやり直す
+설정 다시 하기
+Repetir la configuración
 
 Continue
 继续
@@ -3718,6 +5318,9 @@ Continue
 متابعة
 Continuer
 आगे बढ़ें
+続ける
+계속
+Continuar
 
 Play your game on your Mac.
 在你的 Mac 上玩你的游戏。
@@ -3725,6 +5328,9 @@ Play your game on your Mac.
 العب لعبتك على جهاز Mac.
 Jouez à votre jeu sur votre Mac.
 अपना गेम अपने Mac पर खेलें।
+Mac でゲームをプレイしよう。
+Mac에서 게임을 플레이하세요.
+Juega a tu juego en tu Mac.
 
 Silvex picks the best settings for you.
 Silvex 会为你选择最佳设置。
@@ -3732,6 +5338,9 @@ Silvex сам выберет лучшие настройки.
 يختار Silvex أفضل الإعدادات لك.
 Silvex choisit les meilleurs réglages pour vous.
 Silvex आपके लिए सबसे अच्छी सेटिंग्स चुनता है।
+Silvex が最適な設定を選びます。
+Silvex가 가장 알맞은 설정을 골라 줍니다.
+Silvex elige los mejores ajustes para ti.
 
 Silvex comes without games. Your files are never changed.
 Silvex 不附带游戏。你的文件绝不会被更改。
@@ -3739,6 +5348,9 @@ Silvex 不附带游戏。你的文件绝不会被更改。
 لا يحتوي Silvex على ألعاب. ولا تتغيّر ملفاتك أبدًا.
 Silvex est fourni sans jeu. Vos fichiers ne sont jamais modifiés.
 Silvex के साथ कोई गेम नहीं आता। आपकी फ़ाइलें कभी नहीं बदलतीं।
+Silvex にゲームは含まれません。ファイルが変更されることもありません。
+Silvex에는 게임이 들어 있지 않습니다. 파일은 절대 바뀌지 않습니다.
+Silvex no incluye juegos. Tus archivos nunca se modifican.
 
 Set up in a few minutes
 几分钟即可完成设置
@@ -3746,6 +5358,9 @@ Set up in a few minutes
 الإعداد خلال دقائق
 Configuré en quelques minutes
 कुछ ही मिनटों में सेटअप
+数分で設定完了
+몇 분이면 설정 끝
+Listo en unos minutos
 
 You only do this once.
 只需设置一次。
@@ -3753,6 +5368,9 @@ You only do this once.
 تفعل هذا مرة واحدة فقط.
 À faire une seule fois.
 यह बस एक बार करना है।
+この作業は一度だけです。
+한 번만 하면 됩니다.
+Solo lo haces una vez.
 
 Choose the whole game folder. Silvex finds the rest.
 选择整个游戏文件夹，其余由 Silvex 完成。
@@ -3760,6 +5378,9 @@ Choose the whole game folder. Silvex finds the rest.
 اختر مجلد اللعبة كاملًا. ويجد Silvex الباقي.
 Choisissez le dossier complet du jeu. Silvex trouve le reste.
 पूरा गेम फ़ोल्डर चुनें। बाकी Silvex ढूँढ लेगा।
+ゲームのフォルダごと選んでください。あとは Silvex が見つけます。
+게임 폴더 전체를 선택하세요. 나머지는 Silvex가 찾습니다.
+Elige la carpeta completa del juego. Silvex encuentra el resto.
 
 Nothing is copied or moved.
 不会复制或移动任何内容。
@@ -3767,6 +5388,9 @@ Nothing is copied or moved.
 لا يُنسخ أو يُنقل أي شيء.
 Rien n’est copié ni déplacé.
 कुछ भी कॉपी या मूव नहीं होता।
+コピーも移動もしません。
+아무것도 복사하거나 옮기지 않습니다.
+No se copia ni se mueve nada.
 
 You can also choose the large .exe next to the .rpf files. Not a launcher or an installer.
 也可以选择 .rpf 文件旁边的大型 .exe。不要选启动器或安装程序。
@@ -3774,6 +5398,9 @@ You can also choose the large .exe next to the .rpf files. Not a launcher or an 
 يمكنك أيضًا اختيار ملف .exe الكبير بجوار ملفات .rpf. وليس مشغّلًا أو برنامج تثبيت.
 Vous pouvez aussi choisir le gros .exe à côté des fichiers .rpf. Pas un lanceur ni un installateur.
 आप .rpf फ़ाइलों के पास वाली बड़ी .exe भी चुन सकते हैं। लॉन्चर या इंस्टॉलर नहीं।
+.rpf ファイルの隣にある大きな .exe も選べます。ランチャーやインストーラーではありません。
+.rpf 파일 옆의 큰 .exe를 골라도 됩니다. 런처나 설치 프로그램은 안 됩니다.
+También puedes elegir el .exe grande junto a los .rpf. No un lanzador ni un instalador.
 
 How should it look?
 画面要怎样？
@@ -3781,6 +5408,9 @@ How should it look?
 كيف تريد شكل الصورة؟
 Quel rendu voulez-vous ?
 गेम कैसा दिखे?
+画面の見え方は？
+어떻게 보이면 좋을까요?
+¿Cómo quieres que se vea?
 
 Best for most people
 适合大多数人
@@ -3788,6 +5418,9 @@ Best for most people
 الأفضل لمعظم الناس
 Idéal pour la plupart
 ज़्यादातर लोगों के लिए सबसे अच्छा
+ほとんどの人におすすめ
+대부분에게 가장 좋음
+Lo mejor para la mayoría
 
 Smoothest, stays cool
 最流畅，发热低
@@ -3795,6 +5428,9 @@ Smoothest, stays cool
 الأكثر سلاسة وبرودة
 Le plus fluide, chauffe peu
 सबसे स्मूद, ठंडा रहता है
+最も滑らかで熱くなりにくい
+가장 부드럽고 시원함
+Lo más fluido, sin calentarse
 
 Sharper, runs warmer
 更清晰，发热更高
@@ -3802,6 +5438,9 @@ Sharper, runs warmer
 أوضح، لكنه أسخن
 Plus net, chauffe plus
 ज़्यादा साफ़, थोड़ा गर्म
+より鮮明で熱くなりやすい
+더 선명하지만 더 따뜻함
+Más nítido, se calienta más
 
 Quickest controls, up to 40 FPS
 操作响应最快，最高 40 FPS
@@ -3809,6 +5448,9 @@ Quickest controls, up to 40 FPS
 أسرع استجابة، حتى 40 FPS
 Commandes les plus vives, jusqu’à 40 FPS
 सबसे तेज़ कंट्रोल, 40 FPS तक
+操作が最速、最大 40 FPS
+가장 빠른 조작, 최대 40 FPS
+Los controles más rápidos, hasta 40 FPS
 
 If the game closes by itself
 如果游戏自行关闭
@@ -3816,6 +5458,9 @@ If the game closes by itself
 إذا كانت اللعبة تُغلق من تلقاء نفسها
 Si le jeu se ferme tout seul
 अगर गेम खुद बंद हो जाए
+ゲームが勝手に閉じる場合
+게임이 저절로 닫힐 때
+Si el juego se cierra solo
 
 Sharpest, for Max and Ultra chips
 最清晰，适合 Max 和 Ultra 芯片
@@ -3823,6 +5468,9 @@ Sharpest, for Max and Ultra chips
 الأوضح، لشرائح Max وUltra
 Le plus net, pour puces Max et Ultra
 सबसे साफ़, Max और Ultra चिप के लिए
+最も鮮明、Max と Ultra 向け
+가장 선명함, Max와 Ultra용
+Lo más nítido, para chips Max y Ultra
 
 One last thing
 最后一步
@@ -3830,6 +5478,9 @@ One last thing
 خطوة أخيرة
 Une dernière chose
 बस एक आखिरी बात
+最後にひとつ
+마지막 한 가지
+Una última cosa
 
 Your Mac needs these to run the game.
 你的 Mac 需要这些才能运行游戏。
@@ -3837,6 +5488,9 @@ Your Mac needs these to run the game.
 يحتاج جهاز Mac إلى هذه لتشغيل اللعبة.
 Votre Mac en a besoin pour lancer le jeu.
 गेम चलाने के लिए आपके Mac को इनकी ज़रूरत है।
+ゲームを動かすには、Mac にこれらが必要です。
+게임을 실행하려면 Mac에 이것이 필요합니다.
+Tu Mac necesita esto para ejecutar el juego.
 
 Add a game on the main screen to start.
 在主屏幕上添加游戏即可开始。
@@ -3844,6 +5498,9 @@ Add a game on the main screen to start.
 أضف لعبة في الشاشة الرئيسية للبدء.
 Ajoutez un jeu sur l’écran principal pour commencer.
 शुरू करने के लिए मुख्य स्क्रीन पर गेम जोड़ें।
+始めるには、メイン画面でゲームを追加してください。
+시작하려면 메인 화면에서 게임을 추가하세요.
+Añade un juego en la pantalla principal para empezar.
 
 Good to know:
 温馨提示：
@@ -3851,6 +5508,9 @@ Good to know:
 من المفيد أن تعرف:
 Bon à savoir :
 जानने लायक बातें:
+知っておくと便利:
+알아 두면 좋은 점:
+Conviene saber:
 
 Step {1} of {2}
 第 {1} 步，共 {2} 步
@@ -3858,6 +5518,9 @@ Step {1} of {2}
 الخطوة {1} من {2}
 Étape {1} sur {2}
 {2} में से कदम {1}
+手順 {1} / {2}
+{1} / {2}단계
+Paso {1} de {2}
 
 It takes about 20 minutes. After that it is much faster.
 大约需要 20 分钟。之后会快得多。
@@ -3865,6 +5528,9 @@ It takes about 20 minutes. After that it is much faster.
 يستغرق نحو 20 دقيقة. وبعدها يصبح أسرع بكثير.
 Il prend environ 20 minutes. Ensuite, c’est bien plus rapide.
 इसमें लगभग 20 मिनट लगते हैं। उसके बाद बहुत तेज़।
+約 20 分かかります。その後はずっと速くなります。
+약 20분 걸립니다. 그다음에는 훨씬 빠릅니다.
+Tarda unos 20 minutos. Después es mucho más rápido.
 
 Updates never touch them.
 更新绝不会改动它们。
@@ -3872,6 +5538,9 @@ Updates never touch them.
 لا تمسّها التحديثات أبدًا.
 Les mises à jour n’y touchent jamais.
 अपडेट इन्हें कभी नहीं छूते।
+アップデートで触れることはありません。
+업데이트는 세이브를 절대 건드리지 않습니다.
+Las actualizaciones nunca las tocan.
 
 Stuck?
 遇到问题？
@@ -3879,6 +5548,9 @@ Stuck?
 هل واجهت مشكلة؟
 Bloqué ?
 अटक गए?
+お困りですか？
+막혔나요?
+¿Necesitas ayuda?
 
 Ask in the Silvex group on Telegram.
 在 Telegram 的 Silvex 群组中提问。
@@ -3886,6 +5558,9 @@ Ask in the Silvex group on Telegram.
 اسأل في مجموعة Silvex على Telegram.
 Demandez dans le groupe Silvex sur Telegram.
 Telegram पर Silvex ग्रुप में पूछें।
+Telegram の Silvex グループで聞いてください。
+Telegram의 Silvex 그룹에서 물어보세요.
+Pregunta en el grupo de Silvex en Telegram.
 
 Your games and settings
 你的游戏和设置
@@ -3893,6 +5568,9 @@ Your games and settings
 ألعابك وإعداداتك
 Vos jeux et réglages
 आपके गेम और सेटिंग्स
+ゲームと設定
+게임과 설정
+Tus juegos y ajustes
 
 No game added yet.
 尚未添加游戏。
@@ -3900,6 +5578,9 @@ No game added yet.
 لم تُضف لعبة بعد.
 Aucun jeu ajouté.
 अभी कोई गेम नहीं जोड़ा गया।
+ゲームはまだ追加されていません。
+아직 추가한 게임이 없습니다.
+Aún no has añadido ningún juego.
 
 Ready to use again.
 可以继续使用。
@@ -3907,6 +5588,9 @@ Ready to use again.
 جاهزة للاستخدام مجددًا.
 Prêts à resservir.
 फिर से इस्तेमाल के लिए तैयार।
+またすぐに使えます。
+다시 쓸 준비가 되었습니다.
+Listos para usarse otra vez.
 
 Your saves
 你的存档
@@ -3914,6 +5598,9 @@ Your saves
 ملفات حفظك
 Vos sauvegardes
 आपके सेव
+セーブ
+내 세이브
+Tus partidas
 
 Always kept, whatever you choose.
 无论如何选择都会保留。
@@ -3921,6 +5608,9 @@ Always kept, whatever you choose.
 تبقى دائمًا مهما اخترت.
 Toujours conservées, quel que soit votre choix.
 आप जो भी चुनें, ये हमेशा रहेंगे।
+何を選んでも必ず残ります。
+무엇을 고르든 항상 유지됩니다.
+Siempre se conservan, elijas lo que elijas.
 
 Finished shaders
 已完成的着色器
@@ -3928,6 +5618,9 @@ Finished shaders
 المظلّلات المكتملة
 Shaders déjà prêts
 तैयार शेडर
+作成済みシェーダー
+완성된 셰이더
+Shaders terminados
 
 Keep them and the game starts faster.
 保留它们，游戏启动更快。
@@ -3935,6 +5628,9 @@ Keep them and the game starts faster.
 أبقها لتبدأ اللعبة أسرع.
 Gardez-les : le jeu démarre plus vite.
 इन्हें रखें, गेम जल्दी शुरू होगा।
+残しておくと、ゲームの起動が速くなります。
+남겨 두면 게임이 더 빨리 시작됩니다.
+Si los conservas, el juego arranca antes.
 
 Already installed.
 已安装。
@@ -3942,6 +5638,9 @@ Already installed.
 مثبّت بالفعل.
 Déjà installé.
 पहले से इंस्टॉल है।
+インストール済み。
+이미 설치됨.
+Ya instalado.
 
 From an earlier version. Silvex brings a newer one.
 来自旧版本。Silvex 自带更新的版本。
@@ -3949,6 +5648,9 @@ From an earlier version. Silvex brings a newer one.
 من إصدار سابق. يأتي Silvex بإصدار أحدث.
 D’une version précédente. Silvex en apporte un plus récent.
 पुराने वर्शन का है। Silvex में नया वाला है।
+以前のバージョンのものです。Silvex には新しいものが入っています。
+이전 버전의 것입니다. Silvex에 더 새 버전이 있습니다.
+De una versión anterior. Silvex trae uno más nuevo.
 
 Welcome back
 欢迎回来
@@ -3956,6 +5658,9 @@ Welcome back
 مرحبًا بعودتك
 Bon retour
 वापसी पर स्वागत है
+おかえりなさい
+다시 오신 것을 환영합니다
+Bienvenido de nuevo
 
 Silvex was on this Mac before. These files are still here:
 这台 Mac 以前安装过 Silvex。以下文件仍然存在：
@@ -3963,6 +5668,9 @@ Silvex уже был на этом Mac. Остались эти файлы:
 كان Silvex على هذا الـ Mac من قبل. ما زالت هذه الملفات موجودة:
 Silvex était déjà sur ce Mac. Ces fichiers sont toujours là :
 Silvex इस Mac पर पहले भी था। ये फ़ाइलें अब भी यहाँ हैं:
+以前この Mac に Silvex がありました。次のファイルが残っています:
+이 Mac에 Silvex가 있었습니다. 다음 파일이 남아 있습니다:
+Silvex ya estuvo en este Mac. Estos archivos siguen aquí:
 
 Keep Everything
 全部保留
@@ -3970,6 +5678,9 @@ Keep Everything
 الاحتفاظ بكل شيء
 Tout garder
 सब कुछ रखें
+すべて残す
+모두 유지
+Conservar todo
 
 Start Fresh
 重新开始
@@ -3977,6 +5688,9 @@ Start Fresh
 البدء من جديد
 Repartir de zéro
 नए सिरे से शुरू करें
+最初から始める
+새로 시작
+Empezar de cero
 
 Start Fresh moves your settings and shaders to the Trash. Your saves and the engine stay.
 “重新开始”会将设置和着色器移到废纸篓。存档和引擎会保留。
@@ -3984,6 +5698,9 @@ Start Fresh moves your settings and shaders to the Trash. Your saves and the eng
 ينقل «البدء من جديد» إعداداتك والمظلّلات إلى سلة المهملات. وتبقى ملفات حفظك والمحرك.
 « Repartir de zéro » met vos réglages et shaders à la corbeille. Vos sauvegardes et le moteur restent.
 “नए सिरे से शुरू करें” सेटिंग्स और शेडर को ट्रैश में ले जाता है। आपके सेव और इंजन बने रहते हैं।
+「最初から始める」は設定とシェーダーをゴミ箱に移します。セーブとエンジンは残ります。
+‘새로 시작’은 설정과 셰이더를 휴지통으로 옮깁니다. 세이브와 엔진은 남습니다.
+Empezar de cero mueve tus ajustes y shaders a la Papelera. Tus partidas y el motor se quedan.
 
 Could not move everything to the Trash. {a}
 无法将全部内容移到废纸篓。{a}
@@ -3991,6 +5708,9 @@ Could not move everything to the Trash. {a}
 تعذّر نقل كل شيء إلى سلة المهملات. {a}
 Impossible de tout mettre à la corbeille. {a}
 सब कुछ ट्रैश में नहीं ले जा सके। {a}
+一部をゴミ箱に移せませんでした。{a}
+일부를 휴지통으로 옮기지 못했습니다. {a}
+No se pudo mover todo a la Papelera. {a}
 
 Copy Details
 复制详情
@@ -3998,6 +5718,9 @@ Copy Details
 نسخ التفاصيل
 Copier les détails
 विवरण कॉपी करें
+詳細をコピー
+세부 정보 복사
+Copiar detalles
 
 The last setup stopped
 上次安装已停止
@@ -4005,6 +5728,9 @@ The last setup stopped
 توقّف آخر إعداد
 La dernière installation s’est arrêtée
 पिछला सेटअप रुक गया
+前回の設定は途中で止まりました
+지난 설정이 중단되었습니다
+La última instalación se detuvo
 
 Setup stopped at: {1}\n\n{2}
 安装停在这一步：{1}\n\n{2}
@@ -4012,6 +5738,9 @@ Setup stopped at: {1}\n\n{2}
 توقّف الإعداد عند: {1}\n\n{2}
 L’installation s’est arrêtée à l’étape : {1}\n\n{2}
 सेटअप इस चरण पर रुका: {1}\n\n{2}
+設定が止まった手順: {1}\n\n{2}
+설정이 멈춘 단계: {1}\n\n{2}
+La instalación se detuvo en: {1}\n\n{2}
 
 {1}\n\nThe log says: {a}
 {1}\n\n日志内容：{a}
@@ -4019,6 +5748,9 @@ L’installation s’est arrêtée à l’étape : {1}\n\n{2}
 {1}\n\nيقول السجل: {a}
 {1}\n\nLe journal indique : {a}
 {1}\n\nलॉग में लिखा है: {a}
+{1}\n\nログの内容: {a}
+{1}\n\n로그 내용: {a}
+{1}\n\nEl registro dice: {a}
 
 Setup ran to the end, but parts of the engine are missing: {a}
 安装已运行到最后，但引擎缺少以下部分：{a}
@@ -4026,6 +5758,9 @@ Setup ran to the end, but parts of the engine are missing: {a}
 اكتمل تشغيل الإعداد، لكن أجزاء من المحرّك مفقودة: {a}
 L’installation est allée jusqu’au bout, mais il manque des parties du moteur : {a}
 सेटअप अंत तक चला, पर इंजन के कुछ हिस्से नहीं हैं: {a}
+設定は最後まで進みましたが、エンジンの一部がありません: {a}
+설정은 끝까지 실행되었지만 엔진의 일부가 없습니다: {a}
+La instalación llegó al final, pero faltan partes del motor: {a}
 
 Your disk is full. Free some space, then try again.
 磁盘已满。请腾出一些空间，然后重试。
@@ -4033,6 +5768,9 @@ Your disk is full. Free some space, then try again.
 القرص ممتلئ. وفّر بعض المساحة ثم أعد المحاولة.
 Votre disque est plein. Libérez de l’espace, puis réessayez.
 आपकी डिस्क भर गई है। कुछ जगह खाली करें, फिर कोशिश करें।
+ディスクがいっぱいです。空きを増やして、もう一度試してください。
+디스크가 가득 찼습니다. 공간을 비운 뒤 다시 시도하세요.
+El disco está lleno. Libera espacio y prueba otra vez.
 
 A download failed. Check your internet connection, then try again.
 下载失败。请检查网络连接，然后重试。
@@ -4040,6 +5778,9 @@ A download failed. Check your internet connection, then try again.
 فشل أحد التنزيلات. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.
 Un téléchargement a échoué. Vérifiez votre connexion Internet, puis réessayez.
 एक डाउनलोड विफल हुआ। अपना इंटरनेट कनेक्शन जाँचें, फिर कोशिश करें।
+ダウンロードに失敗しました。インターネット接続を確認し、もう一度試してください。
+다운로드에 실패했습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.
+Falló una descarga. Comprueba tu conexión a internet y prueba otra vez.
 
 Apple's developer tools are waiting for their license. Open Terminal, run “sudo xcodebuild -license”, then try again.
 Apple 的开发者工具需要先接受许可协议。打开“终端”，运行 “sudo xcodebuild -license”，然后重试。
@@ -4047,6 +5788,9 @@ Apple 的开发者工具需要先接受许可协议。打开“终端”，运�
 أدوات المطوّرين من Apple تنتظر قبول الترخيص. افتح Terminal وشغّل “sudo xcodebuild -license” ثم أعد المحاولة.
 Les outils de développement d’Apple attendent l’acceptation de leur licence. Ouvrez Terminal, lancez “sudo xcodebuild -license”, puis réessayez.
 Apple के डेवलपर टूल लाइसेंस स्वीकार होने का इंतज़ार कर रहे हैं। Terminal खोलें, “sudo xcodebuild -license” चलाएँ, फिर कोशिश करें।
+Apple のデベロッパツールがライセンスの同意を待っています。ターミナルで「sudo xcodebuild -license」を実行し、もう一度試してください。
+Apple 개발자 도구가 라이선스 동의를 기다립니다. 터미널에서 ‘sudo xcodebuild -license’를 실행한 뒤 다시 시도하세요.
+Las herramientas de Apple esperan que aceptes su licencia. Abre Terminal, ejecuta «sudo xcodebuild -license» y prueba otra vez.
 
 The game folder is incomplete. These files are missing beside the .exe: {a}\n\nKeep the .exe in its original folder with all the other game files. If you moved it, put it back and choose it there. Otherwise extract or copy the whole game again.
 游戏文件夹不完整。.exe 旁边缺少这些文件：{a}\n\n请让 .exe 与其他所有游戏文件一起留在原来的文件夹中。如果你移动过它，请放回原处并在那里选择它。否则请重新解压或复制整个游戏。
@@ -4054,3 +5798,836 @@ The game folder is incomplete. These files are missing beside the .exe: {a}\n\nK
 مجلد اللعبة غير مكتمل. هذه الملفات مفقودة بجانب ملف .exe: {a}\n\nأبقِ ملف .exe في مجلده الأصلي مع كل ملفات اللعبة الأخرى. إذا نقلته فأعده إلى مكانه واختره من هناك. وإلا فاستخرج اللعبة كاملة أو انسخها من جديد.
 Le dossier du jeu est incomplet. Ces fichiers manquent à côté du .exe : {a}\n\nLaissez le .exe dans son dossier d’origine avec tous les autres fichiers du jeu. Si vous l’avez déplacé, remettez-le en place et choisissez-le là. Sinon, extrayez ou copiez de nouveau tout le jeu.
 गेम फ़ोल्डर अधूरा है। .exe के साथ ये फ़ाइलें नहीं हैं: {a}\n\n.exe को उसके मूल फ़ोल्डर में बाकी सभी गेम फ़ाइलों के साथ रखें। अगर आपने उसे हटाया था, तो वापस रखें और वहीं से चुनें। नहीं तो पूरा गेम फिर से निकालें या कॉपी करें।
+ゲームのフォルダが不完全です。.exe の隣に次のファイルがありません: {a}\n\n.exe は他のゲームファイルと一緒に元のフォルダに置いてください。移動した場合は、元に戻してそこで選んでください。それ以外は、ゲーム全体をもう一度展開またはコピーしてください。
+게임 폴더가 불완전합니다. .exe 옆에 다음 파일이 없습니다: {a}\n\n.exe를 다른 게임 파일과 함께 원래 폴더에 두세요. 옮겼다면 되돌려 놓고 거기서 선택하세요. 아니면 게임 전체를 다시 풀거나 복사하세요.
+La carpeta del juego está incompleta. Faltan estos archivos junto al .exe: {a}\n\nDeja el .exe en su carpeta original con los demás archivos. Si lo moviste, devuélvelo y elígelo allí. Si no, extrae o copia el juego completo otra vez.
+
+Log
+日志
+Журнал
+السجل
+Journal
+लॉग
+ログ
+로그
+Registro
+
+Recording
+正在记录
+Идёт запись
+جارٍ التسجيل
+Enregistrement en cours
+रिकॉर्ड हो रहा है
+記録中
+기록 중
+Grabando
+
+Copy Log
+复制日志
+Скопировать журнал
+نسخ السجل
+Copier le journal
+लॉग कॉपी करें
+ログをコピー
+로그 복사
+Copiar registro
+
+Copied
+已复制
+Скопировано
+تم النسخ
+Copié
+कॉपी हो गया
+コピーしました
+복사됨
+Copiado
+
+Show the log
+显示日志
+Показать журнал
+إظهار السجل
+Afficher le journal
+लॉग दिखाएँ
+ログを表示
+로그 보기
+Mostrar el registro
+
+Hide the log
+隐藏日志
+Скрыть журнал
+إخفاء السجل
+Masquer le journal
+लॉग छिपाएँ
+ログを隠す
+로그 숨기기
+Ocultar el registro
+
+Copies the log for the Silvex group on Telegram. Your name, folders and the game's name are left out.
+复制日志，可粘贴到 Telegram 上的 Silvex 群组。不包含你的名字、文件夹和游戏名称。
+Копирует журнал для группы Silvex в Telegram. Ваше имя, папки и название игры в него не попадают.
+ينسخ السجل لإرساله إلى مجموعة Silvex على Telegram. لا يتضمن اسمك ولا مجلداتك ولا اسم اللعبة.
+Copie le journal pour le groupe Silvex sur Telegram. Votre nom, vos dossiers et le nom du jeu n’y figurent pas.
+Telegram पर Silvex ग्रुप के लिए लॉग कॉपी करता है। आपका नाम, फ़ोल्डर और गेम का नाम इसमें नहीं होते।
+Telegram の Silvex グループ用にログをコピーします。あなたの名前、フォルダ、ゲーム名は含まれません。
+Telegram의 Silvex 그룹에 올릴 로그를 복사합니다. 이름, 폴더, 게임 이름은 빠집니다.
+Copia el registro para el grupo de Silvex en Telegram. Sin tu nombre, carpetas ni el nombre del juego.
+
+Nothing yet. The log fills by itself when you play.
+还没有内容。开始游戏后，日志会自动记录。
+Пока пусто. Журнал заполняется сам, когда вы играете.
+لا شيء بعد. يمتلئ السجل تلقائيًا عندما تلعب.
+Rien pour l’instant. Le journal se remplit tout seul quand vous jouez.
+अभी कुछ नहीं। खेलते समय लॉग अपने आप भरता है।
+まだありません。プレイすると自動で記録されます。
+아직 없습니다. 플레이하면 저절로 채워집니다.
+Nada todavía. El registro se llena solo cuando juegas.
+
+Copy Code
+复制代码
+Скопировать код
+نسخ الرمز
+Copier le code
+कोड कॉपी करें
+コードをコピー
+코드 복사
+Copiar código
+
+Paste Code
+粘贴代码
+Вставить код
+لصق الرمز
+Coller le code
+कोड पेस्ट करें
+コードを貼り付け
+코드 붙여넣기
+Pegar código
+
+Share settings
+分享设置
+Поделиться настройками
+مشاركة الإعدادات
+Partager les réglages
+सेटिंग्स शेयर करें
+設定を共有
+설정 공유
+Compartir ajustes
+
+Use these settings?
+使用这些设置？
+Применить эти настройки?
+استخدام هذه الإعدادات؟
+Utiliser ces réglages ?
+ये सेटिंग्स इस्तेमाल करें?
+この設定を使いますか？
+이 설정을 사용할까요?
+¿Usar estos ajustes?
+
+Use Settings
+使用设置
+Применить
+استخدام الإعدادات
+Utiliser
+इस्तेमाल करें
+設定を使う
+설정 사용
+Usar ajustes
+
+{1}\nThey replace your graphics settings. You can undo this on the Graphics page.
+{1}\n它们会替换你的画面设置。你可以在“画面”页面撤销。
+{1}\nОни заменят ваши настройки графики. Это можно отменить на странице «Графика».
+{1}\nستحل محل إعدادات الرسومات لديك. يمكنك التراجع عن ذلك في صفحة الرسومات.
+{1}\nIls remplacent vos réglages graphiques. Vous pouvez annuler sur la page Graphismes.
+{1}\nये आपकी ग्राफ़िक्स सेटिंग्स की जगह लेंगी। आप इसे ग्राफ़िक्स पेज पर वापस ले सकते हैं।
+{1}\n今のグラフィック設定と置き換わります。グラフィックページで元に戻せます。
+{1}\n현재 그래픽 설정을 대신합니다. 그래픽 페이지에서 되돌릴 수 있습니다.
+{1}\nSustituyen tus ajustes gráficos. Puedes deshacerlo en la página Gráficos.
+
+This code is not complete. Copy the whole message and try again.
+代码不完整。请复制整条消息后重试。
+Код неполный. Скопируйте сообщение целиком и попробуйте снова.
+هذا الرمز غير مكتمل. انسخ الرسالة كاملة وحاول مرة أخرى.
+Ce code est incomplet. Copiez tout le message et réessayez.
+यह कोड अधूरा है। पूरा संदेश कॉपी करके फिर कोशिश करें।
+コードが不完全です。メッセージ全体をコピーして、もう一度試してください。
+코드가 완전하지 않습니다. 메시지 전체를 복사해 다시 시도하세요.
+El código está incompleto. Copia el mensaje entero y prueba otra vez.
+
+No Silvex code was copied. Copy the message with the code first, then click Paste Code.
+剪贴板中没有 Silvex 代码。请先复制包含代码的消息，再点按“粘贴代码”。
+Код Silvex не скопирован. Сначала скопируйте сообщение с кодом, затем нажмите «Вставить код».
+لم يُنسخ أي رمز لـ Silvex. انسخ الرسالة التي تحتوي على الرمز أولًا، ثم انقر على «لصق الرمز».
+Aucun code Silvex n’a été copié. Copiez d’abord le message avec le code, puis cliquez sur Coller le code.
+कोई Silvex कोड कॉपी नहीं हुआ। पहले कोड वाला संदेश कॉपी करें, फिर “कोड पेस्ट करें” पर क्लिक करें।
+Silvex のコードがコピーされていません。先にコードのあるメッセージをコピーし、「コードを貼り付け」をクリックしてください。
+복사한 Silvex 코드가 없습니다. 코드가 있는 메시지를 먼저 복사한 뒤 ‘코드 붙여넣기’를 누르세요.
+No has copiado ningún código de Silvex. Copia antes el mensaje con el código y pulsa Pegar código.
+
+This code is from a newer Silvex. Update Silvex first.
+此代码来自更新版本的 Silvex。请先更新 Silvex。
+Этот код из более новой версии Silvex. Сначала обновите Silvex.
+هذا الرمز من إصدار أحدث من Silvex. حدّث Silvex أولًا.
+Ce code vient d’une version plus récente de Silvex. Mettez d’abord Silvex à jour.
+यह कोड नए Silvex का है। पहले Silvex अपडेट करें।
+新しい Silvex のコードです。先に Silvex をアップデートしてください。
+더 새로운 Silvex의 코드입니다. 먼저 Silvex를 업데이트하세요.
+El código es de un Silvex más nuevo. Actualiza Silvex primero.
+
+Free up space
+释放空间
+Освободить место
+تحرير مساحة
+Libérer de l’espace
+जगह खाली करें
+空き容量を増やす
+공간 확보
+Liberar espacio
+
+Old shaders, backups and logs. You choose what goes.
+旧着色器、备份和日志。由你选择清理哪些。
+Старые шейдеры, копии и журналы. Вы решаете, что убрать.
+المظلّلات القديمة والنسخ الاحتياطية والسجلات. أنت تختار ما يُحذف.
+Anciens shaders, sauvegardes et journaux. Vous choisissez ce qui part.
+पुराने शेडर, बैकअप और लॉग। क्या हटाना है, आप चुनें।
+古いシェーダー、バックアップ、ログ。何を消すかは自分で選べます。
+오래된 셰이더, 백업, 로그. 지울 것은 직접 고릅니다.
+Shaders, copias y registros antiguos. Tú eliges qué se borra.
+
+Choose…
+选择…
+Выбрать…
+اختيار…
+Choisir…
+चुनें…
+選択…
+선택…
+Elegir…
+
+Only what you tick is cleared. Your saves, your game and the engine are never on this list.
+只会清理你勾选的项目。你的存档、游戏和引擎绝不会出现在此列表中。
+Удаляется только отмеченное. Ваших сохранений, игры и движка в этом списке не бывает.
+لا يُحذف إلا ما تحدده. لا تظهر ملفات الحفظ واللعبة والمحرك في هذه القائمة أبدًا.
+Seul ce que vous cochez est effacé. Vos parties, votre jeu et le moteur ne sont jamais dans cette liste.
+सिर्फ़ वही हटेगा जिस पर आप निशान लगाएँ। आपके सेव, गेम और इंजन इस सूची में कभी नहीं होते।
+チェックしたものだけを消します。セーブ、ゲーム、エンジンはこの一覧に出ません。
+체크한 것만 지웁니다. 세이브, 게임, 엔진은 이 목록에 나오지 않습니다.
+Solo se borra lo que marques. Tus partidas, tu juego y el motor nunca aparecen aquí.
+
+Nothing to clear
+没有可清理的内容
+Очищать нечего
+لا يوجد ما يمكن حذفه
+Rien à effacer
+हटाने के लिए कुछ नहीं
+消すものはありません
+지울 것이 없습니다
+Nada que borrar
+
+Backups go to the Trash, and their space is free once you empty it. Shaders and logs are removed at once.
+备份会移到废纸篓，清空后才会释放空间。着色器和日志会立即删除。
+Копии попадут в Корзину, и место освободится после её очистки. Шейдеры и журналы удаляются сразу.
+تنتقل النسخ الاحتياطية إلى سلة المهملات، وتتحرر مساحتها عند إفراغها. تُحذف المظلّلات والسجلات فورًا.
+Les sauvegardes vont à la corbeille ; leur espace est libéré quand vous la videz. Les shaders et journaux sont supprimés aussitôt.
+बैकअप ट्रैश में जाते हैं और उसे खाली करने पर जगह मिलती है। शेडर और लॉग तुरंत हट जाते हैं।
+バックアップはゴミ箱に入り、空にすると容量が戻ります。シェーダーとログはすぐに削除されます。
+백업은 휴지통으로 가며, 휴지통을 비우면 공간이 생깁니다. 셰이더와 로그는 바로 삭제됩니다.
+Las copias van a la Papelera y liberan espacio al vaciarla. Los shaders y registros se borran al momento.
+
+Clearing…
+正在清理…
+Очистка…
+جارٍ الحذف…
+Effacement…
+हटाया जा रहा है…
+消去中…
+지우는 중…
+Borrando…
+
+Clear
+清理
+Очистить
+حذف
+Effacer
+हटाएँ
+消去
+지우기
+Borrar
+
+Clear {1}
+清理 {1}
+Очистить {1}
+حذف {1}
+Effacer {1}
+{1} हटाएँ
+{1} を消去
+{1} 지우기
+Borrar {1}
+
+Cleared {1}.
+已清理 {1}。
+Очищено: {1}.
+تم حذف {1}.
+{1} effacés.
+{1} हटाया गया।
+{1} を消去しました。
+{1}을(를) 지웠습니다.
+Se borraron {1}.
+
+Cleared {1}. Empty the Trash to free the space of the backups.
+已清理 {1}。清空废纸篓即可释放备份占用的空间。
+Очищено: {1}. Очистите Корзину, чтобы освободить место копий.
+تم حذف {1}. أفرغ سلة المهملات لتحرير مساحة النسخ الاحتياطية.
+{1} effacés. Videz la corbeille pour libérer l’espace des sauvegardes.
+{1} हटाया गया। बैकअप की जगह पाने के लिए ट्रैश खाली करें।
+{1} を消去しました。バックアップの容量を戻すには、ゴミ箱を空にしてください。
+{1}을(를) 지웠습니다. 백업이 차지한 공간을 비우려면 휴지통을 비우세요.
+Se borraron {1}. Vacía la Papelera para liberar el espacio de las copias.
+
+Could not clear {a}. It is still there.
+无法清理 {a}。它仍在原处。
+Не удалось очистить: {a}. Всё осталось на месте.
+تعذّر حذف {a}. ما زال في مكانه.
+Impossible d’effacer {a}. Tout est encore là.
+{a} नहीं हट सका। वह अब भी वहीं है।
+{a} を消去できませんでした。まだ残っています。
+{a}을(를) 지우지 못했습니다. 아직 남아 있습니다.
+No se pudo borrar {a}. Sigue ahí.
+
+Old shaders
+旧着色器
+Старые шейдеры
+المظلّلات القديمة
+Anciens shaders
+पुराने शेडर
+古いシェーダー
+오래된 셰이더
+Shaders antiguos
+
+Made for an earlier engine. The ones in use stay
+为旧引擎生成。正在使用的会保留
+Созданы для прежнего движка. Используемые останутся
+أُنشئت لمحرك سابق. تبقى المستخدمة حاليًا
+Créés pour un ancien moteur. Ceux en service restent
+पुराने इंजन के लिए बने। इस्तेमाल वाले बने रहेंगे
+以前のエンジン用です。使用中のものは残ります
+이전 엔진용입니다. 사용 중인 것은 남습니다
+Creados para un motor anterior. Los que están en uso se quedan
+
+Logs
+日志
+Журналы
+السجلات
+Journaux
+लॉग
+ログ
+로그
+Registros
+
+Copy the log first if you still need help with a problem
+如果仍需要帮助解决问题，请先复制日志
+Сначала скопируйте журнал, если вам ещё нужна помощь
+انسخ السجل أولًا إذا كنت لا تزال بحاجة إلى مساعدة
+Copiez d’abord le journal si vous avez encore besoin d’aide
+अगर अब भी मदद चाहिए तो पहले लॉग कॉपी करें
+問題の相談がまだなら、先にログをコピーしてください
+아직 도움이 필요하다면 먼저 로그를 복사하세요
+Copia antes el registro si aún necesitas ayuda con un problema
+
+Older save backups
+较早的存档备份
+Старые копии сохранений
+نسخ الحفظ الاحتياطية الأقدم
+Anciennes copies des parties
+पुराने सेव बैकअप
+古いセーブのバックアップ
+오래된 세이브 백업
+Copias antiguas de partidas
+
+The newest {1} of each game stay
+每个游戏最新的 {1} 份会保留
+Останутся {1} самые новые для каждой игры
+تبقى أحدث {1} نسخ لكل لعبة
+Les {1} plus récentes de chaque jeu restent
+हर गेम के सबसे नए {1} बने रहेंगे
+各ゲームの最新 {1} 個は残ります
+게임마다 최신 {1}개는 남습니다
+Se quedan las {1} más nuevas de cada juego
+
+In your Backups folder. It can hold saves
+位于你的“Backups”文件夹中，可能包含存档
+В вашей папке Backups. Там могут быть сохранения
+في مجلد Backups لديك. قد يحتوي على ملفات حفظ
+Dans votre dossier Backups. Il peut contenir des parties
+आपके Backups फ़ोल्डर में। इसमें सेव हो सकते हैं
+「Backups」フォルダ内。セーブが含まれることがあります
+Backups 폴더에 있습니다. 세이브가 들어 있을 수 있습니다
+En tu carpeta Backups. Puede contener partidas
+
+A short code for a friend. It holds your graphics settings, and nothing about you
+给朋友的短代码。只包含你的画面设置，不含任何个人信息
+Короткий код для друга. В нём настройки графики и ничего о вас
+رمز قصير لصديق. يحتوي على إعدادات الرسومات ولا شيء عنك
+Un code court pour un ami. Il contient vos réglages graphiques, et rien sur vous
+दोस्त के लिए छोटा कोड। इसमें सिर्फ़ आपकी ग्राफ़िक्स सेटिंग्स हैं, आपके बारे में कुछ नहीं
+友だちに送る短いコード。グラフィック設定だけで、あなたの情報は入りません
+친구에게 보낼 짧은 코드입니다. 그래픽 설정만 담기고 내 정보는 없습니다
+Un código corto para un amigo. Lleva tus ajustes gráficos y nada sobre ti
+
+Stop
+停止
+Остановить
+إيقاف
+Arrêter
+रोकें
+停止
+중지
+Detener
+
+Stop setup?
+要停止设置吗？
+Остановить установку?
+هل تريد إيقاف الإعداد؟
+Arrêter l’installation ?
+सेटअप रोकें?
+設定を停止しますか？
+설정을 중지할까요?
+¿Detener la instalación?
+
+The next setup starts again from the beginning.
+下次设置会从头开始。
+Следующая установка начнётся сначала.
+سيبدأ الإعداد التالي من البداية.
+La prochaine installation reprendra depuis le début.
+अगला सेटअप शुरू से होगा।
+次回の設定は最初からやり直しになります。
+다음 설정은 처음부터 다시 시작합니다.
+La próxima instalación empezará desde el principio.
+
+Stop the game?
+要停止游戏吗？
+Остановить игру?
+هل تريد إيقاف اللعبة؟
+Arrêter le jeu ?
+गेम रोकें?
+ゲームを停止しますか？
+게임을 중지할까요?
+¿Detener el juego?
+
+Anything since your last save is lost. Use this when the game no longer responds.
+上次存档之后的进度会丢失。请在游戏没有反应时使用。
+Всё после последнего сохранения будет потеряно. Используйте, если игра не отвечает.
+سيُفقد كل ما بعد آخر حفظ. استخدم هذا عندما لا تستجيب اللعبة.
+Tout ce qui suit votre dernière sauvegarde sera perdu. À utiliser quand le jeu ne répond plus.
+आख़िरी सेव के बाद का सब कुछ खो जाएगा। इसे तब इस्तेमाल करें जब गेम जवाब न दे।
+最後のセーブ以降は失われます。ゲームが反応しなくなったときに使ってください。
+마지막 세이브 이후는 사라집니다. 게임이 응답하지 않을 때 쓰세요.
+Se pierde todo desde la última vez que guardaste. Úsalo si el juego ya no responde.
+
+“{a}” is a program for Windows PCs, not the game itself. Choose the large .exe that is in the same folder as the .rpf files.
+“{a}”是 Windows 电脑程序，不是游戏本体。请选择与 .rpf 文件在同一文件夹中的较大的 .exe。
+«{a}» — программа для ПК с Windows, а не сама игра. Выберите большой .exe в той же папке, что и файлы .rpf.
+«{a}» برنامج لأجهزة Windows وليس اللعبة نفسها. اختر ملف .exe الكبير الموجود في مجلد ملفات .rpf نفسه.
+« {a} » est un programme pour PC Windows, pas le jeu lui-même. Choisissez le gros .exe situé dans le même dossier que les fichiers .rpf.
+“{a}” Windows PC का प्रोग्राम है, गेम नहीं। .rpf फ़ाइलों वाले फ़ोल्डर की बड़ी .exe चुनें।
+「{a}」は Windows PC 用のプログラムで、ゲーム本体ではありません。.rpf ファイルと同じフォルダにある大きな .exe を選んでください。
+‘{a}’은(는) Windows PC용 프로그램이며 게임이 아닙니다. .rpf 파일과 같은 폴더에 있는 큰 .exe를 선택하세요.
+«{a}» es un programa para PC con Windows, no el juego. Elige el .exe grande que está en la misma carpeta que los .rpf.
+
+Some files of the game are missing: {a}. Extract the whole download again, with every .dll beside the main .exe. If it still stops, choose Locate… and select the large .exe in the same folder as the .rpf files.
+缺少一些游戏文件：{a}。请重新完整解压，并让所有 .dll 与主 .exe 放在一起。如果仍然停止，请选择“重新定位…”，再选中与 .rpf 文件在同一文件夹中的较大的 .exe。
+Не хватает файлов игры: {a}. Распакуйте загрузку заново целиком, чтобы все .dll лежали рядом с основным .exe. Если не поможет, нажмите «Указать место…» и выберите большой .exe в папке с файлами .rpf.
+بعض ملفات اللعبة مفقودة: {a}. استخرج التنزيل كاملًا مرة أخرى بحيث يكون كل ملف .dll بجانب ملف .exe الرئيسي. إذا استمر التوقف، فاختر «تحديد الموقع…» ثم ملف .exe الكبير في مجلد ملفات .rpf نفسه.
+Il manque des fichiers du jeu : {a}. Extrayez à nouveau tout le téléchargement, avec chaque .dll à côté du .exe principal. Si le jeu s’arrête encore, choisissez Localiser… et sélectionnez le gros .exe dans le dossier des fichiers .rpf.
+गेम की कुछ फ़ाइलें नहीं हैं: {a}। पूरा डाउनलोड फिर से एक्सट्रैक्ट करें, ताकि हर .dll मुख्य .exe के साथ रहे। फिर भी रुके तो “जगह बताएँ…” चुनें और .rpf फ़ाइलों वाले फ़ोल्डर की बड़ी .exe चुनें।
+ゲームのファイルが足りません: {a}。すべての .dll がメインの .exe の隣に来るよう、全体をもう一度展開してください。それでも止まる場合は「場所を指定…」で .rpf ファイルと同じフォルダの大きな .exe を選んでください。
+게임 파일이 일부 없습니다: {a}. 모든 .dll이 메인 .exe 옆에 오도록 전체를 다시 푸세요. 그래도 멈추면 ‘위치 지정…’에서 .rpf 파일과 같은 폴더의 큰 .exe를 선택하세요.
+Faltan archivos del juego: {a}. Extrae todo de nuevo, con cada .dll junto al .exe principal. Si sigue fallando, elige Localizar… y selecciona el .exe grande de la carpeta de los .rpf.
+
+Getting shaders ready
+正在准备着色器
+Подготовка шейдеров
+جارٍ تجهيز المظلّلات
+Préparation des shaders
+शेडर तैयार हो रहे हैं
+シェーダーを準備中
+셰이더 준비 중
+Preparando los shaders
+
+The game opens after this
+完成后游戏会打开
+Затем откроется игра
+تفتح اللعبة بعد ذلك
+Le jeu s’ouvre ensuite
+इसके बाद गेम खुलेगा
+この後でゲームが開きます
+이후 게임이 열립니다
+El juego se abre después
+
+Getting shaders ready. The game opens after this.
+正在准备着色器。完成后游戏会打开。
+Подготовка шейдеров. Затем откроется игра.
+جارٍ تجهيز المظلّلات. تفتح اللعبة بعد ذلك.
+Préparation des shaders. Le jeu s’ouvre ensuite.
+शेडर तैयार हो रहे हैं। इसके बाद गेम खुलेगा।
+シェーダーを準備中です。この後でゲームが開きます。
+셰이더를 준비합니다. 이후 게임이 열립니다.
+Preparando los shaders. El juego se abre después.
+
+Fill the screen
+填满屏幕
+Заполнять экран
+ملء الشاشة
+Remplir l’écran
+स्क्रीन भरें
+画面を満たす
+화면 채우기
+Llenar la pantalla
+
+Makes a frame for every refresh. Off shows fewer frames and responds a little quicker
+每次刷新都生成一帧。关闭后显示的帧更少，响应稍快
+Создаёт кадр на каждое обновление экрана. Без этого кадров меньше, а отклик чуть быстрее
+ينشئ إطارًا لكل تحديث للشاشة. عند إيقافه تظهر إطارات أقل وتكون الاستجابة أسرع قليلًا
+Crée une image à chaque rafraîchissement. Désactivé : moins d’images, mais une réponse un peu plus rapide
+हर रिफ़्रेश के लिए एक फ़्रेम बनाता है। बंद करने पर कम फ़्रेम दिखते हैं और प्रतिक्रिया थोड़ी तेज़ होती है
+画面の更新ごとにフレームを作ります。オフではフレームが減り、反応が少し速くなります
+화면이 갱신될 때마다 프레임을 만듭니다. 끄면 프레임이 줄고 반응이 조금 빨라집니다
+Crea un fotograma por cada refresco. Desactivado muestra menos y responde algo antes
+
+Long session
+长时间游玩
+Долгая игра
+جلسة طويلة
+Longue session
+लंबा सेशन
+長時間プレイ
+긴 플레이
+Sesión larga
+
+A lighter world, render and no picture fixes. Keeps more real frames once the Mac is warm
+更轻量的世界和渲染，不做画面修复。Mac 发热后能保留更多真实帧
+Облегчённый мир и рендер, без исправлений картинки. На нагретом Mac остаётся больше настоящих кадров
+عالم ورسم أخف دون إصلاحات للصورة. يحافظ على إطارات حقيقية أكثر عندما يسخن Mac
+Monde et rendu allégés, sans corrections d’image. Garde plus d’images réelles quand le Mac chauffe
+हल्की दुनिया और रेंडर, बिना तस्वीर सुधार के। Mac गर्म होने पर भी ज़्यादा असली फ़्रेम बने रहते हैं
+軽いワールドと描画、画質補正なし。Mac が温まっても実フレームを多く保ちます
+가벼운 월드와 렌더링, 화면 보정 없음. Mac이 따뜻해져도 실제 프레임을 더 유지합니다
+Mundo y render más ligeros, sin correcciones de imagen. Conserva más fotogramas reales con el Mac caliente
+
+Steady play
+稳定运行
+Ровная игра
+لعب ثابت
+Jeu stable
+स्थिर खेल
+安定プレイ
+안정 플레이
+Juego estable
+
+Balanced
+均衡
+Сбалансированно
+متوازن
+Équilibré
+संतुलित
+バランス
+균형
+Equilibrado
+
+Coolest
+最凉爽
+Прохладнее всего
+الأبرد
+Plus frais
+सबसे ठंडा
+最も低温
+가장 시원하게
+Lo más fresco
+
+Nothing changes while you play
+游戏过程中不做任何更改
+Во время игры ничего не меняется
+لا يتغير شيء أثناء اللعب
+Rien ne change pendant que vous jouez
+खेलते समय कुछ नहीं बदलता
+プレイ中は何も変えません
+플레이하는 동안 아무것도 바꾸지 않습니다
+Nada cambia mientras juegas
+
+Spares a Mac without a fan from the first minute, so it slows down less. Lighter when memory runs out
+从第一分钟起就为无风扇的 Mac 减负，减少降速。内存不足时会更轻量
+Бережёт Mac без вентилятора с первой минуты, и он меньше замедляется. Ещё легче при нехватке памяти
+يخفف العبء عن Mac بلا مروحة من الدقيقة الأولى فيتباطأ أقل. ويصبح أخف عند نقص الذاكرة
+Ménage un Mac sans ventilateur dès la première minute, il ralentit donc moins. Encore plus léger si la mémoire manque
+बिना पंखे वाले Mac का बोझ पहले मिनट से कम रखता है, इसलिए वह कम धीमा होता है। मेमोरी कम होने पर और हल्का
+ファンのない Mac を最初の 1 分からいたわり、速度低下を抑えます。メモリが足りないときも軽くします
+팬 없는 Mac을 처음부터 아껴 덜 느려지게 합니다. 메모리가 부족하면 더 가볍게 합니다
+Cuida un Mac sin ventilador desde el primer minuto, para que se frene menos. Más ligero si falta memoria
+
+The same with fewer made frames. A little quicker to respond, less smooth
+同上，但生成的帧更少。响应稍快，流畅度稍低
+То же, но сгенерированных кадров меньше. Отклик чуть быстрее, плавность ниже
+مثله مع إطارات مُنشأة أقل. استجابة أسرع قليلًا وسلاسة أقل
+Pareil, avec moins d’images générées. Réponse un peu plus rapide, moins fluide
+वही, पर कम बनाए गए फ़्रेम के साथ। प्रतिक्रिया थोड़ी तेज़, स्मूदनेस कम
+同じ内容で生成フレームを減らします。反応は少し速く、滑らかさは下がります
+같지만 생성 프레임이 적습니다. 반응은 조금 빠르고 덜 부드럽습니다
+Igual, con menos fotogramas generados. Responde algo antes, menos fluido
+
+Memory is low. Close apps…
+内存不足。关闭应用…
+Мало памяти. Закрыть приложения…
+الذاكرة منخفضة. إغلاق التطبيقات…
+Mémoire faible. Fermer des apps…
+मेमोरी कम है। ऐप बंद करें…
+メモリが不足しています。アプリを閉じる…
+메모리가 부족합니다. 앱 닫기…
+Queda poca memoria. Cerrar apps…
+
+Lighter world, step {1} of {2}
+更轻量的世界，第 {1} 级，共 {2} 级
+Облегчённый мир, шаг {1} из {2}
+عالم أخف، الدرجة {1} من {2}
+Monde allégé, niveau {1} sur {2}
+हल्की दुनिया, चरण {1} / {2}
+軽いワールド、段階 {1} / {2}
+가벼운 월드, {1} / {2}단계
+Mundo más ligero, paso {1} de {2}
+
+Close other apps?
+关闭其他应用？
+Закрыть другие приложения?
+إغلاق التطبيقات الأخرى؟
+Fermer les autres apps ?
+अन्य ऐप बंद करें?
+他のアプリを閉じますか？
+다른 앱을 닫을까요?
+¿Cerrar otras apps?
+
+Quit {1} Apps
+退出 {1} 个应用
+Завершить приложения: {1}
+إنهاء {1} من التطبيقات
+Quitter {1} apps
+{1} ऐप बंद करें
+{1} 個のアプリを終了
+앱 {1}개 종료
+Cerrar {1} apps
+
+Quit {a}
+退出 {a}
+Завершить {a}
+إنهاء {a}
+Quitter {a}
+{a} बंद करें
+{a} を終了
+{a} 종료
+Cerrar {a}
+
+No other large app is open
+没有打开其他大型应用
+Других больших приложений не открыто
+لا يوجد تطبيق كبير آخر مفتوح
+Aucune autre grande app n’est ouverte
+कोई दूसरा बड़ा ऐप खुला नहीं है
+他に大きなアプリは開いていません
+열려 있는 다른 큰 앱이 없습니다
+No hay otras apps grandes abiertas
+
+A short code for a friend. It holds your graphics and Steady play, and nothing about you
+发给朋友的一小段代码。只包含画面设置和“稳定运行”，不含任何个人信息
+Короткий код для друга. В нём графика и ровная игра и ничего о вас
+رمز قصير لصديق. يحتوي على الرسومات واللعب الثابت فقط، ولا شيء عنك
+Un code court pour un ami. Il contient vos graphismes et le jeu régulier, rien sur vous
+दोस्त के लिए एक छोटा कोड। इसमें सिर्फ़ ग्राफ़िक्स और स्थिर खेल की सेटिंग हैं, आपके बारे में कुछ नहीं
+友だちに送る短いコード。グラフィックと安定プレイの設定だけで、あなたの情報は入りません
+친구에게 보낼 짧은 코드입니다. 그래픽과 안정 플레이 설정만 담기고 내 정보는 없습니다
+Un código corto para un amigo. Lleva tus gráficos y el juego estable, y nada sobre ti
+
+Ray tracing
+光线追踪
+Трассировка лучей
+تتبّع الأشعة
+Ray tracing
+रे ट्रेसिंग
+レイトレーシング
+레이 트레이싱
+Trazado de rayos
+
+Hardware ray tracing
+硬件光线追踪
+Аппаратная трассировка лучей
+تتبّع الأشعة بالعتاد
+Ray tracing matériel
+हार्डवेयर रे ट्रेसिंग
+ハードウェアレイトレーシング
+하드웨어 레이 트레이싱
+Trazado de rayos por hardware
+
+Needs an M3 or newer
+需要 M3 或更新的芯片
+Нужен M3 или новее
+يتطلب M3 أو أحدث
+Nécessite un M3 ou plus récent
+M3 या नया चिप चाहिए
+M3 以降が必要です
+M3 이상이 필요합니다
+Requiere un M3 o posterior
+
+Real shade and reflected light. Slower and hotter: on a Mac without a fan, expect fewer real frames
+真实的阴影和反射光。更慢、更热：没有风扇的 Mac 真实帧会更少
+Настоящие тени и отражённый свет. Медленнее и горячее: на Mac без вентилятора реальных кадров будет меньше
+ظلال حقيقية وضوء منعكس. أبطأ وأسخن: على Mac بلا مروحة ستقل الإطارات الحقيقية
+Ombres réelles et lumière réfléchie. Plus lent et plus chaud : moins d’images réelles sur un Mac sans ventilateur
+असली छाया और परावर्तित रोशनी। धीमा और ज़्यादा गर्म: बिना पंखे वाले Mac पर असली फ़्रेम कम होंगे
+本物の影と反射光。遅く、熱くなります。ファンのない Mac では実フレームが減ります
+실제 그림자와 반사광. 더 느리고 뜨겁습니다. 팬 없는 Mac에서는 실제 프레임이 줄어듭니다
+Sombra real y luz reflejada. Más lento y caliente: en un Mac sin ventilador habrá menos fotogramas reales
+
+Real shade and reflected light. Slower, and it takes up to 256 MB more graphics memory
+真实的阴影和反射光。更慢，并最多多占 256 MB 显存
+Настоящие тени и отражённый свет. Медленнее и занимает до 256 MB видеопамяти больше
+ظلال حقيقية وضوء منعكس. أبطأ، ويستهلك حتى 256 MB إضافية من ذاكرة الرسومات
+Ombres réelles et lumière réfléchie. Plus lent, avec jusqu’à 256 MB de mémoire graphique en plus
+असली छाया और परावर्तित रोशनी। धीमा, और 256 MB तक ज़्यादा ग्राफ़िक्स मेमोरी लेता है
+本物の影と反射光。遅くなり、グラフィックメモリを最大 256 MB 多く使います
+실제 그림자와 반사광. 더 느리고 그래픽 메모리를 최대 256 MB 더 씁니다
+Sombra real y luz reflejada. Más lento, y usa hasta 256 MB más de memoria gráfica
+
+Real shade and reflected light. Slower
+真实的阴影和反射光。更慢
+Настоящие тени и отражённый свет. Медленнее
+ظلال حقيقية وضوء منعكس. أبطأ
+Ombres réelles et lumière réfléchie. Plus lent
+असली छाया और परावर्तित रोशनी। धीमा
+本物の影と反射光。遅くなります
+실제 그림자와 반사광. 더 느립니다
+Sombra real y luz reflejada. Más lento
+
+Sharp ray tracing
+清晰光线追踪
+Чёткая трассировка лучей
+تتبّع أشعة حاد
+Ray tracing net
+साफ़ रे ट्रेसिंग
+鮮明なレイトレーシング
+선명한 레이 트레이싱
+Trazado de rayos nítido
+
+In use. The first start makes new shaders once, which takes a while
+正在使用。首次启动会生成一次新着色器，需要一些时间
+Используется. При первом запуске один раз создаются новые шейдеры, это займёт время
+قيد الاستخدام. ينشئ التشغيل الأول مظلّلات جديدة مرة واحدة، ويستغرق ذلك وقتًا
+Utilisé. Le premier démarrage crée de nouveaux shaders une seule fois, ce qui prend du temps
+इस्तेमाल में है। पहली शुरुआत में एक बार नए शेडर बनते हैं, जिसमें समय लगता है
+使用中。初回起動時に新しいシェーダーを一度作るため、時間がかかります
+사용 중. 첫 실행 때 새 셰이더를 한 번 만들며 시간이 걸립니다
+En uso. El primer inicio crea shaders nuevos una vez y tarda un rato
+
+Sets the sharpest render, 2x frames and a light world. The first start makes new shaders once
+设为最清晰的渲染、2x 帧和轻量世界。首次启动会生成一次新着色器
+Самая чёткая картинка, кадры 2x и лёгкий мир. При первом запуске один раз создаются новые шейдеры
+يضبط أوضح عرض وإطارات 2x وعالمًا خفيفًا. ينشئ التشغيل الأول مظلّلات جديدة مرة واحدة
+Règle le rendu le plus net, les images 2x et un monde léger. Le premier démarrage crée de nouveaux shaders une seule fois
+सबसे साफ़ रेंडर, 2x फ़्रेम और हल्की दुनिया सेट करता है। पहली शुरुआत में एक बार नए शेडर बनते हैं
+最も鮮明な描画、2x フレーム、軽いワールドにします。初回起動時に新しいシェーダーを一度作ります
+가장 선명한 렌더링, 2x 프레임, 가벼운 월드로 설정합니다. 첫 실행 때 새 셰이더를 한 번 만듭니다
+Ajusta el render más nítido, fotogramas 2x y un mundo ligero. El primer inicio crea shaders nuevos una vez
+
+Use These
+使用这些设置
+Применить
+استخدمها
+Utiliser
+इन्हें इस्तेमाल करें
+これを使う
+이 설정 사용
+Usar estos
+
+Motion blur
+动态模糊
+Размытие в движении
+ضبابية الحركة
+Flou de mouvement
+मोशन ब्लर
+モーションブラー
+모션 블러
+Desenfoque de movimiento
+
+Smears fast movement. Off is clearer while frames are generated
+让快速移动变模糊。生成帧时，关闭会更清晰
+Смазывает быстрое движение. При генерации кадров без него чётче
+يطمس الحركة السريعة. إيقافه أوضح أثناء توليد الإطارات
+Floute les mouvements rapides. Désactivé, l’image est plus nette avec des images générées
+तेज़ हरकत को धुंधला करता है। फ़्रेम बनते समय इसे बंद रखना ज़्यादा साफ़ है
+速い動きをぼかします。フレーム生成中はオフの方が鮮明です
+빠른 움직임을 흐리게 합니다. 프레임을 생성할 때는 끄는 편이 더 선명합니다
+Difumina el movimiento rápido. Desactivado se ve más claro al generar fotogramas
+
+Darker while aiming
+瞄准时变暗
+Затемнение при прицеливании
+تعتيم عند التصويب
+Plus sombre en visant
+निशाना लगाते समय गहरा
+照準時に暗くする
+조준할 때 어둡게
+Más oscuro al apuntar
+
+Darkens the picture when you aim or move fast
+瞄准或快速移动时让画面变暗
+Затемняет картинку, когда вы целитесь или быстро движетесь
+يعتم الصورة عند التصويب أو الحركة السريعة
+Assombrit l’image quand vous visez ou allez vite
+निशाना लगाते या तेज़ चलते समय तस्वीर को गहरा करता है
+照準時や高速移動時に画面を暗くします
+조준하거나 빠르게 움직일 때 화면을 어둡게 합니다
+Oscurece la imagen al apuntar o moverte rápido
+
+Your code is {a}. Enter it in Silvex on another Mac for the same graphics
+你的代码是 {a}。在另一台 Mac 的 Silvex 中输入，即可获得相同画面
+Ваш код: {a}. Введите его в Silvex на другом Mac, и графика будет такой же
+رمزك هو {a}. أدخله في Silvex على جهاز Mac آخر للحصول على الرسومات نفسها
+Votre code : {a}. Saisissez-le dans Silvex sur un autre Mac pour les mêmes graphismes
+आपका कोड {a} है। वही ग्राफ़िक्स पाने के लिए इसे दूसरे Mac के Silvex में डालें
+あなたのコードは {a} です。別の Mac の Silvex に入力すると同じグラフィックになります
+내 코드는 {a}입니다. 다른 Mac의 Silvex에 입력하면 같은 그래픽이 됩니다
+Tu código es {a}. Escríbelo en Silvex en otro Mac para tener los mismos gráficos
+
+Enter Code…
+输入代码…
+Ввести код…
+إدخال رمز…
+Saisir un code…
+कोड डालें…
+コードを入力…
+코드 입력…
+Introducir código…
+
+Enter a code
+输入代码
+Введите код
+أدخل رمزًا
+Saisissez un code
+कोड डालें
+コードを入力
+코드 입력
+Introduce un código
+
+Type or paste the code from your friend. You see what it changes first.
+输入或粘贴朋友的代码。更改前会先显示内容。
+Введите или вставьте код друга. Сначала вы увидите, что изменится.
+اكتب رمز صديقك أو الصقه. سترى ما سيتغيّر أولًا.
+Tapez ou collez le code de votre ami. Vous voyez d’abord ce qu’il change.
+दोस्त का कोड टाइप या पेस्ट करें। पहले दिखेगा कि क्या बदलेगा।
+友だちのコードを入力するか貼り付けてください。先に変更内容を確認できます。
+친구의 코드를 입력하거나 붙여 넣으세요. 바뀌는 내용을 먼저 보여 줍니다.
+Escribe o pega el código de tu amigo. Antes verás qué cambia.
+
+This is not a Silvex code. Check each letter and number, then try again.
+这不是 Silvex 代码。请检查每个字母和数字，然后重试。
+Это не код Silvex. Проверьте каждую букву и цифру и попробуйте ещё раз.
+هذا ليس رمز Silvex. تحقّق من كل حرف ورقم ثم حاول مجددًا.
+Ce n’est pas un code Silvex. Vérifiez chaque lettre et chiffre, puis réessayez.
+यह Silvex का कोड नहीं है। हर अक्षर और अंक जाँचें, फिर कोशिश करें।
+Silvex のコードではありません。文字と数字を確認して、もう一度試してください。
+Silvex 코드가 아닙니다. 글자와 숫자를 확인한 뒤 다시 시도하세요.
+Esto no es un código de Silvex. Revisa cada letra y número y prueba otra vez.

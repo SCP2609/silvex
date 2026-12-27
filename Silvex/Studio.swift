@@ -20,6 +20,7 @@ struct Adjustment: View {
 
 struct GraphicsPanel: View {
     @ObservedObject var store:Store
+    @LocalState private var copied = false
     var body:some View {
         if store.performanceOpen { PerformanceView(store:store) } else { settings }
     }
@@ -63,6 +64,8 @@ struct GraphicsPanel: View {
         option("Background blur","The soft background in cutscenes and when you aim",\.screenBlur)
         option("Dark corners","The darker edges the game draws around the picture",\.darkCorners)
         option("Heat haze","The shimmer over hot roads",\.heatHaze)
+        option("Motion blur","Smears fast movement. Off is clearer while frames are generated",\.motionBlur,usual:false)
+        option("Darker while aiming","Darkens the picture when you aim or move fast",\.aimShade,usual:false)
     }
     @ViewBuilder private var picture:some View {
         let config = store.library.graphics
@@ -79,6 +82,19 @@ struct GraphicsPanel: View {
         Row(title:"Sharp full screen",detail:"Fits the picture to every pixel of your display",reset:undo(config.sharpScreen == false) { $0.sharpScreen = nil }) {
             Toggle(tr("Sharp full screen"),isOn:Binding(get:{config.sharpScreen != false},set:{store.library.graphics.sharpScreen = $0 ? nil : false}))
                 .toggleStyle(.switch).disabled(!Graphics.modern)
+        }
+    }
+    @ViewBuilder private var light:some View {
+        let config = store.library.graphics
+        Heading("Ray tracing","sun.max.fill")
+        Row(title:"Hardware ray tracing",detail:!Graphics.rays ? "Needs an M3 or newer" : Hardware.fanless ? "Real shade and reflected light. Slower and hotter: on a Mac without a fan, expect fewer real frames" : Hardware.memory < 24 ? "Real shade and reflected light. Slower, and it takes up to 256 MB more graphics memory" : "Real shade and reflected light. Slower",
+            reset:undo(config.rayTracing == true) { $0.rayTracing = nil }) {
+            Toggle(tr("Hardware ray tracing"),isOn:Binding(get:{config.traces},set:{store.library.graphics.rayTracing = $0 ? true : nil})).toggleStyle(.switch).disabled(!Graphics.rays)
+        }
+        if config.traces {
+            Row(title:"Sharp ray tracing",detail:config.tracesSharp ? "In use. The first start makes new shaders once, which takes a while" : "Sets the sharpest render, 2x frames and a light world. The first start makes new shaders once") {
+                Button(tr("Use These")) { store.library.graphics.traceSharp() }.glassButton().disabled(config.tracesSharp)
+            }
         }
     }
     @ViewBuilder private var water:some View {
@@ -111,7 +127,7 @@ struct GraphicsPanel: View {
         let config = store.library.graphics
         let base = store.profile(config.base)
         Heading("Motion","forward.frame.fill")
-        Row(title:"Frame rate",detail:config.pacing == 0 && config.resolvedRate() != nil && store.modernEngine ? "Auto holds this Mac to \(config.resolvedRate()!) in the game world, so heat does not slow it down" : "The most frames the game renders each second",
+        Row(title:"Frame rate",detail:config.tooHot ? "More than a Mac without a fan can hold. It gets hot and slows down. Auto stays smoother" : config.pacing == 0 && config.resolvedRate() != nil && store.modernEngine ? "Auto holds this Mac to \(config.resolvedRate()!) in the game world, so heat does not slow it down" : "The most frames the game renders each second",
             reset:undo(config.pacing != base.pacing) { $0.presentHz = base.presentHz }) {
             GlassPicker(Binding(get:{config.pacing},set:{store.library.graphics.presentHz = $0 == 0 ? nil : $0}),
                         [(0,"Auto")] + Graphics.rates.map { ($0,"\($0)") })
@@ -120,6 +136,19 @@ struct GraphicsPanel: View {
             reset:undo(config.frames != base.frames) { $0.generate(base.frames) }) {
             GlassPicker(Binding(get:{config.frames},set:{store.library.graphics.generate($0)}),[(1,"Off"),(2,"2x"),(3,"3x"),(4,"4x")])
                 .disabled(!config.base.temporal || !Graphics.modern)
+        }
+        if store.modernEngine && Graphics.modern && config.frames == 4 {
+            option("Fill the screen","Makes a frame for every refresh. Off shows fewer frames and responds a little quicker",\.fillScreen)
+        }
+        if store.modernEngine {
+            let steady = store.library.options.steady
+            Row(title:"Steady play",detail:steady.detail,reset:undo(store.library.options.steadiness != nil) { _ in store.library.options.steadiness = nil }) {
+                GlassPicker(Binding(get:{steady},set:{store.library.options.steadiness = $0}),Steadiness.allCases.map { ($0,$0.name) })
+            }
+        }
+        Row(title:"Long session",detail:"A lighter world, render and no picture fixes. Keeps more real frames once the Mac is warm",
+            reset:undo(config.longSession) { $0.playLong(false) }) {
+            Toggle(tr("Long session"),isOn:Binding(get:{store.library.graphics.longSession},set:{store.library.graphics.playLong($0)})).toggleStyle(.switch)
         }
         if store.modernEngine && Graphics.modern {
             Row(title:"How frames are made",detail:!FrameMethod.own ? "This Mac uses MetalFX. The other methods need an M5 or newer" : config.frames > 2 ? "3x and 4x always follow the game's own movement" : config.making.detail,
@@ -157,7 +186,14 @@ struct GraphicsPanel: View {
                 Text(tr:!store.canTune && store.game != nil ? "This linked game uses its own presets." : why).font(.system(size:12)).foregroundStyle(Color.soft).padding(.leading,4)
             }.padding(.top,16)
             Inspector(config:store.library.graphics,modern:store.modernEngine).padding(.top,18)
-            Group { picture; if store.modernEngine { fixes }; water; world; motion }.disabled(store.locked || !store.canTune)
+            Row(title:"Share settings",detail:"Your code is \(store.setupCode). Enter it in Silvex on another Mac for the same graphics",reset:store.canUndoShared && !store.locked ? { store.undoShared() } : nil) {
+                Button(tr(copied ? "Copied" : "Copy Code")) {
+                    store.copySetup(); copied = true
+                    DispatchQueue.main.asyncAfter(deadline:.now()+2) { copied = false }
+                }.glassButton()
+                Button(tr("Enter Code…")) { store.enterSetup() }.glassButton().disabled(store.locked)
+            }.disabled(store.game != nil && !store.canTune).padding(.top,8)
+            Group { picture; if store.modernEngine { light; fixes }; water; world; motion }.disabled(store.locked || !store.canTune)
             window
         }
     }

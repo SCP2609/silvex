@@ -174,9 +174,10 @@ set -eu
 if [[ "${WINMAC_PREWARM:-}" == pipelines ]]; then echo x >> "$TEST_REPORT.every"; echo 'a.rpf: 1 of 4 containers (25%), 1 s; all files so far: 0 cached'; echo 'a.rpf: 3 of 9 pipelines to make (33%), 1 s'; echo 'b.rpf: 1 of 2 containers (50%), 2 s; all files so far: 1 cached'; exit "${TEST_EVERY:-0}"; fi
 if [[ "${WINMAC_PREWARM:-}" == recent ]]; then echo ready > "$TEST_REPORT.recent"; exit 1; fi
 [[ "$#" == 1 && "$1" == */Test.exe && "$WINMAC_ONE_PAD$WINMAC_APP" == 11 && "$WINMAC_APP_NAME" == 'Silvex Game' && "$SILVEX_TITLE" == 'Silvex Game' ]]
-[[ "$RAYS$WINMAC_GPU$WINMAC_SET$WINMAC_CONSOLE" == 0metal16gbseries-s && -z "$WINMAC_KEYS" && "$WINMAC_AUDIO_CUSHION_MS" == 60 ]]
+[[ "$RAYS$WINMAC_GPU$WINMAC_SET$WINMAC_CONSOLE" == "${EXPECT_RAYS:-0}metal16gbseries-s" && -z "$WINMAC_KEYS" && "$WINMAC_AUDIO_CUSHION_MS" == 60 ]]
 echo "$WINMAC_OUTPUT ${WINMAC_UPSCALER_MODE:-${WINMAC_RENDER_SCALE}} $WINMAC_METALFX_FG $WINMAC_FG_MULTIPLIER $WINMAC_DRAW_SCALE ${WINMAC_FRAME_RATE:-none}${WINMAC_FRAME_RATE_START:+ start $WINMAC_FRAME_RATE_START}" > "$TEST_REPORT"
 [[ "$WINMAC_METALFX_TEMPORAL_CLAMP" == 1 ]]
+[[ "$WINMAC_MOTION_BLUR$WINMAC_AIM_VIGNETTE" == "${EXPECT_BLUR:-00}" ]]
 echo "${WINMAC_METAL_DRAWABLE:-panel}" > "$TEST_REPORT.screen"
 echo "${WINMAC_WATER_WAVES:-0} ${WINMAC_WATER_TESSELLATION:-0} $WINMAC_DRAW_SCALE $WINMAC_TRAFFIC_DENSITY $WINMAC_CROWD_DENSITY" > "$TEST_REPORT.world"
 echo "${WINMAC_TEXTURE_BACK:-none}" > "$TEST_REPORT.water"
@@ -215,6 +216,10 @@ every 0 7000000 > "$tmp/every.txt"; grep -q "^Less than 8 GB is free" "$tmp/ever
 every 1 > "$tmp/every.txt"; [[ $(grep '^SILVEX_PREPARING' "$tmp/every.txt" | head -4 | tr '\n' ,) == 'SILVEX_PREPARING 0 1,SILVEX_PREPARING 100 1000,SILVEX_PREPARING 599 1000,SILVEX_PREPARING 1 1,' ]]; grep -qx 'SILVEX_PREPARING 1 1' "$tmp/every.txt"
 every 0 >/dev/null; every 0 > "$tmp/every.txt"
 [[ $(grep -c x "$TEST_REPORT.every") == 2 && -e "$tmp/Metal Cache/.every-shader-1.3-8" ]] && ! grep -q PREPARING "$tmp/every.txt"
+# Ray tracing is opt-in and has shaders of its own, made once beside the others.
+EXPECT_RAYS=1 SILVEX_RAYS=1 every 0 >/dev/null; EXPECT_RAYS=1 SILVEX_RAYS=1 every 0 >/dev/null; every 0 >/dev/null
+[[ $(grep -c x "$TEST_REPORT.every") == 3 && -e "$tmp/Metal Cache/.every-shader-1.3-8-rays" ]]
+EXPECT_BLUR=11 SILVEX_MOTION_BLUR=1 SILVEX_AIM_SHADE=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
 /bin/rm -f "$new/.silvex-prebuilt"
 for bad in SILVEX_SCREEN_SCALE=2 SILVEX_PRESENT_HZ=35 SILVEX_FG=2 SILVEX_SCALE=101 SILVEX_OUTPUT=4k; do
   if env "$bad" WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo "$bad accepted" >&2; exit 1; fi
@@ -249,7 +254,7 @@ SILVEX_FG_METHOD=motion,SILVEX_SMOOTH_LIGHT=1 01- 000 111 1 1111 00 1
 SILVEX_FG_METHOD=metalfx,SILVEX_SMOOTH_GLASS=1 00- 000 000 5 1111 00 1
 SILVEX_SCREEN_BLUR=0,SILVEX_DARK_CORNERS=0,SILVEX_HEAT_HAZE=0,SILVEX_PLANTS=1,SILVEX_LIGHTING=1 112 000 000 1 0000 12 1
 LOOK
-for bad in SILVEX_FG_METHOD=x SILVEX_STEADY_EDGES=2 SILVEX_HEAT_HAZE=on SILVEX_PLANTS=2 SILVEX_LIGHTING=9; do
+for bad in SILVEX_RAYS=2 SILVEX_RAYS=on SILVEX_MOTION_BLUR=2 SILVEX_AIM_SHADE=x SILVEX_FG_METHOD=x SILVEX_STEADY_EDGES=2 SILVEX_HEAT_HAZE=on SILVEX_PLANTS=2 SILVEX_LIGHTING=9; do
   if env "$bad" WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo "$bad accepted" >&2; exit 1; fi
 done
 [[ $(tr ',' '\n' < "$TEST_REPORT.water" | wc -l) -eq 9 ]]

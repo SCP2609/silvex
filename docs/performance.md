@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.2 includes engine 1.3-13. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -26,6 +26,25 @@ This page describes the engine that comes with Silvex 1.1 and later. If Silvex b
 3. Frame generation makes the pictures in between, from the motion the game reports.
 4. MetalFX Spatial enlarges the result to every pixel of the display. This is **Sharp full screen** in Graphics. With it off, macOS stretches 1080 lines over the display.
 
+## What changed in 2.2
+
+2.0 shipped engine 1.3-8. On a MacBook Air M5 a session with it averaged 17 rendered and 39 shown FPS over 164 seconds, menus included, with a limit of 15 and 4x. Engine 1.3-13 works on what held it back:
+
+- **3x and 4x have a thread of their own.** A window has three pictures to draw into. The engine used to stand still in every frame until the screen had shown an earlier one, and the graphics chip idled with it.
+- **4x fills the screen.** It makes as many frames as the display has room for, not always three, so a slow moment no longer shows as one.
+- **Lamp shadows follow the graphics time**: 3 new ones a frame at least, 12 as the game has it, and all of them while a frame takes under 28 ms.
+- **Less processor time** in two chores of the engine, descriptor slots and cache sweeps.
+- **Lighter shader code** from additional clean-up passes.
+
+The launcher adds **Steady play** and **Long session**, turns motion blur off, and ends Wine helpers that stay behind after a session. Wine runs those from a temporary folder, so earlier versions did not find them. Four left over from test copies were still using about 7 % of one processor core on the test Mac, two days later.
+
+*Measured on a hot MacBook Air M5, 4x, engine 1.3-13:*
+
+| | Rendered FPS | Shown FPS |
+| --- | --- | --- |
+| Smooth 1080 with picture fixes | 8.3 | |
+| Long session | 9.5 | 54 |
+
 ## Measured
 
 Smooth 1080 with 2x and Auto, version 1.1, on a MacBook Air M5 with 16 GB:
@@ -48,7 +67,7 @@ With the screen locked or the window covered nothing paces the display thread. I
 
 These did not help, and are left at WinMac's defaults: smaller texture and buffer heaps, giving back idle memory, leaving out the largest texture level, and running the game's background threads later. Memory stayed at about 11 GB with each of them.
 
-Every preset was also played for about 85 seconds in version 1.2, into the same story scene, with the display locked. Rendered FPS near the end: Native 40 16, Quality 1080 13 to 14, Detail 1080 at 3x 12 (36 shown). None of them stopped. 4x has not been measured. All presets use `RAYS=0`: hardware rays cost too much on a 16 GB Mac.
+Every preset was also played for about 85 seconds in version 1.2, into the same story scene, with the display locked. Rendered FPS near the end: Native 40 16, Quality 1080 13 to 14, Detail 1080 at 3x 12 (36 shown). None of them stopped. 4x has not been measured. All presets use `RAYS=0`. `SILVEX_RAYS=1` turns hardware rays on.
 
 ## Launch from Terminal
 
@@ -70,15 +89,25 @@ Native 40 is 6, Quality 1080 is 8, Detail 1080 is 9 and Low Memory is 10. Those 
 | `SILVEX_DRAW` | 20 to 150 | View distance in percent |
 | `SILVEX_TRAFFIC`, `SILVEX_CROWD` | 0 to 150 | Traffic and crowds in percent |
 | `SILVEX_FG_MULTIPLIER` | 2, 3, 4 | Frames shown for each rendered one |
-| `SILVEX_PRESENT_HZ` | 0, 20, 24, 30, 40, 60 | Most rendered FPS. 0 is Auto |
+| `SILVEX_PRESENT_HZ` | 0, 15, 20, 24, 30, 40, 60 | Most rendered FPS. 0 is Auto |
 | `SILVEX_SCREEN_SCALE` | 0, 1 | MetalFX up to the display's own pixels |
 | `SILVEX_LIGHT_WORLD` | 0, 1 | Less traffic, fewer people, shorter view |
 | `SILVEX_FG_METHOD` | `flow`, `fast`, `motion`, `metalfx` | How generated frames are made. `flow` is Smart |
 | `SILVEX_STEADY_EDGES`, `SILVEX_SMOOTH_LIGHT`, `SILVEX_SMOOTH_GLASS` | 0, 1 | Picture fixes. 0 by default, because they cost frames |
 | `SILVEX_SCREEN_BLUR`, `SILVEX_DARK_CORNERS`, `SILVEX_HEAT_HAZE` | 0, 1 | The game's screen effects. 1 by default |
+| `SILVEX_MOTION_BLUR`, `SILVEX_AIM_SHADE` | 0, 1 | Motion blur, and a darker picture while aiming. 0 by default |
+| `SILVEX_RAYS` | 0, 1 | Hardware ray tracing. 0 by default. The engine caps its position pool at 256 MB below 24 GB of memory. Its shaders are made once and kept beside the others |
 | `SILVEX_PLANTS`, `SILVEX_LIGHTING` | 0, 1 | Levels above Series S. 0 by default |
 | `SILVEX_TITLE` | Text | The name in the game window's title bar |
 | `SILVEX_AUDIO_CUSHION_MS` | 0, 10 to 100 | Sound buffer. 60 by default |
+
+For ray tracing with the sharpest picture, as **Sharp ray tracing** sets it:
+
+```bash
+SILVEX_RAYS=1 SILVEX_FULLSCREEN=1 SILVEX_SCALE=66 SILVEX_SHARP=58 SILVEX_FG=1 SILVEX_FG_MULTIPLIER=2 SILVEX_FG_METHOD=flow SILVEX_STEADY_EDGES=1 SILVEX_SCREEN_BLUR=0 SILVEX_HEAT_HAZE=0 SILVEX_LIGHT_WORLD=1 SILVEX_DARK_CORNERS=0 "/Applications/Silvex.app/Contents/Resources/Play Silvex.command" 2 "/path/to/your game.exe"
+```
+
+In the game's own settings, gamma 30 is the original brightness, and 8x anisotropic filtering keeps roads crisp at almost no cost. Silvex does not change either.
 
 WinMac keeps the choices of its F10 menu in `settings.ini`, next to your saves. A choice made there wins over Silvex. Set it to Default to give it back.
 

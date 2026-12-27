@@ -74,10 +74,13 @@ enum Report {
 enum Session {
     static func run(_ job: Job, setup: Bool = false, output: (String) -> Void = { _ in }, queue: @escaping (ShaderTick) -> Void = { _ in }, load: @escaping (ShaderLoad) -> Void = { _ in }, sample: @escaping (Sample) -> Void) throws {
         let task = job.process()
+        let start = Date()
+        defer { Running.end(); Running.sweep(since:start) }
         let pipe = Pipe()
         task.standardOutput = pipe
         task.standardError = pipe
         try task.run()
+        Running.begin(task.processIdentifier)
         pipe.fileHandleForWriting.closeFile()
         var line = Data()
         var last = "", crashed = false, lines = [String]()
@@ -155,6 +158,14 @@ enum Session {
     @Published var ram: Double?
     @Published var heat = ProcessInfo.processInfo.thermalState
     @Published var scene: NSImage?
+    /// What changes while the game runs, so that a warm Mac keeps its speed.
+    @Published var steady: SteadyPlay?
+    /// The same with its last seconds, which change all the time and draw nothing.
+    private var pacing: SteadyPlay?
+    /// What the last game or setup said, for the Play page and for someone who helps.
+    let log = SessionLog()
+    @Published var logLines = [String]()
+    var logSaved = Date.distantPast
     private var sceneDate: Date?
     private var played: PlayLog?
     private var warnedBackup = false
@@ -171,6 +182,14 @@ enum Session {
     @Published var quitting = false
     @Published var quitNote = ""
     private var heldApproval: GameFile?
+    // Setup → Free up space. Nil while Silvex is still looking.
+    @Published var spaceOpen = false
+    @Published var space: [SpaceItem]?
+    @Published var spaceChosen = Set<String>()
+    @Published var spaceNote = ""
+    @Published var clearing = false
+    /// What a friend's code replaced, until the player changes something else.
+    @Published private var beforeShared: (game:UUID?,automatic:Bool,old:SharedSetup,new:SharedSetup)?
     var canTune: Bool { game?.supportsTuning == true }
     var enhanced: Bool {
         if isPreview { return true }
@@ -207,6 +226,84 @@ enum Session {
         recovery = false
         status = "Restored last successful profile"
     }
+    // MARK: Share settings
+
+    private var setup: SharedSetup { SharedSetup(graphics:library.graphics,steadiness:library.options.steadiness) }
+    var canUndoShared: Bool { beforeShared.map { $0.game == game?.id && $0.new == setup } ?? false }
+    /// Six characters for most settings.
+    var setupCode: String { setup.short }
+    func copySetup() {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(setupCode,forType:.string)
+    }
+    /// Asks for a code. One that was just copied is already filled in: the clipboard is read only on this click.
+    func enterSetup() {
+        guard !locked, canTune || game == nil else { return }
+        let copied = NSPasteboard.general.string(forType:.string).flatMap { try? SharedSetup.find(String($0.prefix(2000))) }
+        let field = NSTextField(string:copied?.short ?? "")
+        field.frame.size = CGSize(width:280,height:28)
+        field.font = .monospacedSystemFont(ofSize:16,weight:.semibold)
+        field.placeholderString = "K7M2QX"
+        let alert = NSAlert()
+        alert.accessoryView = field
+        alert.messageText = tr("Enter a code")
+        alert.informativeText = tr("Type or paste the code from your friend. You see what it changes first.")
+        alert.window.initialFirstResponder = field
+        alert.addButton(withTitle:tr("Continue"))
+        alert.addButton(withTitle:tr("Cancel")).keyEquivalent = "\u{1b}"
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        guard !locked else { return }
+        do {
+            let new = try SharedSetup.find(field.stringValue)
+            guard confirm("Use these settings?",new.summary + "\nThey replace your graphics settings. You can undo this on the Graphics page.",button:"Use Settings") else { return }
+            use(new)
+        } catch { problem = error.localizedDescription }
+    }
+    func use(_ new: SharedSetup) {
+        beforeShared = (game?.id,library.automatic,setup,new)
+        library.graphics = new.graphics
+        library.options.steadiness = new.steadiness
+    }
+    func undoShared() {
+        guard !locked, canUndoShared, let last = beforeShared else { return }
+        beforeShared = nil
+        library.graphics = last.old.graphics
+        library.options.steadiness = last.old.steadiness
+        if last.automatic { library.automatic = true }
+    }
+
+    // MARK: Free up space
+
+    func openSpace() {
+        guard !locked else { return }
+        spaceOpen = true; space = nil; spaceChosen = []; spaceNote = ""
+        lookForSpace()
+    }
+    private func lookForSpace() {
+        DispatchQueue.global(qos:.userInitiated).async {
+            let found = SpaceSaver.scan()
+            DispatchQueue.main.async { self.space = found; self.spaceChosen.formIntersection(found.map(\.id)) }
+        }
+    }
+    func clearSpace() {
+        let chosen = (space ?? []).filter { spaceChosen.contains($0.id) }
+        // Never while the game runs: it writes shaders and the log.
+        guard !locked, !clearing, !isPreview, !chosen.isEmpty else { return }
+        clearing = true
+        if chosen.contains(where:{ $0.id == "logs" }) { log.forget(); showLog() }
+        DispatchQueue.global(qos:.userInitiated).async {
+            let (gone,failed) = SpaceSaver.clear(chosen)
+            DispatchQueue.main.async {
+                self.clearing = false
+                self.spaceChosen = []
+                let size = ByteCountFormatter.string(fromByteCount:gone,countStyle:.file)
+                self.spaceNote = failed.isEmpty ? "Cleared \(size)." + (chosen.contains(where:\.trash) ? " Empty the Trash to free the space of the backups." : "")
+                    : "Could not clear \(failed.joined(separator:", ")). It is still there."
+                self.lookForSpace()
+                self.scanCache()
+            }
+        }
+    }
     func startMeasurement() {
         guard tracking, !measuring, sample?.time != nil, !missing else { return }
         benchmark = Benchmark(length:testLength)
@@ -215,8 +312,13 @@ enum Session {
     }
     func handleSample(_ value:Sample) {
         guard tracking else { return }
-        sample = value
+        // Nobody sees Silvex behind a full-screen game, so nothing is drawn then. The log and the pacing go on.
+        if seen || sample == nil { sample = value }
+        if let now = Hardware.gpu() { gpuMean = gpuMean.map { $0 * 0.9 + Double(now) * 0.1 } ?? Double(now) }
+        keepSteady(value)
+        if ahead != nil { ahead = nil }
         sampleAt = Date()
+        log.add(value,note:logNote)
         played = played ?? PlayLog()
         played?.add(value)
         guard measuring else { return }
@@ -239,6 +341,7 @@ enum Session {
     @Published var missing = false
     @Published var waiting = false
     @Published var installing = false
+    @Published var stopping = false
     @Published var autoPlay = false
     var pendingGame: UUID?
     @Published var requirement: Requirement?
@@ -254,7 +357,19 @@ enum Session {
     @Published var launchSeconds = 0
     /// Every shader is being made before the game starts. Nil when that is over, or was done before.
     @Published var loading: ShaderLoad?
+    /// Shaders of the last sessions that are missing, such as after an update. The game opens once they are made.
+    @Published var ahead: ShaderLoad?
+    func receive(ahead step: ShaderLoad) {
+        guard tracking, loading == nil else { return }
+        guard step.done else { ahead = step; return }
+        guard ahead != nil else { return }
+        ahead = nil
+        launchStart = Date()
+        launchSeconds = 0
+        giveUp(sessionID)
+    }
     var launchNote: String {
+        if ahead != nil { return "Getting shaders ready. The game opens after this." }
         if loading != nil { return "Loading every shader. About 20 minutes, only once." }
         if sample != nil { return "Frames detected. Waiting for the shader queue." }
         if launchSeconds >= 30 { return "First launch can take a few minutes while the engine builds components." }
@@ -282,6 +397,10 @@ enum Session {
     }
     private var memoryWatch: DispatchSourceMemoryPressure?
     private var memoryConstrained = false
+    /// macOS warns through every session of this game on 16 GB, so only its last word lightens the world.
+    private var memoryCritical = false
+    /// The graphics use jumps between 0 and 90 % within a second. This follows it slowly, for the log.
+    private(set) var gpuMean: Double?
     private var persistent = false
     private var sampleAt = Date.distantPast
     private var confirmed = Set<UUID>()
@@ -300,8 +419,11 @@ enum Session {
         guard !isPreview, managed, packed, let new = PackedEngine.usable()?.version,
               let text = try? String(contentsOf:Installer.root.appendingPathComponent(".silvex-prebuilt"),encoding:.utf8) else { return nil }
         let old = text.trimmingCharacters(in:.whitespacesAndNewlines)
-        return new == old ? nil : new
+        // Without the last mark the files may be half old, half new.
+        return new == old && Installer.ready ? nil : new
     }
+    /// An engine update that was interrupted. Playing it could mix old and new files.
+    var unfinishedEngine: Bool { !isPreview && managed && packed && !Installer.ready }
     /// The included engine has its own key editor, pad options and shared keyboard and pad.
     var modernEngine: Bool {
         if isPreview { return true }
@@ -321,6 +443,7 @@ enum Session {
                 return "Compiling shaders · \(shaders.percent) · \(latest.left) left"
             }
             if let loading { return "Loading every shader · \(Int(loading.fraction * 100))%" }
+            if let ahead { return "Getting shaders ready · \(Int(ahead.fraction * 100))% · The game opens after this" }
             if missing { return "Engine running · Queue data unavailable" }
             if shaders.latest == nil && sample == nil {
                 return "Starting the engine · \(SetupProgress.clock(launchSeconds))"
@@ -360,6 +483,7 @@ enum Session {
         watch.setEventHandler { [weak self] in
             guard let self, let event = self.memoryWatch?.data else { return }
             self.memoryConstrained = event.contains(.warning) || event.contains(.critical)
+            self.memoryCritical = event.contains(.critical)
         }
         memoryWatch = watch
         watch.resume()
@@ -474,6 +598,7 @@ enum Session {
         let id = UUID()
         sessionID = id
         tracking = true
+        ahead = nil
         played = nil
         benchmark = Benchmark()
         measuring = false
@@ -492,7 +617,7 @@ enum Session {
         // First launch can involve a lengthy engine rebuild. Give the bridge
         // time to start, but still dismiss the panel if no readings arrive.
         DispatchQueue.main.asyncAfter(deadline:.now()+90) { [weak self] in
-            guard let self, self.sessionID == id, self.tracking, self.shaders.latest == nil, self.loading == nil,
+            guard let self, self.sessionID == id, self.tracking, self.shaders.latest == nil, self.loading == nil, self.ahead == nil,
                   Date().timeIntervalSince(self.launchStart) >= 89 else { return }
             self.missing = true
             self.waiting = false
@@ -513,6 +638,17 @@ enum Session {
             waiting = true
         }
     }
+    var stoppable: Bool { !stopping && (installing || tracking) }
+    /// For a game or a setup that no longer answers. Asks first.
+    func stop() {
+        guard stoppable, !isPreview else { return }
+        let setup = installing
+        guard setup ? confirm("Stop setup?","The next setup starts again from the beginning.",button:"Stop")
+            : confirm("Stop the game?","Anything since your last save is lost. Use this when the game no longer responds.",button:"Stop") else { return }
+        guard stoppable, setup == installing else { return }
+        stopping = true
+        Running.stop()
+    }
     /// Skip closes the panel. While every shader is being made, it starts the game with those made so far.
     func skipWaiting() {
         if loading != nil, let root = library.cacheRoot {
@@ -523,13 +659,19 @@ enum Session {
         guard tracking else { return }
         if let last = shaders.latest, last.time >= tick.time { return }
         queueDate = Date()
+        if !seen, !missing, !waiting, shaders.settled, tick.left == 0 { return }
         missing = false
         shaders.receive(tick)
         if shaders.settled { waiting = false }
         else if measuring && benchmark.length == .quick { benchmark.reset() }
     }
     func endTracking() {
+        steady = nil
+        pacing = nil
+        gpuMean = nil
+        try? FileManager.default.removeItem(at:Library.live)
         loading = nil
+        ahead = nil
         waiting = false
         tracking = false
         measuring = false
@@ -542,7 +684,47 @@ enum Session {
         missing = false
         scanCache()
     }
+    var seen: Bool { isPreview || NSApp?.windows.contains { $0.isVisible && $0.occlusionState.contains(.visible) } == true }
+    /// One reading a second from the game, and at most one small file for the engine.
+    private func keepSteady(_ value: Sample) {
+        guard let was = pacing else { return }
+        var plan = was
+        let changed = plan.read(.init(real:value.real,heat:ProcessInfo.processInfo.thermalState,free:Hardware.free(),pressed:memoryCritical))
+        pacing = plan
+        guard changed else { return }
+        steady = plan
+        writeLive(plan)
+        if plan.level != was.level { log.note("Steady play: " + plan.story) }
+        if plan.memoryLow, !was.memoryLow { log.note("Memory is low" + (Hardware.free().map { ", \($0) % free" } ?? "")) }
+    }
+    private func writeLive(_ plan: SteadyPlay) { try? Data(plan.file.utf8).write(to:Library.live,options:.atomic) }
+    private func startSteady() {
+        guard persistent, !isPreview, game?.linked != true, library.options.steady != .off else { return }
+        let g = library.graphics
+        let plan = SteadyPlay(mode:library.options.steady,own:.init(view:g.viewPercent,traffic:g.trafficPercent,crowds:g.crowdPercent),
+                              limit:g.resolvedRate(),fills:g.fills,fanless:Hardware.fanless)
+        pacing = plan
+        steady = plan
+        writeLive(plan)
+        log.note("Steady play: " + plan.story)
+    }
+    /// The apps that take the most memory, asked for while the game runs.
+    func freeMemory() {
+        let apps = OpenApps.running()
+        guard tracking, !apps.isEmpty else { status = "No other large app is open"; return }
+        quitNote = ""
+        appsToQuit = Set(apps.filter(\.browser).map(\.id))
+        openApps = apps
+    }
     func refresh() {
+        guard seen || !tracking || missing || shaders.latest == nil else {
+            // Behind the game: only what the log needs, and nothing that draws.
+            if Date().timeIntervalSince(logSaved) > 20 {
+                logSaved = Date(); log.save()
+                gpu = Hardware.gpu(); ram = Hardware.ram(); heat = ProcessInfo.processInfo.thermalState
+            }
+            return
+        }
         if tracking && !missing && shaders.latest == nil {
             launchSeconds = max(0,Int(Date().timeIntervalSince(launchStart)))
         }
@@ -557,6 +739,7 @@ enum Session {
         ram = Hardware.ram()
         heat = ProcessInfo.processInfo.thermalState
         loadScene()
+        if page == .play || tracking || installing { showLog() }
         if sample != nil && Date().timeIntervalSince(sampleAt) > 14 {
             sample = nil
             if measuring { measuring = false; benchmark = Benchmark(); status = "Benchmark stopped · missing FPS data" }
@@ -747,7 +930,7 @@ enum Session {
             appsToQuit = []
             heldApproval = nil
             // The panel has to be gone before launch can ask anything else.
-            if play, !isPreview { DispatchQueue.main.asyncAfter(deadline:.now()+0.4) { self.launch(approved:approved,asked:true) } }
+            if play, !isPreview, !tracking { DispatchQueue.main.asyncAfter(deadline:.now()+0.4) { self.launch(approved:approved,asked:true) } }
         }
         guard answer == .quit else { done(play:answer == .play); return }
         let chosen = openApps.filter { appsToQuit.contains($0.id) }
@@ -772,7 +955,7 @@ enum Session {
     func launch(check: Bool = false, approved: GameFile? = nil, asked: Bool = false) {
         guard !locked else { return }
         if !check && game == nil { add(); return }
-        if needsEngine || needsMetalUpdate || timingRequired {
+        if needsEngine || needsMetalUpdate || timingRequired || unfinishedEngine {
             let stepsLeft = needsEngine ? absent?.isEmpty != true : requirement != nil
             if check || stepsLeft { page = .setup } else { install(play:true) }
             return
@@ -809,6 +992,7 @@ enum Session {
                 recovery = false
                 if backupGame == nil { library.beginProfile(); beginTracking() }
             }
+            if !check { logPlay(); startSteady() }
             busy = check ? "Checking setup…" : "Engine running"
             if backupGame != nil { busy = "Backing up saves…" }
             sample = nil
@@ -829,7 +1013,11 @@ enum Session {
                             self.beginTracking()
                         }
                     }
-                    try Session.run(job,queue:{ tick in
+                    try Session.run(job,output:{ line in
+                        guard !check else { return }
+                        self.log.add(line)
+                        if let step = ShaderLoad.ahead(line) { DispatchQueue.main.async { self.receive(ahead:step) } }
+                    },queue:{ tick in
                         DispatchQueue.main.async { self.receive(tick) }
                     },load:{ step in
                         DispatchQueue.main.async { self.receive(step) }
@@ -842,6 +1030,18 @@ enum Session {
                     if started { self.endTracking() }
                     self.busy = ""
                     self.sample = nil
+                    let stopped = self.stopping
+                    self.stopping = false
+                    if !check {
+                        if case .failure(let error) = result { self.log.finish(stopped ? "Stopped by the player" : "Failed: \(error.localizedDescription)") } else { self.log.finish("Session ended") }
+                        self.showLog()
+                    }
+                    if stopped, started {
+                        // The player's choice, not a failure of these graphics.
+                        self.library.endProfile(success:false)
+                        self.status = "Session ended"
+                        return
+                    }
                     switch result {
                     case .success:
                         if !check { self.library.endProfile(success:true) }
@@ -859,6 +1059,9 @@ enum Session {
                     }
                 }
             }
-        } catch { problem = error.localizedDescription }
+        } catch {
+            if !check { logPlay(); log.finish("Not started: \(error.localizedDescription)"); showLog() }
+            problem = error.localizedDescription
+        }
     }
 }

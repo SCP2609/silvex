@@ -5,7 +5,7 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.0.1-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.0.1"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.2.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.2.0"></a>
 </p>
 
 <p align="center">
@@ -24,8 +24,11 @@
 
 Silvex installs its own engine, tunes the picture for your Mac and starts your own game.
 
-- **2x, 3x and 4x frame generation.** Pick how many frames to show for each one the game renders, and a frame rate from 20 to 60.
+- **2x, 3x and 4x frame generation.** Pick how many frames to show for each one the game renders, and a frame rate from 15 to 60.
 - **Sharp on the whole screen.** Apple's MetalFX enlarges the game to 1080p, then to every pixel of your display.
+- **Steady play.** While the game runs, Silvex watches heat, memory and speed, and lightens the world before a warm Mac slows down. It gives everything back when it can.
+- **Hardware ray tracing**, if you want it. Real shade and reflected light on M3 and newer. Off by default.
+- **Share your graphics with a short code.** Copy six characters, enter them on another Mac, and it gets the same graphics.
 - **Steady sound.** The sound is mixed on a thread of its own, so it keeps its pace on a warm Mac too.
 - **Every shader before you play.** Silvex can build all of them first, with a progress bar and a Skip button, so they do not interrupt the game later.
 - **The engine is included.** The 50 MB download holds everything. It installs by itself in about a minute, with a progress bar.
@@ -36,7 +39,7 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 - **Five presets and a benchmark** that counts rendered frames separately from generated ones.
 - **Controller, keyboard and mouse**, with remapping and driving keys. The buttons shown in the game follow the device you use.
 - **No saves needed.** A new game starts without any. Backups are compared with the originals.
-- **Six languages.** English, 简体中文, Русский, العربية, Français and हिन्दी. Choose yours under **Setup → Language**.
+- **Nine languages.** English, 简体中文, Русский, العربية, Français, हिन्दी, 日本語, 한국어 and Español. Choose yours under **Setup → Language**.
 
 > [!IMPORTANT]
 > Silvex contains no game files, download links, keys or saves. Use your own copy of the game, and only open programs you trust: Wine can access the files on your Mac.
@@ -77,7 +80,7 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 | Key | Preset | Render size | Output | Frame generation | Meant for |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Native 40** | 768 × 432 | 1080p | Off | Lowest input delay |
-| 2 | **Smooth 1080** | 864 × 480 | 1080p | 2x | 16 GB Macs and MacBook Air (on a MacBook Air M5: 960 × 544, 4x) |
+| 2 | **Smooth 1080** | 864 × 480 | 1080p | 2x | 16 GB Macs and MacBook Air (on a MacBook Air M5: 832 × 464, 4x) |
 | 3 | **Quality 1080** | 1152 × 656 | 1080p | 2x | Full shadows |
 | 4 | **Low Memory** | 768 × 432 | 720p | Off | The lightest picture, for a Mac that struggles |
 | 5 | **Detail 1080** | 1264 × 720 | 1080p | 2x | Max and Ultra with 32 GB |
@@ -92,11 +95,27 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 
 Also on that page:
 
-- **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They are on by default on a MacBook Air M5 with Smooth 1080 and off elsewhere, because they cost frames.
+- **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
+- **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
+- **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
 - **How frames are made** chooses the method for generated frames. **Smart** is the default. The other three are there if you see trails or tearing. Before M5, all four are Apple's MetalFX.
-- **Screen effects** turns off blur, dark corners and heat haze. **Richer trees and grass** and **Richer light and surfaces** go above the Xbox Series S picture, and cost frames.
+- **Screen effects** turns blur, dark corners and heat haze on or off. Motion blur is off by default, because it smears generated frames. **Richer trees and grass** and **Richer light and surfaces** go above the Xbox Series S picture, and cost frames.
 
 <p align="center"><img src="docs/graphics-page.png" width="480" alt="The Graphics page with the preset picker and picture settings"></p>
+
+### Hardware ray tracing
+
+**Graphics → Hardware ray tracing** replaces the engine's estimated light with the game's own rays. Shade and reflections look right, and it costs frames, heat and up to 256 MB more graphics memory on a 16 GB Mac. It needs an M3 or newer.
+
+- It uses shaders of its own. The first start with it makes them once, beside the ones you have.
+- **Sharp ray tracing → Use These** sets what goes best with it: the largest render at 1080p, sharpness 58, 2x frames, steady edges, a light world, and no blur, haze or dark corners.
+- A player reported 43 to 45 FPS on screen at 2x with those settings, on a MacBook Pro M5 with 16 GB. That Mac has a fan. On a MacBook Air, expect less.
+
+### Share your graphics
+
+**Graphics → Share settings** shows your code, such as `K7M2QX`. **Copy Code** copies it. On the other Mac, **Enter Code…** shows what it changes and asks before it does, and one click undoes it.
+
+A preset, Long session or Sharp ray tracing is six characters, also with one more change. Each further change adds two or three. The code holds the settings themselves, so it needs no account and no internet, and there is nothing about you, your game or your Mac in it. Codes from 2.0 still work.
 
 ### Measured results
 
@@ -107,6 +126,8 @@ Smooth 1080 on a fanless MacBook Air M5 with 16 GB, once it was warm. The first 
 | Story scenes, 2.0 | 10 to 12 | 44 to 51 |
 | Story scenes, 1.1 | About 19.5 | About 39 |
 | Open world, 1.1 | 11 to 16 | 22 to 31 |
+
+On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used the engine that 2.2 includes. Version 2.2 as a whole has not been measured in the game yet.
 
 It is not a steady 60. The game's own work on the CPU is the main limit outdoors. The game uses about 11 GB of memory, so close other large apps on a 16 GB Mac.
 
@@ -158,6 +179,9 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 | Problem | Try this |
 | --- | --- |
 | **Lag or broken sound** | Wait until the shader queue is clear, then choose Smooth 1080 |
+| **It was smooth at first, then slow** | Heat. Leave Frame rate on **Auto**, keep **Steady play** on Balanced and **Long session** on, and turn ray tracing off |
+| **The game hangs** | Click the stop button beside Play. It ends the game and every helper it started |
+| **"This is not a Silvex code"** | One letter or number is wrong. The letters I, L, O and U are never used |
 | **"There are no saves in this folder"** | Update to 1.2. Versions before it stopped here when a backup before play was on and there was nothing to copy yet |
 | **Swimmers, boats or cars drift to one side in water** | Open **Setup** and choose **Update Engine** |
 | **Lower FPS than in 1.1** | Update to 1.2.2. Version 1.2 turned on picture fixes that cost frames. They are off now, under **Graphics → Picture fixes** |

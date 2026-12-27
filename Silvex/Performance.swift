@@ -12,6 +12,11 @@ extension Graphics {
                             lightWorld:linked ? nil : true,presentHz:linked ? nil : 40)
         case 4: return Graphics(preset:4,scale:80,sharpness:40)
         case 5: return Graphics(preset:5,scale:100,sharpness:30)
+        case 7:
+            // A Mac without a fan starts with the set that kept more real frames once it was hot. See playLong.
+            var config = Graphics(preset:7)
+            if Graphics.easy && !linked { config.playLong(true) }
+            return config
         case 6: return Graphics(preset:6,output:.full,lightWorld:linked ? nil : true,presentHz:linked ? nil : 40)
         default: return Graphics(preset:preset.id)
         }

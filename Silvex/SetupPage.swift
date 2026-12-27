@@ -67,6 +67,9 @@ struct SetupPage: View {
                 if modern { Button(tr("Show in Finder")) { store.showSaves() } } else { Button(tr("Choose Saves")) { store.chooseSaves() }.disabled(store.game == nil) }
                 Button(tr("Back Up…")) { store.backup() }.disabled(!store.hasSaves)
             }.disabled(store.locked)
+            entry("Free up space","Old shaders, backups and logs. You choose what goes.") {
+                Button(tr("Choose…")) { store.openSpace() }
+            }.disabled(store.locked)
             Heading("About","info.circle.fill")
             entry("Silvex \(Dashboard.version)","Build \(Dashboard.build). New versions are listed on GitHub.") {
                 Button(tr("See Releases")) { Links.open(Links.releases) }

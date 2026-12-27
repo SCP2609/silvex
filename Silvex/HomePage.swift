@@ -7,7 +7,7 @@ struct HomePage: View {
         if store.installing { return store.setupProgress.title }
         if store.locked { return store.busy }
         if store.game == nil { return "Add a Game" }
-        if store.needsMetalUpdate || store.timingRequired { return "Update and Play" }
+        if store.needsMetalUpdate || store.timingRequired || store.unfinishedEngine { return "Update and Play" }
         return store.needsEngine ? "Set Up and Play" : "Play"
     }
     private var actions:some View {
@@ -16,6 +16,7 @@ struct HomePage: View {
                 Label(tr(playTitle),systemImage:store.locked ? "hourglass" : store.game == nil ? "plus":"play.fill")
             }.buttonStyle(GlassStyle(blue:true,size:.large))
                 .disabled(store.locked).keyboardShortcut(.return,modifiers:.command)
+            if store.tracking || store.installing { StopButton(store:store) }
             if store.game != nil {
                 Menu {
                     Button(tr("Rename…")) { store.rename() }
@@ -60,6 +61,17 @@ struct HomePage: View {
             if store.tracking, let sample = store.sample {
                 Text(tr:String(format:"%.0f FPS on screen",sample.total)).font(.system(size:20,weight:.semibold)).monospacedDigit()
                 Text(tr:String(format:"%.0f rendered by the game",sample.real)).font(.system(size:12)).monospacedDigit().foregroundStyle(Color.soft)
+                if let steady = store.steady {
+                    if steady.memoryLow {
+                        Button(tr("Memory is low. Close apps…")) { store.freeMemory() }.buttonStyle(.plain).font(.system(size:12,weight:.semibold)).foregroundStyle(Color.accentBlue)
+                    } else if steady.level > 0 {
+                        Text(tr:"Lighter world, step \(steady.level) of \(SteadyPlay.highest)").font(.system(size:12)).foregroundStyle(Color.soft).lineLimit(1)
+                    }
+                }
+            } else if store.tracking, let ahead = store.ahead {
+                Text(tr:"\(Int(ahead.fraction * 100))%").font(.system(size:20,weight:.semibold)).monospacedDigit()
+                Text(tr:"Getting shaders ready").font(.system(size:12)).foregroundStyle(Color.soft).lineLimit(1)
+                ProgressView(value:ahead.fraction).progressViewStyle(.linear)
             } else if store.tracking {
                 Text(tr:"Starting").font(.system(size:20,weight:.semibold))
                 Text(tr:store.readyLabel).font(.system(size:12)).foregroundStyle(Color.soft).lineLimit(1)
@@ -109,10 +121,60 @@ struct HomePage: View {
             Text(tr:store.readyLabel).font(.system(size:15,weight:.medium)).foregroundStyle(store.scene == nil ? Color.soft : Color.paper).lineLimit(1)
             Text(verbatim:(store.game?.shownTitle ?? tr("Bring your own game")) + "\u{2009}")
                 .font(.system(size:store.game == nil ? 48:92,weight:.bold)).tracking(-2.5).lineLimit(1).minimumScaleFactor(0.4)
-            actions.padding(.top,14).padding(.bottom,34)
+            actions.padding(.top,14).padding(.bottom,26)
             deck
+            LogPanel(store:store).padding(.top,12)
         }.shadow(color:.black.opacity(store.scene == nil ? 0:0.35),radius:14,y:2)
             .padding(.leading,30).padding(.trailing,24).padding(.bottom,20).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.leading)
+    }
+}
+
+/// What the game or the setup says while it runs, and a copy for someone who helps.
+struct LogPanel:View {
+    @ObservedObject var store:Store
+    @AppStorage("LogClosed") private var closed = false
+    @LocalState private var copied = false
+    private var lines:[String] { store.logLines }
+    var body:some View {
+        VStack(alignment:.leading,spacing:12) {
+            HStack(spacing:10) {
+                Button { closed.toggle() } label: {
+                    HStack(spacing:9) {
+                        Image(systemName:"chevron.right").font(.system(size:11,weight:.bold)).foregroundStyle(Color.soft).rotationEffect(.degrees(closed ? 0:90))
+                        Text(tr:"Log").font(.system(size:14,weight:.semibold))
+                        Text(tr:store.locked && !lines.isEmpty ? "Recording" : "Last session").font(.system(size:12)).foregroundStyle(Color.soft).opacity(lines.isEmpty ? 0:1)
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain).help(tr(closed ? "Show the log" : "Hide the log"))
+                Spacer(minLength:12)
+                Button {
+                    let board = NSPasteboard.general
+                    board.clearContents()
+                    board.setString(store.isPreview ? lines.joined(separator:"\n") : store.log.short(),forType:.string)
+                    copied = true
+                    DispatchQueue.main.asyncAfter(deadline:.now()+2) { copied = false }
+                } label: { Label(tr(copied ? "Copied" : "Copy Log"),systemImage:copied ? "checkmark":"doc.on.doc") }
+                    .glassButton().disabled(lines.isEmpty).help(tr("Copies the log for the Silvex group on Telegram. Your name, folders and the game's name are left out."))
+            }
+            if !closed {
+                if lines.isEmpty {
+                    Text(tr:"Nothing yet. The log fills by itself when you play.").font(.system(size:12)).foregroundStyle(Color.soft).frame(maxWidth:.infinity,minHeight:88,alignment:.topLeading)
+                } else {
+                    ScrollView {
+                        Text(verbatim:lines.joined(separator:"\n")).font(.system(size:11,design:.monospaced)).foregroundStyle(Color.paper.opacity(0.82)).lineSpacing(2)
+                            .textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading)
+                    }.defaultScrollAnchor(.bottom).frame(height:88).environment(\.layoutDirection,.leftToRight)
+                }
+            }
+        }.padding(.horizontal,20).padding(.vertical,12).liquidGlass(26)
+    }
+}
+
+/// Ends a game or a setup that no longer answers.
+struct StopButton:View {
+    @ObservedObject var store:Store
+    var body:some View {
+        Button { store.stop() } label: { Image(systemName:"stop.fill") }
+            .buttonStyle(GlassStyle(size:.large,round:true)).disabled(!store.stoppable).help(tr("Stop")).accessibilityLabel(tr("Stop"))
     }
 }
 

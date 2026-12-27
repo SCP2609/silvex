@@ -32,6 +32,14 @@ struct ShaderLoad: Equatable {
               made >= 0, of > 0, made <= of else { return nil }
         return Self(made:made,of:of)
     }
+    /// The shaders of the last sessions, made again before the game opens. The engine counts them on lines of its own.
+    static func ahead(_ line: String) -> Self? {
+        if line.hasPrefix("Metal pipelines: ") { return Self(made:1,of:1) }
+        guard line.contains(" pipelines to make ("), let text = line.components(separatedBy:": ").last else { return nil }
+        let parts = text.split(separator:" ")
+        guard parts.count > 3, parts[1] == "of", let made = Int(parts[0]), let of = Int(parts[2]), made >= 0, of > 0, made <= of else { return nil }
+        return Self(made:made,of:of)
+    }
 }
 
 struct ShaderQueue {
@@ -120,6 +128,10 @@ enum ShaderCache {
         let modified: Date
     }
     private static let fm = FileManager.default
+    /// metal-cache-v1-f1010 (engine 1.2), metal-cache-m4-v2-f1010-c0123456789abcdef-h1 (1.3).
+    static func isFolder(_ name: String) -> Bool {
+        name.range(of:"^metal-cache-(m4-)?v[0-9]+-f[0-9]+(-c?[0-9a-f]+)?(-h[0-9a-f]+)?$",options:.regularExpression) != nil
+    }
     private static func entries(_ source: URL) throws -> [Entry] {
         let root = source.standardizedFileURL
         guard root.path != "/", root.path == root.resolvingSymlinksInPath().path else {
@@ -133,8 +145,7 @@ enum ShaderCache {
         var items = [Entry]()
         for folder in try children(root) {
             let name = folder.lastPathComponent
-            // metal-cache-v1-f1010 (engine 1.2), metal-cache-m4-v2-f1010-c0123456789abcdef-h1 (1.3).
-            guard name.range(of:"^metal-cache-(m4-)?v[0-9]+-f[0-9]+(-c?[0-9a-f]+)?(-h[0-9a-f]+)?$",options:.regularExpression) != nil else { continue }
+            guard isFolder(name) else { continue }
             let meta = try folder.resourceValues(forKeys:keys)
             guard meta.isDirectory == true, meta.isSymbolicLink == false else { throw Problem("Invalid Metal cache folder.") }
             var candidates = try children(folder).filter { $0.lastPathComponent.hasPrefix("pipelines") && $0.pathExtension == "metallib" }

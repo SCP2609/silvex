@@ -54,6 +54,9 @@ struct Options: Codable {
     var input: InputSettings?
     // The question about other open apps before a game starts. Asked unless turned off.
     var appWarning: Bool?
+    // What Silvex may change while the game runs. Not chosen: balanced on a Mac without a fan, else off.
+    var steadiness: Steadiness?
+    var steady: Steadiness { steadiness ?? (Hardware.fanless ? .balanced : .off) }
     var environment: [String: String] {
         ["WINMAC_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
          "WINMAC_MOUSE_PAD":mouse ? "1":"0", "WINMAC_STEER_RAMP":smoothing ? "1":"0",
@@ -184,6 +187,8 @@ struct Library: Codable {
     static let file = directory.appendingPathComponent("Library.json")
     /// A picture of the last session, which the engine keeps for the Play page.
     static let scene = directory.appendingPathComponent("Last scene.jpg")
+    /// What the engine should change while the game runs. Silvex writes it, and it is gone when the game ends.
+    static let live = directory.appendingPathComponent("Live.txt")
     /// Where the included engine keeps what the game saves.
     static let saves = directory.appendingPathComponent("Saves", isDirectory: true)
     static func load(from url: URL = file) throws -> Library {
@@ -265,6 +270,7 @@ struct Job {
         if library.graphics.lightWorld == true { env["SILVEX_LIGHT_WORLD"] = "1" }
         env["SILVEX_PRESENT_HZ"] = String(library.graphics.pacing)
         if library.hidesScene != true { env["SILVEX_PICTURE"] = Library.scene.path }
+        if library.options.steady != .off { env["SILVEX_LIVE"] = Library.live.path }
         env["WINMAC_METAL_CACHE"] = library.cacheRoot?.path
         if library.loadsEveryShader != false { env["SILVEX_PREPARE"] = "all" }
         return Job(script:script,arguments:[choice,game.path],environment:env)
@@ -348,7 +354,11 @@ enum SaveCopy {
         try findFiles(root)
         guard !list.isEmpty else { throw NothingToBackUp() }
         let date = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of:":", with:"-")
-        let dir = target.appendingPathComponent("Silvex \(date) \(UUID().uuidString.prefix(5))")
+        let name = "Silvex \(date) \(UUID().uuidString.prefix(5))"
+        // It gets its name once it is whole. A copy that fails is taken away again, never the saves.
+        let dir = target.appendingPathComponent(".unfinished " + name)
+        var whole = false
+        defer { if !whole { try? fm.removeItem(at:dir) } }
         try fm.createDirectory(at:dir,withIntermediateDirectories:false,attributes:[.posixPermissions:0o700])
         for file in list {
             guard file.resolvingSymlinksInPath().path == file.path else { throw Problem("Source folder changed. Check the backup.") }
@@ -357,7 +367,10 @@ enum SaveCopy {
             try fm.copyItem(at:file,to:dest)
             guard fm.contentsEqual(atPath:file.path,andPath:dest.path) else { throw Problem("Backup verification failed. Originals are unchanged.") }
         }
-        return dir
+        let done = target.appendingPathComponent(name)
+        try fm.moveItem(at:dir,to:done)
+        whole = true
+        return done
     }
 }
 
@@ -385,6 +398,11 @@ enum Hardware {
         guard result == KERN_SUCCESS else { return nil }
         let pages = UInt64(stats.active_count) + UInt64(stats.wire_count) + UInt64(stats.compressor_page_count)
         return Double(pages) * Double(vm_kernel_page_size) / 1_073_741_824
+    }
+    /// The share of memory macOS can still hand out, in percent, as its own memory_pressure tool says it.
+    static func free() -> Int? {
+        var level: Int32 = 0, size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.memorystatus_level",&level,&size,nil,0) == 0 && (0...100).contains(level) ? Int(level) : nil
     }
     static func gpu() -> Int? {
         let handle = IOServiceGetMatchingService(kIOMainPortDefault,IOServiceMatching("IOAccelerator"))
