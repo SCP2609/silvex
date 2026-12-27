@@ -71,11 +71,11 @@ struct GraphicsPanel: View {
         let config = store.library.graphics
         let base = store.profile(config.base)
         Heading("Picture","sparkles.tv")
-        Row(title:"Resolution",detail:"What MetalFX builds from each frame",reset:undo(config.output != base.output) { $0.output = base.output }) {
+        Row(title:"Resolution",detail:config.upscaler == nil ? "What MetalFX builds from each frame" : nil,reset:undo(config.output != base.output) { $0.output = base.output }) {
             GlassPicker(tune.output,Output.allCases.map { ($0,$0.name) })
         }
         Adjustment(name:"Render scale",detail:config.percent == config.most ? "The most the game can render":"Higher is sharper and slower",value:Binding(get:{config.percent},set:{store.library.graphics.scale=$0}),
-                   range:40...config.most,step:config.most % 5 == 0 ? 5:1,reset:undo(config.percent != base.percent) { $0.scale = base.scale })
+                   range:33...config.most,step:config.most % 5 == 0 ? 5:1,reset:undo(config.percent != base.percent) { $0.scale = base.scale })
         Adjustment(name:"Sharpness",value:Binding(
             get:{store.game?.linked == true && config.sharpness == nil && config.base.id == 5 ? 50 : config.sharpen},
             set:{store.library.graphics.sharpness=$0}),range:0...100,step:5,reset:undo(config.sharpen != base.sharpen) { $0.sharpness = base.sharpness }).disabled(!config.base.temporal)
@@ -88,7 +88,25 @@ struct GraphicsPanel: View {
                 GlassPicker(Binding(get:{config.enlarged},set:{store.library.graphics.scaling = $0 == .edge ? nil : $0}),Scaling.allCases.map { ($0,$0.name) })
             }
         }
+        if config.base.temporal {
+            Row(title:"Upscaling quality",detail:"The sizes AMD names for FSR. The same as moving Render scale") {
+                GlassPicker(choices:config.qualities.map { ($0.0,$0.1) },selected:Binding<Int?>(get:{ config.qualities.first { $0.0 == config.percent }?.0 },set:{ store.library.graphics.scale = $0 }),height:26)
+            }
+        }
         if store.hasFSR4 { option("FSR 4","AMD's upscaler in place of MetalFX. Steadier thin lines, and slower",\.fsr4,usual:false) }
+    }
+    /// The only two settings here that also change while the game runs.
+    @ViewBuilder private var upscaling:some View {
+        let config = store.library.graphics
+        if store.modernEngine && config.base.temporal && !(config.fsr4 == true && store.hasFSR4) && store.game?.linked != true {
+            Row(title:"Upscaler",detail:config.upscales.detail,reset:config.upscaler == nil ? nil : { store.library.graphics.upscaler = nil }) {
+                GlassPicker(Binding(get:{config.upscales},set:{store.library.graphics.upscaler = $0 == .metalfx ? nil : $0}),Upscaler.allCases.map { ($0,$0.name) })
+            }
+            Row(title:"Extra sharpening",detail:store.tracking ? "This and the upscaler change at once, also while you play" : "AMD's CAS on the finished picture. Made frames get it too",
+                reset:config.extraSharp == true ? { store.library.graphics.extraSharp = nil } : nil) {
+                Toggle(tr("Extra sharpening"),isOn:Binding(get:{config.extraSharp == true},set:{store.library.graphics.extraSharp = $0 ? true : nil})).toggleStyle(.switch)
+            }
+        }
     }
     /// The sets for this kind of Mac, one click each.
     @ViewBuilder private var air:some View {
@@ -155,7 +173,7 @@ struct GraphicsPanel: View {
         if store.modernEngine && Graphics.modern && config.frames == 4 {
             Row(title:"Quick response",detail:config.isQuick ? "Each real frame is shown at once, and the next pictures are predicted" : "Made frames sit between two real ones. Cleaner edges, but the controls lag by most of a frame",
                 reset:undo(config.quickResponse != nil) { $0.quickResponse = nil }) {
-                Toggle(tr("Quick response"),isOn:Binding(get:{config.isQuick},set:{ on in store.library.graphics.quickResponse = on == config.holdsForty ? nil : on })).toggleStyle(.switch).disabled(!config.fills)
+                Toggle(tr("Quick response"),isOn:Binding(get:{config.isQuick},set:{ on in store.library.graphics.quickResponse = on ? nil : false })).toggleStyle(.switch).disabled(!config.fills)
             }
             option("Fill the screen","Makes a frame for every refresh. Off shows fewer frames and responds a little quicker",\.fillScreen)
         }
@@ -215,7 +233,9 @@ struct GraphicsPanel: View {
                 }.glassButton()
                 Button(tr("Enter Code…")) { store.enterSetup() }.glassButton().disabled(store.locked)
             }.disabled(store.game != nil && !store.canTune).padding(.top,8)
-            Group { picture; if store.modernEngine { light; fixes }; water; world; motion }.disabled(store.locked || !store.canTune)
+            Group { picture }.disabled(store.locked || !store.canTune)
+            upscaling.disabled(!store.canTune || (store.locked && !store.tracking))
+            Group { if store.modernEngine { light; fixes }; water; world; motion }.disabled(store.locked || !store.canTune)
             window
         }
     }
@@ -250,7 +270,7 @@ struct Inspector: View {
             }.accessibilityHidden(true)
             VStack(alignment:.leading,spacing:11) {
                 legend(Color.signal,"Rendered by the game",config.render)
-                legend(Color.accentBlue.opacity(0.75),"Built by MetalFX",config.output.dimensions.replacingOccurrences(of:"x",with:" × "))
+                legend(Color.accentBlue.opacity(0.75),config.upscaler == nil ? "Built by MetalFX" : "Upscaler",config.output.dimensions.replacingOccurrences(of:"x",with:" × "))
                 legend(Color.paper.opacity(0.35),config.sharpScreen != false && Graphics.modern && modern ? "Sharpened for your display" : "Stretched by macOS","\(Int(last.width)) × \(Int(last.height))")
             }
         }

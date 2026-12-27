@@ -24,6 +24,8 @@
 
 Silvex installs its own engine, tunes the picture for your Mac and starts your own game.
 
+**Silvex now uses its own engine, and it is open source.** The full source code is on every [release page](https://github.com/zidhuship/silvex/releases/latest), under GPL-3.0.
+
 - **2x, 3x and 4x frame generation.** Pick how many frames to show for each one the game renders, and a frame rate from 15 to 60.
 - **Sharp on the whole screen.** Apple's MetalFX enlarges the game to 1080p, then to every pixel of your display.
 - **Steady play.** While the game runs, Silvex watches heat, memory and speed, and lightens the world before a warm Mac slows down. It gives everything back when it can.
@@ -32,6 +34,7 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 - **Play on a handheld, phone or TV.** Controllers that arrive through Steam Link now reach the game.
 - **Saves you can send.** One `.silvex` file holds your progress. A friend opens it in Silvex and plays on from there.
 - **Quick response** with made frames on. A real frame is shown the moment it is done, and the next pictures are predicted.
+- **Choose the upscaler**, also while you play: MetalFX, AMD's FSR 3.1 or FSR 1, or a simple one. MetalFX stays the default.
 - **Updates from the app**, when you click. Silvex never looks by itself.
 - **Hardware ray tracing**, if you want it. Real shade and reflected light on M3 and newer. Off by default.
 - **Share your graphics with a short code.** Copy six characters, enter them on another Mac, and it gets the same graphics.
@@ -93,17 +96,18 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 
 **Automatic** picks one of these for your Mac, and is on for new games. Choosing a preset or moving any control turns it off, and **Automatic** (key 0) turns it back on. A blue arrow beside a control undoes that one change.
 
-**Graphics** also sets the resolution, render scale, sharpness, water, view distance, traffic and crowds. Changes apply the next time you play. The two that matter most for smoothness:
+**Graphics** also sets the resolution, render scale, sharpness, water, view distance, traffic and crowds. Changes apply the next time you play, except for the upscaler and extra sharpening. The two that matter most for smoothness:
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
-- **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with Steady 40. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
+- **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with 4x. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
 - **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
 
 Also on that page:
 
 - **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
 - **MacBook Air M5** has three sets. **Steady 40** aims at 40 frames a second on screen, whatever the game renders: about 3x at 13 rendered frames, 4x at 10 and 5x at 8. It makes a third fewer pictures than 60 needs, renders 960 × 544, and turns on two helpers for the processor, which is what holds a warm MacBook Air back. On that Mac it is also on the Play page. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
+- **Upscaler** is what builds the full picture from the smaller one the game renders. **MetalFX** is the default: on a MacBook Air M5 it was both the closest to the true picture and quicker than **FSR 3.1**. FSR 1, Bicubic and Bilinear use one frame only, so fine detail flickers. **Extra sharpening** is AMD's CAS on top of any of them. These two also change while the game runs. **Upscaling quality** sets the render scale to AMD's four sizes.
 - **Screen scaling** is the last step to your display. **Edge** is the default: in our test it came closer to a sharp picture than MetalFX and took half the graphics time.
 - **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. It steps in at the first signs of heat, before the speed is gone, and stops when a step brings nothing. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
@@ -278,6 +282,8 @@ plain words. Leave starting the game to me.
 
 ## Build Silvex
 
+The disk image on the release page is built and tested by [GitHub Actions](.github/workflows/release.yml) from this repository. The engine it includes is built beforehand, and checked against [Silvex/Engine/release.txt](Silvex/Engine/release.txt).
+
 You need an Apple Silicon Mac with Apple's Command Line Tools (`xcode-select --install`).
 
 ```bash
@@ -314,7 +320,7 @@ The first tests the app. The second applies every patch to a temporary copy of t
 
 Silvex is made by [Sidharth S](https://github.com/zidhuship) and released under [GPL-3.0-or-later](LICENSE), without warranty.
 
-The included engine is a changed version of [WinMac](https://github.com/sahib453/WinMac) 0.1.19 and contains code by sahib453 and the WinMac contributors. They neither made nor checked the changes. Silvex also builds on the work of other open source projects. [NOTICE](NOTICE) lists what came from whom. The source code of the included engine is on the [release page](https://github.com/zidhuship/silvex/releases/latest).
+The Silvex engine is open source under the same license, and its source code is on the [release page](https://github.com/zidhuship/silvex/releases/latest). It builds on earlier open source projects, changed by Silvex. [NOTICE](NOTICE) credits them.
 
 Silvex is an independent project. It is not affiliated with or endorsed by any game developer, publisher or platform holder. Trademarks belong to their owners.
 

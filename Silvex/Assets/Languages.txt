@@ -7821,3 +7821,143 @@ Les images créées sont entre deux réelles. Bords plus nets, mais les commande
 生成フレームは実際の 2 フレームの間に入ります。輪郭はきれいですが、操作がほぼ 1 フレーム遅れます
 생성 프레임이 실제 두 프레임 사이에 들어갑니다. 가장자리는 깔끔하지만 조작이 거의 한 프레임 늦습니다
 Los fotogramas creados van entre dos reales. Bordes más limpios, pero los controles se retrasan casi un fotograma
+
+Upscaler
+放大器
+Апскейлер
+مكبّر الصورة
+Upscaler
+अपस्केलर
+アップスケーラー
+업스케일러
+Escalador
+
+Upscaling quality
+放大质量
+Качество масштабирования
+جودة التكبير
+Qualité de la mise à l’échelle
+अपस्केलिंग की गुणवत्ता
+アップスケールの品質
+업스케일링 품질
+Calidad del escalado
+
+The sizes AMD names for FSR. The same as moving Render scale
+AMD 为 FSR 命名的尺寸。与调整渲染比例相同
+Размеры, которые AMD задаёт для FSR. То же, что двигать масштаб рендера
+الأحجام التي تسمّيها AMD لتقنية FSR. مثل تغيير مقياس العرض
+Les tailles nommées par AMD pour FSR. Comme régler l’échelle de rendu
+FSR के लिए AMD के नाम वाले आकार। रेंडर स्केल बदलने जैसा ही
+AMD が FSR 用に名付けたサイズです。レンダースケールを動かすのと同じです
+AMD가 FSR용으로 이름 붙인 크기. 렌더 배율을 옮기는 것과 같습니다
+Los tamaños que AMD nombra para FSR. Igual que mover la escala de render
+
+Ultra Performance
+超级性能
+Ультрапроизводительность
+أداء فائق
+Ultra performance
+अल्ट्रा परफ़ॉर्मेंस
+ウルトラパフォーマンス
+울트라 성능
+Ultrarrendimiento
+
+Bicubic
+双三次
+Бикубический
+تكعيبي مزدوج
+Bicubique
+बाइक्यूबिक
+バイキュービック
+바이큐빅
+Bicúbico
+
+Bilinear
+双线性
+Билинейный
+خطي مزدوج
+Bilinéaire
+बाइलिनियर
+バイリニア
+바이리니어
+Bilineal
+
+Apple's own, from several frames. The best picture in our test, and quick
+Apple 自家技术，利用多帧。在我们的测试中画面最好，而且很快
+Собственный от Apple, из нескольких кадров. Лучшая картинка в нашем тесте, и быстро
+من Apple، من عدة إطارات. أفضل صورة في اختبارنا، وسريع
+Celui d’Apple, à partir de plusieurs images. La meilleure image de notre test, et rapide
+Apple का अपना, कई फ़्रेमों से। हमारे टेस्ट में सबसे अच्छी तस्वीर, और तेज़
+Apple 製で、複数のフレームを使います。テストでは最も良い画質で、高速です
+Apple 자체 방식, 여러 프레임 사용. 테스트에서 화질이 가장 좋고 빠릅니다
+El de Apple, a partir de varios fotogramas. La mejor imagen en nuestra prueba, y rápido
+
+AMD's, from several frames. Softer than MetalFX in our test, with more graphics time
+AMD 技术，利用多帧。在我们的测试中比 MetalFX 柔和，占用更多图形时间
+От AMD, из нескольких кадров. В нашем тесте мягче MetalFX и требует больше времени графики
+من AMD، من عدة إطارات. أنعم من MetalFX في اختبارنا، ويحتاج إلى وقت رسوميات أكثر
+Celui d’AMD, à partir de plusieurs images. Plus doux que MetalFX dans notre test, et plus coûteux
+AMD का, कई फ़्रेमों से। हमारे टेस्ट में MetalFX से मुलायम, और ज़्यादा ग्राफ़िक्स समय
+AMD 製で、複数のフレームを使います。テストでは MetalFX より柔らかく、描画時間も増えます
+AMD 방식, 여러 프레임 사용. 테스트에서 MetalFX보다 부드럽고 그래픽 시간이 더 듭니다
+El de AMD, a partir de varios fotogramas. Más suave que MetalFX en nuestra prueba, y con más tiempo gráfico
+
+AMD's, from one frame. Clean edges, but fine detail flickers
+AMD 技术，只用一帧。边缘干净，但细节会闪烁
+От AMD, из одного кадра. Чистые края, но мелкие детали мерцают
+من AMD، من إطار واحد. حواف نظيفة، لكن التفاصيل الدقيقة تومض
+Celui d’AMD, à partir d’une image. Bords nets, mais les détails fins scintillent
+AMD का, एक फ़्रेम से। साफ़ किनारे, पर बारीक विवरण झिलमिलाते हैं
+AMD 製で、1 フレームだけを使います。輪郭はきれいですが、細部がちらつきます
+AMD 방식, 한 프레임 사용. 가장자리는 깔끔하지만 세부가 깜박입니다
+El de AMD, a partir de un fotograma. Bordes limpios, pero el detalle fino parpadea
+
+One frame, smoothly enlarged. Fine detail flickers
+单帧平滑放大。细节会闪烁
+Один кадр, плавно увеличенный. Мелкие детали мерцают
+إطار واحد مكبّر بسلاسة. التفاصيل الدقيقة تومض
+Une seule image, agrandie en douceur. Les détails fins scintillent
+एक फ़्रेम, सहज रूप से बड़ा किया गया। बारीक विवरण झिलमिलाते हैं
+1 フレームをなめらかに拡大します。細部がちらつきます
+한 프레임을 매끄럽게 확대. 세부가 깜박입니다
+Un fotograma ampliado con suavidad. El detalle fino parpadea
+
+The least graphics time, and the softest picture
+图形时间最少，画面最柔和
+Меньше всего времени графики и самая мягкая картинка
+أقل وقت رسوميات، وأنعم صورة
+Le moins de temps graphique, et l’image la plus douce
+सबसे कम ग्राफ़िक्स समय, और सबसे मुलायम तस्वीर
+描画時間は最小で、画質は最も柔らかくなります
+그래픽 시간이 가장 적고 화면이 가장 부드럽습니다
+El menor tiempo gráfico y la imagen más suave
+
+Extra sharpening
+额外锐化
+Дополнительная резкость
+توضيح إضافي
+Netteté supplémentaire
+अतिरिक्त शार्पनिंग
+追加のシャープ処理
+추가 선명화
+Nitidez adicional
+
+AMD's CAS on the finished picture. Made frames get it too
+在完成的画面上使用 AMD 的 CAS。生成帧也会得到它
+CAS от AMD на готовой картинке. Созданные кадры тоже его получают
+تقنية CAS من AMD على الصورة النهائية. وتشمل الإطارات المُنشأة أيضًا
+Le CAS d’AMD sur l’image finie. Les images créées en profitent aussi
+तैयार तस्वीर पर AMD का CAS। बनाए गए फ़्रेमों को भी मिलता है
+完成した画面に AMD の CAS をかけます。生成フレームにも反映されます
+완성된 화면에 AMD의 CAS 적용. 생성 프레임에도 적용됩니다
+El CAS de AMD sobre la imagen terminada. Los fotogramas creados también lo reciben
+
+This and the upscaler change at once, also while you play
+此项和放大器会立即改变，游戏过程中也一样
+Это и апскейлер меняются сразу, даже во время игры
+يتغيّر هذا والمكبّر فورًا، حتى أثناء اللعب
+Ce réglage et l’upscaler changent aussitôt, même en jeu
+यह और अपस्केलर तुरंत बदलते हैं, खेलते समय भी
+これとアップスケーラーは、プレイ中でもすぐに切り替わります
+이 설정과 업스케일러는 플레이 중에도 바로 바뀝니다
+Esto y el escalador cambian al instante, también mientras juegas

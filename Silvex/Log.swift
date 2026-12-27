@@ -20,6 +20,7 @@ final class SessionLog: @unchecked Sendable {
     private var began = Date(), result = "", file: URL?
     private var words = [(NSRegularExpression,String)]()
     private var saved: String?
+    private var changes = [String]()
     private let place: URL
 
     init(folder: URL = SessionLog.folder) {
@@ -57,7 +58,7 @@ final class SessionLog: @unchecked Sendable {
                 let pattern = word ? #"(?<![\p{L}\p{N}])"# + parts + #"(?![\p{L}\p{N}])"# : (text.hasPrefix("/") ? "(?:Z:)?" : "") + parts
                 return (try? NSRegularExpression(pattern:pattern,options:.caseInsensitive)).map { ($0,NSRegularExpression.escapedTemplate(for:new)) }
             } + Self.names
-            start = []; end = []; warnings = []; counts = [:]; texts = [:]; shapes = [:]; minutes = []; result = ""; saved = nil
+            start = []; end = []; warnings = []; counts = [:]; texts = [:]; shapes = [:]; minutes = []; changes = []; result = ""; saved = nil
             began = Date()
             facts = [title + ", " + Self.stamp(began)] + lines.map(clean)
             let name = DateFormatter()
@@ -69,7 +70,7 @@ final class SessionLog: @unchecked Sendable {
     }
     /// After its files were cleared in Setup.
     func forget() {
-        lock.withLock { facts = []; start = []; end = []; warnings = []; counts = [:]; texts = [:]; shapes = [:]; minutes = []; result = ""; saved = nil; file = nil }
+        lock.withLock { facts = []; start = []; end = []; warnings = []; counts = [:]; texts = [:]; shapes = [:]; minutes = []; changes = []; result = ""; saved = nil; file = nil }
     }
     /// One line of the engine. Most are dropped before anything is copied or searched.
     func add(_ raw: String) {
@@ -87,6 +88,8 @@ final class SessionLog: @unchecked Sendable {
                 counts[shape] = seen
                 if seen == 1, warnings.count < 60 { warnings.append(shape); texts[shape] = clean(text) }
             }
+            // What switched made frames or the upscaler, with its time: in a long session it would drop out of the middle.
+            if Self.kept.contains(where:text.contains), changes.count < 60 { changes.append(Self.length(Date().timeIntervalSince(began)) + "  " + clean(text)); return }
             // The start says how the engine was set up, the end what it did last.
             if start.count < 110 { if seen <= 2 { start.append(clean(text)) }; return }
             end.append(clean(text))
@@ -153,6 +156,7 @@ final class SessionLog: @unchecked Sendable {
                     }.joined(separator:"\n"))
                 }
                 if !warnings.isEmpty { parts.append("Warnings and errors\n" + warnings.map { "\(counts[$0] ?? 1)x \(texts[$0] ?? "")" }.joined(separator:"\n")) }
+                if !changes.isEmpty { parts.append("Changes\n" + changes.joined(separator:"\n")) }
                 if !start.isEmpty { parts.append("Start\n" + start.joined(separator:"\n")) }
                 if !end.isEmpty { parts.append("Last lines\n" + end.joined(separator:"\n")) }
                 return parts.joined(separator:"\n\n")
@@ -181,6 +185,7 @@ final class SessionLog: @unchecked Sendable {
 
     // MARK: Text
 
+    private static let kept = ["frame generation makes no frame","MetalFX frame interpolation o","_metal: upscaler: ","Silvex: Steady play","Silvex: Upscaler: ","Silvex: Memory is low"]
     private static let dull = ["FPS_SAMPLE ","SHADER_SAMPLE ","SILVEX_PREPARING ","pace32 ","shader translated","mesh and pixel linked","created writable dep","mac_switches","Portions copyright"]
     private func clean(_ text: String) -> String {
         var result = text
@@ -222,7 +227,7 @@ extension Graphics {
     var summary: String {
         "\(base.name), \(render) to \(output.name), \(fg ? "\(frames)x frames, \(making.name)" : "no made frames"), limit \(pacing == 0 ? "auto" + (resolvedRate().map { " (\($0))" } ?? "") : String(pacing))"
             + ", view \(viewPercent) %, traffic \(trafficPercent) %, crowds \(crowdPercent) %, water \(waterLevel), sharpness \(sharpen)"
-            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40"),(isQuick,"quick response")].filter(\.0).map { ", " + $0.1 }.joined()
+            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40"),(isQuick,"quick response"),(fills && !isQuick,"quick response off"),(upscaler != nil,upscales.name),(extraSharp == true,"extra sharpening")].filter(\.0).map { ", " + $0.1 }.joined()
     }
 }
 

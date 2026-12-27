@@ -95,7 +95,7 @@ preset() {
     *) fail 'Unsupported display size.' ;;
   esac
   if [[ -n "${SILVEX_SCALE:-}" ]]; then
-    [[ "$SILVEX_SCALE" == [4-9][0-9] || "$SILVEX_SCALE" == 100 ]] || fail 'Invalid render scale.'
+    [[ "$SILVEX_SCALE" == 3[3-9] || "$SILVEX_SCALE" == [4-9][0-9] || "$SILVEX_SCALE" == 100 ]] || fail 'Invalid render scale.'
     most=$(most_scale "$output" 0); if (( SILVEX_SCALE < most )); then most=$SILVEX_SCALE; fi
     printf -v scale '%d.%02d' $(( most / 100 )) $(( most % 100 ))
   fi
@@ -196,7 +196,7 @@ preset_next() {
     *) fail 'Unsupported display size.' ;;
   esac
   if [[ -n "${SILVEX_SCALE:-}" ]]; then
-    [[ "$SILVEX_SCALE" == [4-9][0-9] || "$SILVEX_SCALE" == 100 ]] || fail 'Invalid render scale.'
+    [[ "$SILVEX_SCALE" == 3[3-9] || "$SILVEX_SCALE" == [4-9][0-9] || "$SILVEX_SCALE" == 100 ]] || fail 'Invalid render scale.'
     scale=$SILVEX_SCALE
   fi
   case "${SILVEX_FG:-}" in
@@ -342,6 +342,9 @@ preset_next() {
        else unset WINMAC_FSR4; print 'FSR 4 is not installed, so MetalFX upscales.'; fi ;;
     *) fail 'Invalid upscaler option.' ;;
   esac
+  # What builds the full picture from the rendered one: a start value each, which SILVEX_LIVE can change during play.
+  case "${SILVEX_UPSCALER:-metalfx}" in metalfx|fsr3|fsr1|bicubic|bilinear) export SILVEX_UPSCALER="${SILVEX_UPSCALER:-metalfx}" ;; *) fail 'Invalid upscaler option.' ;; esac
+  case "${SILVEX_CAS:-0}" in 0|1) export SILVEX_CAS="${SILVEX_CAS:-0}" ;; *) fail 'Invalid sharpening option.' ;; esac
   # Plugins the player added in Silvex, loaded from their own folder. Nothing goes into the game's folder.
   unset WINMAC_MODS WINMAC_MODS_DIR
   if [[ -n "${SILVEX_MODS:-}" ]]; then

@@ -293,7 +293,7 @@ struct Job {
         if library.graphics.lightWorld == true { env["SILVEX_LIGHT_WORLD"] = "1" }
         env["SILVEX_PRESENT_HZ"] = String(library.graphics.pacing)
         if library.hidesScene != true { env["SILVEX_PICTURE"] = Library.scene.path }
-        if library.options.steady != .off { env["SILVEX_LIVE"] = Library.live.path }
+        env["SILVEX_LIVE"] = Library.live.path
         env["WINMAC_METAL_CACHE"] = library.cacheRoot?.path
         if library.loadsEveryShader != false { env["SILVEX_PREPARE"] = "all" }
         return Job(script:script,arguments:[choice,game.path],environment:env)

@@ -137,6 +137,11 @@ enum Session {
         didSet {
             guard persistent else { return }
             do { try library.save() } catch { problem = error.localizedDescription }
+            // The two settings that also change while the game runs.
+            if tracking, library.graphics.live != oldValue.graphics.live {
+                writeLive()
+                log.note("Upscaler: " + library.graphics.upscales.name + (library.graphics.extraSharp == true ? ", extra sharpening" : ""))
+            }
         }
     }
     @Published var page = Page.play
@@ -952,19 +957,28 @@ enum Session {
         pacing = plan
         guard changed else { return }
         steady = plan
-        writeLive(plan)
+        writeLive()
         if plan.level != was.level { log.note("Steady play: " + plan.story) }
         if plan.memoryLow, !was.memoryLow { log.note("Memory is low" + (Hardware.free().map { ", \($0) % free" } ?? "")) }
     }
-    private func writeLive(_ plan: SteadyPlay) { try? Data(plan.file.utf8).write(to:Library.live,options:.atomic) }
+    /// Never into a linked game's session: that one follows its own settings.
+    private func writeLive() {
+        guard persistent, !isPreview, game?.linked != true else { return }
+        try? Data(((pacing?.file ?? "") + library.graphics.live).utf8).write(to:Library.live,options:.atomic)
+    }
     private func startSteady() {
-        guard persistent, !isPreview, game?.linked != true, library.options.steady != .off else { return }
+        guard persistent, !isPreview else { return }
+        pacing = nil
+        // Nothing an earlier session left there.
+        try? FileManager.default.removeItem(at:Library.live)
+        writeLive()
+        guard game?.linked != true, library.options.steady != .off else { return }
         let g = library.graphics
         let plan = SteadyPlay(mode:g.holdsForty && library.options.steady == .coolest ? .balanced : library.options.steady,own:.init(view:g.viewPercent,traffic:g.trafficPercent,crowds:g.crowdPercent),
                               limit:g.resolvedRate(),fills:g.fills,fanless:Hardware.fanless,scaling:g.enlarged)
         pacing = plan
         steady = plan
-        writeLive(plan)
+        writeLive()
         log.note("Steady play: " + plan.story)
     }
     /// The apps that take the most memory, asked for while the game runs.

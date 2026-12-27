@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-18. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-19. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -28,11 +28,15 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.4
 
 ## What changed in 2.4
 
-Engine 1.3-18. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+Engine 1.3-19. This is Silvex's own engine, open source, built on an earlier project that [NOTICE](../NOTICE) credits. Among other things it keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. **None of this has been measured in a game yet.**
 
 **Quick response.** Until now 3x and 4x made their frames between two real ones. That needs the later one to be done first, and it then waited until the made ones were shown. `WINMAC_FG_AHEAD=1` shows a real frame at once and predicts the pictures after it from its own motion, until the next real one is done. In the engine's own present, with 100 ms from frame to frame and next to no graphics work, a real frame went to the screen 43 ms after the title handed it over before, and 2 to 3 ms now. The time the game itself needs for a frame stays, and it is most of the delay on a warm MacBook Air.
 
 What it costs is certainty. On a made-up scene with known pictures, half a frame ahead: 32 dB against the true picture, where holding the last frame gave 23 dB. Frames between two real ones came to 39 dB there. A made picture takes 0.8 ms of graphics time at 1080p on a MacBook Air M5. The effect in the game has not been measured. The session log now has the time from the game to the screen for every minute.
+
+It is now on with every 4x set, not only Steady 40. In a 9-minute session with it off, the way to the screen took 25 to 167 ms *(measured, averages of a minute)*. The effect of having it on has not been measured in the game.
+
+**A choice of upscaler.** See [Upscalers](#upscalers).
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
 
@@ -49,6 +53,45 @@ The first version of that, in engine 1.3-15, took dark or slowly moving parts of
 **Steady 40, one session.** At 864 × 480 on engine 1.3-15, minutes 4 and 5 in the open world: 8.6 and 9.9 rendered FPS, 42 and 45 on screen, at the same thermal pressure. Later a rendered frame took 88 ms, 38 of them on the graphics chip. The two sessions were not in the same places, so the difference is not proof. Two pauses of 0.5 and 0.7 seconds were in it as well. It has since moved to 960 × 544, which has not been measured.
 
 We also wrote a frame maker of our own and compared it with the engine's on a made-up scene. The engine's was better on the world, by 38.5 dB against 37.5 dB, so it stays. Ours was much better on text (25 to 36 dB against 7 to 15 dB), so that part went in.
+
+## Upscalers
+
+The game calls its upscaler once in every real frame. Silvex's engine answers that call with the method you choose:
+
+| Method | `SILVEX_UPSCALER` | Still | Moving | Graphics time |
+| --- | --- | --- | --- | --- |
+| **MetalFX**, the default | `metalfx` | 29.9 dB | 26.3 dB | 0.5 ms |
+| FSR 3.1, from several frames | `fsr3` | 24.9 dB | 23.6 dB | 2.0 ms |
+| FSR 1, from one frame | `fsr1` | 22.4 dB | 22.7 dB | 0.6 ms |
+| Bicubic | `bicubic` | 22.8 dB | 23.1 dB | 0.6 ms |
+| Bilinear | `bilinear` | 22.8 dB | 23.2 dB | 0.15 ms |
+
+*Measured* on a made-up scene with a known true picture, 864 × 486 to 1080p, MacBook Air M5. **Not from a game.** So on this Mac, FSR 3.1 is no way to more frames. It is there to compare, and for scenes where MetalFX leaves trails.
+
+**How to choose.** Graphics → **Upscaler** and **Extra sharpening** (AMD's CAS). Both also change while the game runs, within about a second. From Terminal: `SILVEX_UPSCALER=fsr3 SILVEX_CAS=1` for the start, and lines such as `up=fsr1` or `cas=0` in the file that `SILVEX_LIVE` names. The session log has a line for each change.
+
+**Quality presets.** Graphics → **Upscaling quality** sets the render scale, for any of the methods. This one needs a new start of the game.
+
+| Preset | Render scale | Rendered for 1080p | FSR 3.1, moving | Bilinear, moving |
+| --- | --- | --- | --- | --- |
+| Quality | 66% | 1280 × 720 | 26.1 dB | 25.3 dB |
+| Balanced | 59% | 1129 × 635 | 25.2 dB | 24.7 dB |
+| Performance | 50% | 960 × 540 | 24.7 dB | 24.1 dB |
+| Ultra Performance | 33% | 640 × 360 | 23.0 dB | 21.9 dB |
+
+The rendered sizes are those of the test. The game rounds to multiples of 16. Ultra Performance needs frame generation off or at 2x, because 3x and 4x need 43% or more.
+
+**Where it stands in a frame.** Game render → upscale → bloom, text and tone → the real frame takes its screen texture → made frames, from that same picture. The upscale is part of the game's own graphics work, so the present step, the order in which screen textures are taken and the display thread are as they were.
+
+**Which frame generation is in use.** Always the engine's own: predictions every 25 ms with Quick response on at 40 a second, pictures between two real frames with it off. FSR 3's frame generation is left out. It makes the picture between two real frames, so the newer one would wait again.
+
+**What the engine gives it each frame.** Colour, depth, motion, exposure if the game has one, the reactive mask, jitter, motion scale, pre-exposure, sharpness, the reset flag, camera planes and frame time. The game already handed over all of them, so nothing new is read from it.
+
+**Time to the screen.** With the picture ready, a real frame reaches the screen 3 ms after the present, as before. With the upscale to 2560 × 1440 right in front of it, 7 ms with MetalFX and 10 ms with FSR 3.1 *(measured in the engine's own test, without a game)*.
+
+**Limits.** The choice works on the engine's Metal 4 path, which macOS 26 and newer use. On Metal 3 it stays MetalFX. FSR 3.1 uses about 45 MB more graphics memory at 1080p, and gives it back when you change away. It is a translation of AMD's shaders to Metal, not AMD's own build.
+
+Run the tests from the engine source: `tools/macos/tests/upscale.sh` and `tools/macos/tests/fg-multi.sh upscale`.
 
 ## What changed in 2.3
 

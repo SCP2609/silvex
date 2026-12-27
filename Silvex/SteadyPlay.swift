@@ -30,6 +30,24 @@ enum Scaling: String, Codable, CaseIterable {
     fileprivate var cost: Int { switch self { case .linear: 0; case .edge: 1; case .metalfx: 2 } }
 }
 
+/// What builds the full picture from the smaller one the game renders. The engine reads a change within a second.
+/// Measured on a MacBook Air M5, 864 × 486 to 1080p on a made-up scene, against the true picture, still and moving:
+/// MetalFX 29.9 and 26.3 dB in 0.5 ms, FSR 3.1 24.9 and 23.6 in 1.7, FSR 1 22.4 and 22.7 in 0.6, Bicubic 22.8 and 23.1 in
+/// 0.5, Bilinear 22.8 and 23.2 in 0.15.
+enum Upscaler: String, Codable, CaseIterable {
+    case metalfx, fsr3, fsr1, bicubic, bilinear
+    var name: String { switch self { case .metalfx: "MetalFX"; case .fsr3: "FSR 3.1"; case .fsr1: "FSR 1"; case .bicubic: "Bicubic"; case .bilinear: "Bilinear" } }
+    var detail: String {
+        switch self {
+        case .metalfx: "Apple's own, from several frames. The best picture in our test, and quick"
+        case .fsr3: "AMD's, from several frames. Softer than MetalFX in our test, with more graphics time"
+        case .fsr1: "AMD's, from one frame. Clean edges, but fine detail flickers"
+        case .bicubic: "One frame, smoothly enlarged. Fine detail flickers"
+        case .bilinear: "The least graphics time, and the softest picture"
+        }
+    }
+}
+
 /// Decides, from one reading a second, how much of the world to give up. The engine reads the answer from a small
 /// file (SILVEX_LIVE) once a second, so nothing needs a restart. It only ever goes below the player's own settings,
 /// and level 0 is exactly those. What it cannot change during play: render size, output size and picture fixes.

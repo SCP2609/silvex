@@ -62,6 +62,17 @@ struct Graphics: Codable, Equatable {
     var enlarged: Scaling { sharpScreen == false ? .linear : scaling ?? .edge }
     // FSR 4 in place of MetalFX's upscaler, where the player installed that part of the engine. Off unless turned on.
     var fsr4: Bool?
+    // What builds the full picture from the rendered one. Nil is MetalFX.
+    var upscaler: Upscaler?
+    var upscales: Upscaler { upscaler ?? .metalfx }
+    // AMD's CAS sharpening on the finished picture, before the made frames. Off unless turned on.
+    var extraSharp: Bool?
+    /// The share of the full height AMD's quality modes render. Ultra Performance is below what 3x and 4x need.
+    var qualities: [(Int,String)] {
+        [(min(most,66),"Quality"),(59,"Balanced"),(50,"Performance")] + (frames > 2 ? [] : [(33,"Ultra Performance")])
+    }
+    /// Both for the engine while the game runs. FSR 4 is a part of its own, which has no such choice.
+    var live: String { fsr4 == true ? "" : "up=\(upscales.rawValue)\ncas=\(extraSharp == true ? 1 : 0)\n" }
     // Hardware ray tracing in place of the engine's estimated light. Off unless turned on.
     var rayTracing: Bool?
     // Blur in motion, and the darker picture while aiming. Off unless turned on.
@@ -88,9 +99,9 @@ struct Graphics: Codable, Equatable {
     // Forty frames shown a second in place of one for each refresh: as many made ones as that takes. Off unless turned on.
     var steadyForty: Bool?
     var holdsForty: Bool { fills && steadyForty == true }
-    // Made frames after the newest real one in place of between two: the real one waits for nothing. Nil is on for Steady 40.
+    // Made frames after the newest real one in place of between two: the real one waits for nothing. On unless turned off.
     var quickResponse: Bool?
-    var isQuick: Bool { fills && (quickResponse ?? holdsForty) }
+    var isQuick: Bool { fills && quickResponse != false }
     /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
     /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
     var longSession: Bool {
@@ -134,7 +145,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil || upscaler != nil || extraSharp == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -157,7 +168,7 @@ struct Graphics: Codable, Equatable {
     /// Balanced on a Mac without a fan. The CPU holds the frame back there, so a finer picture costs nothing measurable:
     /// 50 % with less sharpening keeps hair and leaves free of speckles.
     var finer: Bool { finished && base.id == 7 }
-    var percent: Int { min(most, max(frames > 2 ? 45 : 40, scale ?? (finer ? 50 : base.scale))) }
+    var percent: Int { min(most, max(frames > 2 ? 45 : 33, scale ?? (finer ? 50 : base.scale))) }
     /// 3x and 4x need a picture of 43 % of the output's height or more, which 45 % is the first to reach at 1080p.
     /// The game stops itself at the start when the picture it renders does not fit the memory it sets aside.
     /// Measured: about 1280 × 720 fits, and 1184 × 672 with Ultra water. The launcher holds the same limits.
@@ -218,6 +229,10 @@ struct Graphics: Codable, Equatable {
         }
         if let scaling, sharpScreen != false { env["SILVEX_SCALING"] = scaling.rawValue }
         if fsr4 == true { env["SILVEX_FSR4"] = "1" }
+        else {
+            if let upscaler { env["SILVEX_UPSCALER"] = upscaler.rawValue }
+            if extraSharp == true { env["SILVEX_CAS"] = "1" }
+        }
         if traces { env["SILVEX_RAYS"] = "1" }
         if motionBlur == true { env["SILVEX_MOTION_BLUR"] = "1" }
         if aimShade == true { env["SILVEX_AIM_SHADE"] = "1" }

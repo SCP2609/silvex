@@ -10,7 +10,7 @@ struct SharedSetup: Equatable {
     var steadiness: Steadiness?
 
     private static let numbers: [(Character,WritableKeyPath<Graphics,Int?>,ClosedRange<Int>)] = [
-        ("S",\.scale,40...100),("H",\.sharpness,0...100),("X",\.multiplier,2...4),("W",\.water,0...2),
+        ("S",\.scale,33...100),("H",\.sharpness,0...100),("X",\.multiplier,2...4),("W",\.water,0...2),
         ("V",\.viewDistance,20...150),("T",\.traffic,0...150),("C",\.crowds,0...150)
     ]
     private static let switches: [(Character,WritableKeyPath<Graphics,Bool?>)] = [
@@ -31,6 +31,7 @@ struct SharedSetup: Equatable {
         // Four switches and the scaling in one number, each 0 for not chosen: the letters run out.
         let more = Self.later.reversed().reduce(graphics.scaling.map { Scaling.allCases.firstIndex(of:$0)! + 1 } ?? 0) { $0*3 + (graphics[keyPath:$1].map { $0 ? 2 : 1 } ?? 0) }
             + 324 * (graphics.steadyForty.map { $0 ? 2 : 1 } ?? 0) + 972 * (graphics.quickResponse.map { $0 ? 2 : 1 } ?? 0)
+            + 2916 * (graphics.extraSharp.map { $0 ? 2 : 1 } ?? 0) + 8748 * (graphics.upscaler.map { Upscaler.allCases.firstIndex(of:$0)! + 1 } ?? 0)
         if more > 0 { parts.append("D\(more)") }
         if let steadiness { parts.append("N\(Steadiness.allCases.firstIndex(of:steadiness)!)") }
         let text = parts.joined(separator:"-")
@@ -44,7 +45,7 @@ struct SharedSetup: Equatable {
         guard let start = text.range(of:#"SILVEX[0-9]+-"#,options:.regularExpression) else {
             throw Problem("No Silvex code was copied. Copy the message with the code first, then click Paste Code.")
         }
-        guard let found = text.range(of:#"SILVEX[0-9]+(-[A-Z][0-9]{1,4})+-[0-9A-F]{4}(?![0-9A-Z-])"#,options:.regularExpression,range:start.lowerBound..<text.endIndex),
+        guard let found = text.range(of:#"SILVEX[0-9]+(-[A-Z][0-9]{1,5})+-[0-9A-F]{4}(?![0-9A-Z-])"#,options:.regularExpression,range:start.lowerBound..<text.endIndex),
               found.lowerBound == start.lowerBound else { throw wrong }
         let whole = String(text[found]), body = String(whole.dropLast(5))
         guard check(body) == whole.suffix(4) else { throw wrong }
@@ -63,7 +64,9 @@ struct SharedSetup: Equatable {
         if let rate = take("R") { guard Graphics.rates.contains(rate) else { throw newer }; graphics.presentHz = rate }
         if let method = take("M") { guard FrameMethod.allCases.indices.contains(method) else { throw newer }; graphics.method = FrameMethod.allCases[method] }
         if var more = take("D") {
-            guard (1...2915).contains(more) else { throw newer }
+            guard (1..<8748*(Upscaler.allCases.count+1)).contains(more) else { throw newer }
+            graphics.upscaler = more >= 8748 ? Upscaler.allCases[more/8748 - 1] : nil; more %= 8748
+            graphics.extraSharp = [nil,false,true][more / 2916]; more %= 2916
             graphics.quickResponse = [nil,false,true][more / 972]; more %= 972
             graphics.steadyForty = [nil,false,true][more / 324]; more %= 324
             for path in later { graphics[keyPath:path] = [nil,false,true][more % 3]; more /= 3 }
@@ -159,6 +162,16 @@ extension SharedSetup {
                     guard let on = g.quickResponse else { return nil }
                     out.put(31,5); out.put(on ? 1 : 0,1)
                 }
+                // The numbers are used up. The output has a value to spare: after it come three bits more.
+                func spare(_ value: Int) { out.put(1,5); out.put(3,2); out.put(value,3) }
+                if g.upscaler != from.upscaler {
+                    guard let up = g.upscaler else { return nil }
+                    spare(Upscaler.allCases.firstIndex(of:up)!)
+                }
+                if g.extraSharp != from.extraSharp {
+                    guard let on = g.extraSharp else { return nil }
+                    spare(on ? 6 : 5)
+                }
                 if let mode = setup.steadiness { out.put(11,5); out.put(Steadiness.allCases.firstIndex(of:mode)!,2) }
                 for (i,path) in shortSwitches.enumerated() where g[keyPath:path] != from[keyPath:path] {
                     guard let value = g[keyPath:path] else { return nil }
@@ -192,7 +205,12 @@ extension SharedSetup {
               let kind = bits.take(3), let from = on(easy,{ start(preset,kind) }) else { return nil }
         var found = SharedSetup(graphics:from)
         while let id = bits.take(5), id != 0 {
-            if id == 1 { guard let i = bits.take(2), i < Output.allCases.count else { return nil }; found.graphics.output = Output.allCases[i] }
+            if id == 1 {
+                guard let i = bits.take(2) else { return nil }
+                if i < Output.allCases.count { found.graphics.output = Output.allCases[i]; continue }
+                guard let extra = bits.take(3), extra < 7 else { return nil }
+                if extra < 5 { found.graphics.upscaler = Upscaler.allCases[extra] } else { found.graphics.extraSharp = extra == 6 }
+            }
             else if let (_,path,count,range) = shortNumbers.first(where:{ $0.0 == id }) {
                 guard let value = bits.take(count), range.contains(value + range.lowerBound) else { return nil }
                 found.graphics[keyPath:path] = value + range.lowerBound

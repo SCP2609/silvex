@@ -976,6 +976,7 @@ import Foundation
         for n in 0..<5000 { log.add("2026-12-23T22:15:19.000000Z  WARN winmac_gpu::pager: buffer \(n) of \(n*3) MiB"); log.add("pace32 display frame=\(n)"); log.add("FPS_SAMPLE t=\(n)") }
         for n in 0..<9000 { log.add("2026-12-23T22:15:20.000000Z  INFO message \(String(UnicodeScalar(UInt8(97 + n % 26))))\(String(UnicodeScalar(UInt8(97 + n / 26 % 26)))) \(String(repeating:"é",count:600))") }
         for _ in 0..<130 { for _ in 0..<60 { log.add(Sample(real:8,total:48,duration:1,gap:200),note:"hot, GPU 60 %") } }
+        log.add("win"+"mac_metal: frame generation makes no frame: no drawable for a made frame")
         log.add("engine: unhandled exception 0x80000003")
         let live = log.report()
         precondition(live.contains("still running") && live.contains("22:15:18  INFO engine_gpu::metal opened <game folder>\\data.rpf"),live)
@@ -988,6 +989,7 @@ import Foundation
         }
         precondition(text.contains("5000x 22:15:19  WARN") && text.contains("Failed: The game stopped at ~/x after") && text.contains("unhandled exception 0x80000003"))
         precondition(text.contains("  8.0 rendered   48.0 shown  longest gap  200 ms  hot, GPU 60 %") && text.contains("(40 after the tenth left out)"))
+        precondition(text.contains("\n\nChanges\n") && text.contains(" s  engine_metal: frame generation makes no frame"))
         precondition(text.utf8.count <= SessionLog.limit)
         let short = log.short()
         precondition(short.utf16.count <= SessionLog.message && short.hasPrefix("Game, ") && short.contains("Result: Failed") && short.hasSuffix(String(text.suffix(200))),short)
@@ -1045,6 +1047,7 @@ import Foundation
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
         g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true; g.quickResponse = false
+        g.upscaler = .bilinear; g.extraSharp = true
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1063,7 +1066,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D2916","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D52488","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1405,10 +1408,19 @@ import Foundation
         precondition(Sample.read(line.replacingOccurrences(of:"74.2",with:"-1.0"))!.delay == nil)
         var forty = Graphics.forty
         precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && forty.render == "960 × 544" && forty.viewPercent == 30 && forty.edges && forty.sharpen == 20 && fast.environment["WINMAC_FG_TARGET"] == nil)
-        // Steady 40 responds at once unless told otherwise, and the others do when asked to.
-        holds(forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == "1" && !fast.isQuick && fast.environment["WINMAC_FG_AHEAD"] == nil)
+        // 4x responds at once unless told otherwise. 2x has no such frames.
+        holds(forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == "1" && fast.isQuick && fast.environment["WINMAC_FG_AHEAD"] == "1")
         forty.quickResponse = false; holds(!forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == nil); forty.quickResponse = nil
-        var asked = fast; asked.quickResponse = true; holds(asked.isQuick && asked.custom); asked.generate(2); holds(!asked.isQuick)
+        var asked = fast; asked.fillScreen = false; holds(!asked.isQuick); asked.fillScreen = nil; asked.quickResponse = false; holds(!asked.isQuick && asked.custom); asked.quickResponse = nil; asked.generate(2); holds(!asked.isQuick)
+        // The upscaler: a start value, the same for the engine to read during play, and nothing of it beside FSR 4.
+        var up = fast
+        holds(up.environment["SILVEX_UPSCALER"] == nil && up.live == "up=metalfx\ncas=0\n")
+        up.upscaler = .fsr3; up.extraSharp = true
+        holds(up.custom && up.environment["SILVEX_UPSCALER"] == "fsr3" && up.environment["SILVEX_CAS"] == "1" && up.live == "up=fsr3\ncas=1\n" && up.summary.contains("FSR 3.1, extra sharpening"))
+        up.fsr4 = true; holds(up.environment["SILVEX_UPSCALER"] == nil && up.live.isEmpty); up.fsr4 = nil
+        holds(up.qualities.map(\.0) == [66,59,50]); up.generate(2); up.scale = 33
+        holds(up.qualities.map(\.0) == [66,59,50,33] && up.percent == 33 && up.environment["SILVEX_SCALE"] == "33"); up.generate(4); holds(up.percent == 45)
+        up.generate(2); try holds(SharedSetup.find(SharedSetup(graphics:up).short) == SharedSetup(graphics:up))
         forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
         // Chosen in an earlier build, it moves along with the set. One that was changed by hand does not.
         for own in [false,true] {
@@ -1461,6 +1473,7 @@ import Foundation
                 for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
                              \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4] { g[keyPath:path] = maybe(Bool.random()) }
                 g.steadyForty = maybe(Bool.random()); g.quickResponse = maybe(Bool.random())
+                g.upscaler = maybe(Upscaler.allCases.randomElement()!); g.extraSharp = maybe(Bool.random())
                 g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
                 let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"
