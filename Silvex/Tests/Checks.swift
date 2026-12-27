@@ -1200,6 +1200,7 @@ import Foundation
         try save(theirs,"SARC0007~aaaa",1,"theirs"); try save(theirs,"SARC0001~f3a9",40,"theirs too")
         try SaveFiles.use(sent,in:theirs,folder:kept,keptName:"Before switching")
         try holds(SaveFiles.read("7952987A",in:theirs)?.contents == now.contents && text(theirs,"SARC0007~aaaa") == nil)
+        try holds(abs(SaveFiles.read("7952987A",in:theirs)!.saved.timeIntervalSince(now.saved)) < 2)
         // Their own are kept, and one click brings them back.
         let before = SaveFiles.list(kept)
         holds(before.count == 1 && before[0].info.origin == .replaced && before[0].info.saves == 2)

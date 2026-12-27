@@ -219,7 +219,7 @@ enum SaveFiles {
     }
     /// Puts the saves of a copy where the game reads them. What was there is kept as a copy first, and it is all or nothing.
     static func use(_ url: URL,in saves: URL,folder: URL,keptName: String) throws {
-        let (_,contents) = try open(url), fm = FileManager.default
+        let (info,contents) = try open(url), fm = FileManager.default
         let title = saves.appendingPathComponent(contents.title,isDirectory:true), place = title.appendingPathComponent("saves",isDirectory:true)
         guard (try? fm.attributesOfItem(atPath:place.path)[.type] as? FileAttributeType) != .typeSymbolicLink else { throw Problem("Your saves folder is a link to another place, so nothing was changed.") }
         try keep(contents.title,in:saves,folder:folder,name:keptName,origin:.replaced)
@@ -232,6 +232,8 @@ enum SaveFiles {
             try data.write(to:file)
             guard let handle = FileHandle(forWritingAtPath:file.path) else { throw Problem("Could not write the save. Nothing was changed.") }
             try handle.synchronize(); try handle.close()
+            // When the game wrote it, not when it was put here.
+            try? fm.setAttributes([.modificationDate:info.saved],ofItemAtPath:file.path)
         }
         let there = fm.fileExists(atPath:place.path)
         if there { try fm.moveItem(at:place,to:old) }
