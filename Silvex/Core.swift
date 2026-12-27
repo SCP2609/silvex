@@ -46,11 +46,30 @@ struct Preset: Identifiable {
     }
 }
 
+/// The figures in the corner of the game.
+enum Counter: String, CaseIterable, Hashable {
+    case off, silvex, metal
+    var name: String { switch self { case .off: "Off"; case .silvex: "Silvex"; case .metal: "Metal HUD" } }
+    var detail: String {
+        switch self {
+        case .off: "Nothing is drawn over the game"
+        case .silvex: "Frames on screen, CPU and GPU, in the corner of the game"
+        case .metal: "Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart"
+        }
+    }
+}
+
 struct Options: Codable {
     var sensitivity = 1.0
     var mouse = true
     var smoothing = true
     var hud = true
+    // Apple's Metal Performance HUD in place of Silvex's counter.
+    var metalHUD: Bool?
+    var counter: Counter {
+        get { metalHUD == true ? .metal : hud ? .silvex : .off }
+        set { metalHUD = newValue == .metal ? true : nil; hud = newValue == .silvex }
+    }
     var fullscreen: Bool?
     var input: InputSettings?
     // The question about other open apps before a game starts. Asked unless turned off.
@@ -59,9 +78,11 @@ struct Options: Codable {
     var steadiness: Steadiness?
     var steady: Steadiness { steadiness ?? (Hardware.fanless ? .balanced : .off) }
     var environment: [String: String] {
-        ["WINMAC_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
+        var env = ["WINMAC_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
          "WINMAC_MOUSE_PAD":mouse ? "1":"0", "WINMAC_STEER_RAMP":smoothing ? "1":"0",
-         "WINMAC_METAL_FPS_OVERLAY":hud ? "1":"0"]
+         "WINMAC_METAL_FPS_OVERLAY":counter == .silvex ? "1":"0"]
+        if counter == .metal { env["SILVEX_METAL_HUD"] = "1" }
+        return env
     }
 }
 

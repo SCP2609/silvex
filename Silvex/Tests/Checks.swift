@@ -21,7 +21,9 @@ import Foundation
         try airTests()
         try sweepTests(base)
         steadyTests()
+        try counterTests()
         try newsTests(base)
+        try saveFileTests(base)
         try modTests(base)
         try updateTests(base)
         try pcProgramTests(base)
@@ -1042,7 +1044,7 @@ import Foundation
         g.sharpScreen = false; g.water = 2; g.viewDistance = 35; g.traffic = 0; g.crowds = 150; g.method = .motion
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
-        g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true
+        g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true; g.quickResponse = false
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1061,7 +1063,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D972","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D2916","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1142,6 +1144,18 @@ import Foundation
         print("PASS · steady play: starts light without a fan, one step at a time, gives back, never above the player's own")
     }
     static func holds(_ fine: Bool,line: Int = #line) { precondition(fine,"line \(line)") }
+    static func counterTests() throws {
+        // One of the two counters at a time, and what earlier versions saved still says the same.
+        var o = try JSONDecoder().decode(Options.self,from:Data(#"{"sensitivity":1,"mouse":true,"smoothing":true,"hud":false}"#.utf8))
+        holds(o.counter == .off && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == nil)
+        o.counter = .metal
+        holds(o.counter == .metal && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == "1")
+        let back = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(o)); holds(back.counter == .metal)
+        o.counter = .silvex
+        holds(o.counter == .silvex && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "1" && o.environment["SILVEX_METAL_HUD"] == nil)
+        holds(Options().counter == .silvex)
+        print("PASS · Silvex's counter, Apple's Metal HUD or none")
+    }
     static func newsTests(_ base: URL) throws {
         // A memory line of the engine once stood there as the reason a game had stopped.
         for line in ["winmac_metal: memory at periodic: device 5.7 GiB allocated of 25.0 GiB working set; residency set 3.4 GiB in 93 allocations",
@@ -1156,6 +1170,76 @@ import Foundation
         try holds(stopped(memory + "exit 3").hasPrefix("The game stopped with code 3"))
         try holds(stopped("print 'Rosetta is missing.'\n" + memory + "exit 1") == "Rosetta is missing.")
         print("PASS · the engine's news about memory and frames is never shown as the reason a game stopped")
+    }
+    static func saveFileTests(_ base: URL) throws {
+        let fm = FileManager.default, root = base.appendingPathComponent("save test"), mine = root.appendingPathComponent("Mine"), theirs = root.appendingPathComponent("Theirs"), kept = root.appendingPathComponent("Save files")
+        let set = "0009000000000001/00000000-0000-0000-0000-00007952987a"
+        // As the engine writes one: numbered parts, and the list of them.
+        func list(_ words: [String]) -> Data { words.reduce(into:Data()) { d,w in withUnsafeBytes(of:UInt32(w.utf8.count).littleEndian) { d.append(contentsOf:$0) }; d += Data(w.utf8) } }
+        func save(_ root: URL,_ name: String,_ version: Int,_ text: String,whole: Bool = true,title: String = "7952987A") throws {
+            let folder = root.appendingPathComponent("\(title)/saves/\(set)/\(name)/v\(version)")
+            try fm.createDirectory(at:folder,withIntermediateDirectories:true)
+            try Data(text.utf8).write(to:folder.appendingPathComponent("0")); try Data("head".utf8).write(to:folder.appendingPathComponent("1"))
+            if whole { try list([name,name,"Save Game Data","Save Game Header"]).write(to:folder.appendingPathComponent("manifest")) }
+        }
+        func text(_ root: URL,_ name: String) throws -> String? { try SaveFiles.read("7952987A",in:root)?.contents.files.first { $0.key.contains("/" + name + "/") && $0.key.hasSuffix("/0") }.map { String(decoding:$0.value,as:UTF8.self) } }
+        try holds(SaveFiles.read("7952987A",in:mine) == nil && SaveFiles.titles(in:mine).isEmpty)
+        try save(mine,"SARC0001~f3a9",3,"mine, older"); try save(mine,"SARC0001~f3a9",12,"mine"); try save(mine,"SARC0001~f3a9",13,"cut off",whole:false)
+        try save(mine,"Player~333d",2,"me")
+        try Data("private".utf8).write(to:mine.appendingPathComponent("7952987A/settings.ini"))
+        // The newest whole version of each, and nothing else.
+        let now = try SaveFiles.read("7952987A",in:mine)!
+        holds(now.contents.files.count == 6 && now.contents.files.keys.contains("\(set)/SARC0001~f3a9/v12/0") && SaveFiles.count(now.contents.files) == 2)
+        try holds(text(mine,"SARC0001~f3a9") == "mine" && SaveFiles.titles(in:mine) == ["7952987A"])
+        // To a file and to somebody else, who has saves of their own.
+        let sent = root.appendingPathComponent("From me.silvex")
+        try SaveFiles.write(now.contents,info:SaveFiles.info(now.contents,saved:now.saved,name:"From me",origin:.copy),to:sent)
+        let whole = try Data(contentsOf:sent)
+        try holds(SaveFiles.describe(sent).saves == 2 && SaveFiles.open(sent).contents == now.contents && whole.range(of:Data("mine".utf8)) == nil && whole.range(of:Data("private".utf8)) == nil)
+        for secret in [NSUserName(),NSHomeDirectory()] where secret.count > 2 { holds(whole.range(of:Data(secret.utf8)) == nil) }
+        try save(theirs,"SARC0007~aaaa",1,"theirs"); try save(theirs,"SARC0001~f3a9",40,"theirs too")
+        try SaveFiles.use(sent,in:theirs,folder:kept,keptName:"Before switching")
+        try holds(SaveFiles.read("7952987A",in:theirs)?.contents == now.contents && text(theirs,"SARC0007~aaaa") == nil)
+        // Their own are kept, and one click brings them back.
+        let before = SaveFiles.list(kept)
+        holds(before.count == 1 && before[0].info.origin == .replaced && before[0].info.saves == 2)
+        try SaveFiles.use(before[0].url,in:theirs,folder:kept,keptName:"Before switching")
+        try holds(text(theirs,"SARC0007~aaaa") == "theirs" && text(theirs,"SARC0001~f3a9") == "theirs too" && SaveFiles.list(kept).count == 2)
+        try holds(fm.contentsOfDirectory(atPath:theirs.appendingPathComponent("7952987A").path) == ["saves"])
+        // Every single changed byte is noticed, and so is a file cut short. Nothing in the saves folder moves.
+        let untouched = try SaveFiles.read("7952987A",in:theirs)!.contents, bad = root.appendingPathComponent("bad.silvex")
+        for at in stride(from:0,to:whole.count,by:max(1,whole.count/300)) {
+            var other = whole; other[at] ^= 0x10; try other.write(to:bad)
+            do { try SaveFiles.use(bad,in:theirs,folder:kept,keptName:"x"); preconditionFailure("Accepted a change at \(at)") } catch {}
+        }
+        for length in [0,4,8,12,40,whole.count/2,whole.count-1] { try whole.prefix(length).write(to:bad); do { _ = try SaveFiles.open(bad); preconditionFailure("Accepted \(length) bytes") } catch {} }
+        try holds(SaveFiles.read("7952987A",in:theirs)!.contents == untouched)
+        func refuses(_ data: Data,_ part: String) throws { try data.write(to:bad); do { _ = try SaveFiles.open(bad); preconditionFailure("Accepted") } catch { precondition(error.localizedDescription.contains(part),error.localizedDescription) } }
+        try refuses(Data("PK zip of another launcher, quite long enough to be looked at".utf8),"not a Silvex save file"); try refuses(Data("SILVEXS2".utf8) + whole.dropFirst(8),"newer Silvex")
+        // Made with the right seal but wrong inside: a path out of the folder, a save without a part, another game's number.
+        func sealed(_ files: [String:Data],title: String = "7952987A") throws -> Data { let c = SaveFiles.Contents(title:title,files:files); return try SaveFiles.pack(c,info:SaveFiles.info(c,saved:Date(),name:"x",origin:.copy)) }
+        let good = "\(set)/SARC0001~f3a9/v1/", parts = [good + "0":Data("a".utf8),good + "1":Data("b".utf8),good + "manifest":list(["n","n","a","b"])]
+        try sealed(parts).write(to:bad); _ = try SaveFiles.open(bad)
+        for path in ["../../evil","/etc/evil","\(set)/../../../v1/0","\(set)/SARC/v1/evil.dll","\(set)/a/b/v1/0","\(set)/../v1/0"] { var more = parts; more[path] = Data(); try refuses(sealed(more),"damaged"); holds(!SaveFiles.isPath(path)) }
+        for part in ["0","1","manifest"] { var less = parts; less[good + part] = nil; try refuses(sealed(less),"damaged") }
+        try refuses(sealed(parts,title:"../../x"),"damaged"); try refuses(sealed([:]),"damaged")
+        // After games: a copy only when something new was saved, the newest five of those, and the player's own always.
+        let auto = root.appendingPathComponent("Auto")
+        for n in 1...8 {
+            try save(mine,"SARC0001~f3a9",20+n,"game \(n)")
+            _ = try SaveFiles.keep("7952987A",in:mine,folder:auto,name:"Automatic",origin:.automatic)
+            try holds(SaveFiles.keep("7952987A",in:mine,folder:auto,name:"Automatic",origin:.automatic) == nil)
+            if n == 2 { _ = try SaveFiles.keep("7952987A",in:mine,folder:auto,name:"My: best/one",origin:.copy) }
+        }
+        let all = SaveFiles.list(auto)
+        precondition(all.filter { $0.info.origin == .automatic }.count == 5,"\(all.map { ($0.id,$0.info.origin,$0.info.made) })")
+        holds( all.contains { $0.id == "My- best-one.silvex" } && all.contains { (try? SaveFiles.open($0.url).contents.files["\(set)/SARC0001~f3a9/v28/0"]) == Data("game 8".utf8) })
+        // Silvex ended in the middle of a switch: the player's own saves go back.
+        let place = mine.appendingPathComponent("7952987A")
+        try fm.moveItem(at:place.appendingPathComponent("saves"),to:place.appendingPathComponent(".saves-old-X")); try fm.createDirectory(at:place.appendingPathComponent(".saves-new-Y"),withIntermediateDirectories:true)
+        SaveFiles.repair(mine)
+        try holds(text(mine,"SARC0001~f3a9") == "game 8" && Set(fm.contentsOfDirectory(atPath:place.path)) == ["saves","settings.ini"])
+        print("PASS · saves as .silvex files: whole, sealed, switched and switched back, nothing lost, nothing let out")
     }
     static func modTests(_ base: URL) throws {
         let fm = FileManager.default, root = base.appendingPathComponent("mod test"), down = root.appendingPathComponent("downloads")
@@ -1313,6 +1397,10 @@ import Foundation
         precondition(Sample.read(line.replacingOccurrences(of:"74.2",with:"-1.0"))!.delay == nil)
         var forty = Graphics.forty
         precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && forty.render == "960 × 544" && forty.viewPercent == 30 && forty.edges && forty.sharpen == 20 && fast.environment["WINMAC_FG_TARGET"] == nil)
+        // Steady 40 responds at once unless told otherwise, and the others do when asked to.
+        holds(forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == "1" && !fast.isQuick && fast.environment["WINMAC_FG_AHEAD"] == nil)
+        forty.quickResponse = false; holds(!forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == nil); forty.quickResponse = nil
+        var asked = fast; asked.quickResponse = true; holds(asked.isQuick && asked.custom); asked.generate(2); holds(!asked.isQuick)
         forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
         // Chosen in an earlier build, it moves along with the set. One that was changed by hand does not.
         for own in [false,true] {
@@ -1364,7 +1452,7 @@ import Foundation
                 g.presentHz = maybe(Graphics.rates.randomElement()!); g.method = maybe(FrameMethod.allCases.randomElement()!)
                 for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
                              \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4] { g[keyPath:path] = maybe(Bool.random()) }
-                g.steadyForty = maybe(Bool.random())
+                g.steadyForty = maybe(Bool.random()); g.quickResponse = maybe(Bool.random())
                 g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
                 let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"

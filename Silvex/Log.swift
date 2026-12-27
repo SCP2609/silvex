@@ -9,7 +9,7 @@ final class SessionLog: @unchecked Sendable {
     static let folder = Library.directory.appendingPathComponent("Logs",isDirectory:true)
     static let limit = 60_000
     static let message = 3_900 // Telegram takes 4,096 characters in one message.
-    private struct Minute { var seconds = 0.0, real = 0.0, shown = 0.0, gap = 0.0; var note = "" }
+    private struct Minute { var seconds = 0.0, real = 0.0, shown = 0.0, gap = 0.0, delay = 0.0, delayed = 0.0; var note = "" }
     private let lock = NSLock()
     private let writing = DispatchQueue(label:"Silvex log",qos:.utility)
     private var facts = [String]()
@@ -105,6 +105,7 @@ final class SessionLog: @unchecked Sendable {
             minutes[i].real += sample.real * sample.duration
             minutes[i].shown += sample.total * sample.duration
             minutes[i].gap = max(minutes[i].gap,sample.gap)
+            if let delay = sample.delay { minutes[i].delay += delay * sample.duration; minutes[i].delayed += sample.duration }
             minutes[i].note = note
             if minutes.count > 400 { minutes.remove(at:20) }
         }
@@ -148,7 +149,7 @@ final class SessionLog: @unchecked Sendable {
                     let shown = minutes.count > 90 ? Array(minutes.prefix(10)) + Array(minutes.suffix(80)) : minutes
                     let left = minutes.count - shown.count
                     parts.append("FPS, one line a minute" + (left > 0 ? " (\(left) after the tenth left out)" : "") + "\n" + shown.map {
-                        String(format:"%5.1f rendered  %5.1f shown  longest gap %4.0f ms  ",$0.real/$0.seconds,$0.shown/$0.seconds,$0.gap) + $0.note
+                        String(format:"%5.1f rendered  %5.1f shown  longest gap %4.0f ms  ",$0.real/$0.seconds,$0.shown/$0.seconds,$0.gap) + ($0.delayed > 0 ? String(format:"to the screen in %3.0f ms  ",$0.delay/$0.delayed) : "") + $0.note
                     }.joined(separator:"\n"))
                 }
                 if !warnings.isEmpty { parts.append("Warnings and errors\n" + warnings.map { "\(counts[$0] ?? 1)x \(texts[$0] ?? "")" }.joined(separator:"\n")) }
@@ -221,7 +222,7 @@ extension Graphics {
     var summary: String {
         "\(base.name), \(render) to \(output.name), \(fg ? "\(frames)x frames, \(making.name)" : "no made frames"), limit \(pacing == 0 ? "auto" + (resolvedRate().map { " (\($0))" } ?? "") : String(pacing))"
             + ", view \(viewPercent) %, traffic \(trafficPercent) %, crowds \(crowdPercent) %, water \(waterLevel), sharpness \(sharpen)"
-            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40")].filter(\.0).map { ", " + $0.1 }.joined()
+            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40"),(isQuick,"quick response")].filter(\.0).map { ", " + $0.1 }.joined()
     }
 }
 

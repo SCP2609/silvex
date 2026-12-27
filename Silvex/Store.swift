@@ -5,13 +5,14 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum Page: String, CaseIterable {
-    case play = "Play", graphics = "Graphics", controls = "Controls", mods = "Mods", shaders = "Shaders", setup = "Setup"
+    case play = "Play", graphics = "Graphics", controls = "Controls", mods = "Mods", saves = "Saves", shaders = "Shaders", setup = "Setup"
     var icon: String {
         switch self {
         case .play: return "play.fill"
         case .graphics: return "display"
         case .controls: return "gamecontroller.fill"
         case .mods: return "puzzlepiece.extension.fill"
+        case .saves: return "tray.full.fill"
         case .shaders: return "square.3.layers.3d.top.filled"
         case .setup: return "gearshape.fill"
         }
@@ -149,7 +150,14 @@ enum Session {
             if !isPreview { UserDefaults.standard.set(language.rawValue,forKey:Language.key) }
         }
     }
-    @Published var busy = ""
+    @Published var busy = "" {
+        didSet {
+            guard busy.isEmpty, !savesToAdd.isEmpty else { return }
+            let waiting = savesToAdd
+            savesToAdd = []
+            DispatchQueue.main.async { self.addSaves(waiting) }
+        }
+    }
     @Published var status = ""
     @Published var problem: String? { didSet { if problem == nil { problemLog = nil } } }
     /// What “Copy Details” in the message copies.
@@ -196,6 +204,14 @@ enum Session {
     @Published var clearing = false
     @Published var mods = ModLibrary()
     @Published var modNote = ""
+    /// The saves the game has now, and the .silvex files in Silvex's own folder.
+    @Published var currentSave: SaveInfo?
+    @Published var saveCopies = [SaveCopyFile]()
+    @Published var savesRead = false
+    @Published var saveNote = ""
+    nonisolated static let saveFolder = Library.directory.appendingPathComponent("Save files",isDirectory:true)
+    /// Files that were opened in Finder while something else was going on.
+    private var savesToAdd = [URL]()
     @Published var update = SelfUpdate.State.idle
     /// What a friend's code replaced, until the player changes something else.
     @Published private var beforeShared: (game:UUID?,automatic:Bool,old:SharedSetup,new:SharedSetup)?
@@ -336,6 +352,142 @@ enum Session {
     }
     /// What the next game loads.
     var activeMods: URL? { modernEngine && game?.linked != true ? mods.active : nil }
+
+    // MARK: Saves
+
+    func readSaves() {
+        guard !isPreview, modernEngine else { return }
+        DispatchQueue.global(qos:.userInitiated).async {
+            let title = SaveFiles.titles(in:Library.saves).first
+            let now = title.flatMap { try? SaveFiles.read($0,in:Library.saves) }.map { SaveFiles.info($0.contents,saved:$0.saved,name:"",origin:.copy) }
+            let copies = SaveFiles.list(Self.saveFolder)
+            DispatchQueue.main.async { self.currentSave = now; self.saveCopies = copies; self.savesRead = true }
+        }
+    }
+    /// Work on save files away from the main thread, with nothing else able to start meanwhile.
+    private func workOnSaves(_ words: String,_ work: @escaping () throws -> Void,done: @escaping () -> Void) {
+        guard !locked, !isPreview, modernEngine else { return }
+        busy = words
+        saveNote = ""
+        DispatchQueue.global(qos:.userInitiated).async {
+            let result = Result { try work() }
+            DispatchQueue.main.async {
+                self.busy = ""
+                switch result {
+                case .success: done()
+                case .failure(let error): self.problem = error.localizedDescription
+                }
+                self.readSaves()
+            }
+        }
+    }
+    private func ask(_ title: String,_ details: String,name: String,button: String) -> String? {
+        let field = NSTextField(string:name)
+        field.frame.size = CGSize(width:280,height:26)
+        let alert = NSAlert()
+        alert.accessoryView = field
+        alert.messageText = tr(title)
+        alert.informativeText = tr(details)
+        alert.window.initialFirstResponder = field
+        alert.addButton(withTitle:tr(button))
+        alert.addButton(withTitle:tr("Cancel")).keyEquivalent = "\u{1b}"
+        guard alert.runModal() == .alertFirstButtonReturn else { return nil }
+        return SaveFiles.safe(field.stringValue)
+    }
+    private var saveName: String { "Save " + Date().formatted(.iso8601.year().month().day()) }
+    func keepSave() {
+        guard !locked, let title = currentSave?.title, let name = ask("Keep a copy","Give it a name, so that you find it again.",name:saveName,button:"Keep") else { return }
+        workOnSaves("Copying your saves…") { try SaveFiles.keep(title,in:Library.saves,folder:Self.saveFolder,name:name,origin:.copy) } done: { self.saveNote = "Kept as \(name)." }
+    }
+    /// The saves of now, or one of the copies, as a file wherever the player wants it.
+    func exportSave(_ copy: SaveCopyFile? = nil) {
+        guard !locked, !isPreview, copy != nil || currentSave != nil else { return }
+        let panel = NSSavePanel()
+        panel.title = tr("Send to a Friend")
+        panel.message = tr("Your friend opens this file in Silvex and plays on from here.")
+        panel.nameFieldStringValue = (copy.map { $0.info.origin == .copy || $0.info.origin == .added ? SaveFiles.safe($0.info.name) : saveName } ?? saveName) + "." + SaveFiles.ending
+        panel.directoryURL = FileManager.default.urls(for:.downloadsDirectory,in:.userDomainMask).first
+        guard panel.runModal() == .OK, var url = panel.url else { return }
+        if url.pathExtension.lowercased() != SaveFiles.ending { url.appendPathExtension(SaveFiles.ending) }
+        let title = currentSave?.title, name = url.deletingPathExtension().lastPathComponent
+        workOnSaves("Writing the save file…") {
+            if let copy {
+                let (old,contents) = try SaveFiles.open(copy.url)
+                try SaveFiles.write(contents,info:SaveFiles.info(contents,saved:old.saved,name:name,origin:.copy),to:url)
+            } else {
+                guard let title, let now = try SaveFiles.read(title,in:Library.saves) else { throw NothingToBackUp() }
+                try SaveFiles.write(now.contents,info:SaveFiles.info(now.contents,saved:now.saved,name:name,origin:.copy),to:url)
+            }
+        } done: { self.saveNote = "Ready to send: \(url.lastPathComponent)"; NSWorkspace.shared.activateFileViewerSelecting([url]) }
+    }
+    func pickSave() {
+        guard !locked else { return }
+        let panel = NSOpenPanel()
+        panel.title = tr("Add a Save")
+        panel.directoryURL = FileManager.default.urls(for:.downloadsDirectory,in:.userDomainMask).first
+        panel.allowsMultipleSelection = true
+        panel.allowedContentTypes = [UTType(filenameExtension:SaveFiles.ending) ?? .data]
+        if panel.runModal() == .OK { addSaves(panel.urls) }
+    }
+    /// From the page, a drop or a double-click in Finder. The file is checked and copied first, and used only after a yes.
+    func addSaves(_ urls: [URL]) {
+        guard !isPreview, !urls.isEmpty else { return }
+        guard modernEngine else { problem = "Save files need the engine that comes with Silvex. Install it in Setup."; return }
+        guard !locked else {
+            if tracking { problem = "Finish your game first. Then open the save file again." } else { savesToAdd += urls }
+            return
+        }
+        page = .saves
+        var added = [SaveCopyFile]()
+        workOnSaves("Checking the save file…") {
+            let here = SaveFiles.list(Self.saveFolder)
+            for url in urls {
+                let (info,contents) = try SaveFiles.open(url)
+                // The same saves twice are one copy.
+                if let same = here.first(where:{ $0.info.title == info.title && $0.info.bytes == info.bytes && (try? SaveFiles.open($0.url).contents) == contents }) { added.append(same); continue }
+                var new = info
+                new.origin = .added
+                new.name = SaveFiles.safe(info.name.isEmpty ? url.deletingPathExtension().lastPathComponent : info.name)
+                new.made = Date()
+                let place = SaveFiles.free(new.name,in:Self.saveFolder)
+                try SaveFiles.write(contents,info:new,to:place)
+                added.append(SaveCopyFile(url:place,info:new,size:0))
+            }
+        } done: {
+            self.saveNote = "Added \(added.map(\.info.name).joined(separator:", "))."
+            if added.count == 1 { self.useSave(added[0]) }
+        }
+    }
+    func useSave(_ copy: SaveCopyFile) {
+        guard !locked else { return }
+        let name = copy.info.origin == .automatic || copy.info.origin == .replaced ? tr("this copy") : copy.info.name
+        guard confirm("Play with \(name)?","It takes the place of the saves in the game now. Silvex keeps a copy of those first, so you can switch back.",button:"Play with This") else { return }
+        workOnSaves("Switching saves…") { try SaveFiles.use(copy.url,in:Library.saves,folder:Self.saveFolder,keptName:"Before switching") }
+            done: { self.saveNote = "The game now has this save. Load it from the game's own menu." }
+    }
+    func removeSave(_ copy: SaveCopyFile) {
+        guard !locked, confirm("Remove this save file?","It goes to the Trash. The saves in the game stay.",button:"Remove") else { return }
+        do { try FileManager.default.trashItem(at:copy.url,resultingItemURL:nil) } catch { problem = error.localizedDescription }
+        readSaves()
+    }
+    /// After each game: a copy of what it saved, and a word when it saved nothing although it ran for a while.
+    private func keepAfterGame(_ began: Date) {
+        guard !isPreview, modernEngine, game?.linked != true else { return }
+        let long = Date().timeIntervalSince(began) > 600
+        DispatchQueue.global(qos:.utility).async {
+            guard let title = SaveFiles.titles(in:Library.saves).first else {
+                if long { DispatchQueue.main.async { self.log.note("the game made no save") } }
+                return
+            }
+            let result = Result { try SaveFiles.keep(title,in:Library.saves,folder:Self.saveFolder,name:"Automatic",origin:.automatic) }
+            let saved = (try? SaveFiles.read(title,in:Library.saves))??.saved
+            DispatchQueue.main.async {
+                if case .failure(let error) = result { self.saveNote = "The saves were not copied after the game. \(error.localizedDescription)" }
+                if long, let saved, saved < began { self.saveNote = "The game did not save in the last session. It saves at certain points, or from its own menu." }
+                self.readSaves()
+            }
+        }
+    }
 
     // MARK: Updates
 
@@ -1099,7 +1251,8 @@ enum Session {
                 recovery = false
                 if backupGame == nil { library.beginProfile(); beginTracking() }
             }
-            if !check { logPlay(); startSteady(); mods.beginGame() }
+            if !check { logPlay(); startSteady(); mods.beginGame(); SaveFiles.repair(Library.saves) }
+            let began = Date()
             let withMods = !check && activeMods != nil
             busy = check ? "Checking setup…" : "Engine running"
             if backupGame != nil { busy = "Backing up saves…" }
@@ -1136,7 +1289,7 @@ enum Session {
                 }
                 DispatchQueue.main.async {
                     let started = self.tracking
-                    if !check { self.mods.endGame() }
+                    if !check { self.mods.endGame(); self.keepAfterGame(began) }
                     if started { self.endTracking() }
                     self.busy = ""
                     self.sample = nil

@@ -88,6 +88,9 @@ struct Graphics: Codable, Equatable {
     // Forty frames shown a second in place of one for each refresh: as many made ones as that takes. Off unless turned on.
     var steadyForty: Bool?
     var holdsForty: Bool { fills && steadyForty == true }
+    // Made frames after the newest real one in place of between two: the real one waits for nothing. Nil is on for Steady 40.
+    var quickResponse: Bool?
+    var isQuick: Bool { fills && (quickResponse ?? holdsForty) }
     /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
     /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
     var longSession: Bool {
@@ -131,7 +134,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -205,6 +208,7 @@ struct Graphics: Codable, Equatable {
         if fg { env["SILVEX_FG_MULTIPLIER"] = String(frames) }
         if fg && frames == 4 && fillScreen == false { env["WINMAC_METALFX_FG_FILL"] = "0" }
         if holdsForty { env["WINMAC_FG_TARGET"] = "40" }
+        if isQuick { env["WINMAC_FG_AHEAD"] = "1" }
         if fg, let method { env["SILVEX_FG_METHOD"] = method.rawValue }
         for (name,on) in [("STEADY_EDGES",edges),("SMOOTH_LIGHT",light),("SMOOTH_GLASS",glass)] where on {
             env["SILVEX_\(name)"] = "1"

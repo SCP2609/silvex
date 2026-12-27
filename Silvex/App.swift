@@ -129,6 +129,10 @@ import Combine
             store.language = ProcessInfo.processInfo.environment["SILVEX_LANGUAGE"].flatMap(Language.init) ?? .english
             store.page = Page.allCases.first { $0.rawValue.lowercased() == args[2] } ?? .play
             store.library.graphics = store.profile(.find(7))
+            store.currentSave = SaveInfo(title:"00000000",name:"",made:Date(),saved:Date().addingTimeInterval(-300),saves:16,bytes:6_100_000)
+            store.savesRead = true
+            store.saveCopies = [("Before the last mission",.copy,-7200.0),("Alex, chapter 4",.added,-90000.0),("Automatic",.automatic,-600.0)].map { name,origin,ago in
+                SaveCopyFile(url:URL(fileURLWithPath:"/" + name + ".silvex"),info:SaveInfo(title:"00000000",name:name,made:Date(),saved:Date().addingTimeInterval(ago),saves:15,bytes:6_000_000,origin:origin),size:0) }
             store.mods = ModLibrary(URL(fileURLWithPath:ProcessInfo.processInfo.environment["SILVEX_MODS_FOLDER"] ?? "/var/empty/mods"))
             if args[2] == "live" {
                 store.page = .setup
@@ -222,6 +226,7 @@ import Combine
         }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps:true)
+        openWaitingFiles()
     }
     private func buildMenu() {
         let menu = NSMenu()
@@ -247,11 +252,25 @@ import Combine
         menu.addItem(withTitle:"", action:nil, keyEquivalent:"").submenu = file
         NSApp.mainMenu = menu
     }
+    // A .silvex file, opened in Finder. When that starts Silvex, the file comes before there is anything to show it in.
+    private var filesToOpen = [URL]()
+    func application(_ application:NSApplication,open urls:[URL]) {
+        let saves = urls.filter { $0.isFileURL }
+        guard let store, window != nil, store.guide == nil else { filesToOpen += saves; return }
+        window.makeKeyAndOrderFront(nil)
+        store.addSaves(saves)
+    }
+    private func openWaitingFiles() {
+        guard !filesToOpen.isEmpty, let store, !store.isPreview else { return }
+        let files = filesToOpen
+        filesToOpen = []
+        DispatchQueue.main.asyncAfter(deadline:.now()+0.6) { store.addSaves(files) }
+    }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool) -> Bool {
         window?.makeKeyAndOrderFront(nil)
         return true
     }
-    func applicationDidBecomeActive(_ notification:Notification) { store?.checkSteps() }
+    func applicationDidBecomeActive(_ notification:Notification) { store?.checkSteps(); if store?.guide == nil { openWaitingFiles() } }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication) -> Bool { store?.locked == false }
     func applicationShouldTerminate(_ sender:NSApplication) -> NSApplication.TerminateReply {
         if store?.locked == true {

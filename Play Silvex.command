@@ -377,6 +377,8 @@ preset_next() {
   if [[ "${WINMAC_FG_TARGET:-}" == 40 ]]; then
     export WINMAC_HOT_CODE="${WINMAC_HOT_CODE:-1}" WINMAC_METAL_THREAD_PRIORITY="${WINMAC_METAL_THREAD_PRIORITY:-1}"
   fi
+  # Made frames after the newest real one, which then waits for nothing, in place of between two.
+  case "${WINMAC_FG_AHEAD:-0}" in 0|1) ;; *) fail 'Invalid response setting.' ;; esac
   # Text and the map stay whole in the frames 3x and 4x make.
   export WINMAC_FG_TEXT="${WINMAC_FG_TEXT:-1}"
   # The game is an app of its own, with Silvex's icon. macOS turns Game Mode on for it in full screen.
@@ -590,6 +592,14 @@ every_shader() {
   if (( rc == 0 )); then : > "$mark"; else print 'The rest of the shaders are made as the game needs them.'; fi
   print 'SILVEX_PREPARING 1 1'
 }
+# Apple's Metal Performance HUD (man MetalPerformanceHUD), for the game only and not for the programs that make shaders first.
+metal_hud() {
+  case "${SILVEX_METAL_HUD:-0}" in
+    0) ;;
+    1) export MTL_HUD_ENABLED=1; print "Apple's Metal HUD on." ;;
+    *) fail 'Invalid Metal HUD option.' ;;
+  esac
+}
 if [[ -z "$exe" ]]; then
   exe=$(/usr/bin/osascript <<'PICK'
 try
@@ -621,6 +631,7 @@ if (( next )); then
 else
   print 'F switches vehicle mode. G corrects the mode. Keep this window open while playing.'
 fi
+metal_hud
 # Apple's own switch for Game Mode, part of Xcode. It is put back to automatic when the game ends.
 if [[ "${SILVEX_GAME_MODE:-0}" == 1 ]] && /usr/bin/xcode-select -p >/dev/null 2>&1 && policy=$(/usr/bin/xcrun -f gamepolicyctl 2>/dev/null) && [[ -x "$policy" ]] &&
    "$policy" game-mode set on >/dev/null 2>&1; then

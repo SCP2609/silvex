@@ -8,7 +8,7 @@
     <key>CFBundleIdentifier</key><string>io.github.zidhuship.Silvex</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>2.4.0</string>
-    <key>CFBundleVersion</key><string>38</string>
+    <key>CFBundleVersion</key><string>39</string>
     <key>CFBundleIconFile</key><string>Silvex.icns</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.games</string>
     <key>LSMinimumSystemVersion</key><string>15.0</string>
@@ -17,5 +17,20 @@
     <key>NSDownloadsFolderUsageDescription</key><string>Silvex needs access to game files you selected in Downloads.</string>
     <key>NSDocumentsFolderUsageDescription</key><string>Silvex uses the game or save folder you selected.</string>
     <key>NSDesktopFolderUsageDescription</key><string>Silvex uses your selected local launcher or game files.</string>
+    <key>UTExportedTypeDeclarations</key>
+    <array><dict>
+        <key>UTTypeIdentifier</key><string>io.github.zidhuship.silvex.save</string>
+        <key>UTTypeDescription</key><string>Silvex Save</string>
+        <key>UTTypeConformsTo</key><array><string>public.data</string></array>
+        <key>UTTypeTagSpecification</key><dict><key>public.filename-extension</key><array><string>silvex</string></array></dict>
+    </dict></array>
+    <key>CFBundleDocumentTypes</key>
+    <array><dict>
+        <key>CFBundleTypeName</key><string>Silvex Save</string>
+        <key>CFBundleTypeRole</key><string>Editor</string>
+        <key>LSHandlerRank</key><string>Owner</string>
+        <key>CFBundleTypeIconFile</key><string>Silvex.icns</string>
+        <key>LSItemContentTypes</key><array><string>io.github.zidhuship.silvex.save</string></array>
+    </dict></array>
 </dict>
 </plist>

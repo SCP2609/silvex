@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-17. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-18. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -28,9 +28,15 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.4
 
 ## What changed in 2.4
 
-Engine 1.3-17. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+Engine 1.3-18. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+
+**Quick response.** Until now 3x and 4x made their frames between two real ones. That needs the later one to be done first, and it then waited until the made ones were shown. `WINMAC_FG_AHEAD=1` shows a real frame at once and predicts the pictures after it from its own motion, until the next real one is done. In the engine's own present, with 100 ms from frame to frame and next to no graphics work, a real frame went to the screen 43 ms after the title handed it over before, and 2 to 3 ms now. The time the game itself needs for a frame stays, and it is most of the delay on a warm MacBook Air.
+
+What it costs is certainty. On a made-up scene with known pictures, half a frame ahead: 32 dB against the true picture, where holding the last frame gave 23 dB. Frames between two real ones came to 39 dB there. A made picture takes 0.8 ms of graphics time at 1080p on a MacBook Air M5. The effect in the game has not been measured. The session log now has the time from the game to the screen for every minute.
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
+
+**Measured by macOS.** `metalperftrace collect --last 20m` reads the times at which frames of the last minutes really reached the screen. For a session with Steady 40 on engine 1.3-17 it had 39.4 a second over all, but 52 while the Mac was cool and 40 once it was warm: one more picture was made whenever none was waiting. Without Quick response the count now follows the time that really passed.
 
 **Steady 40.** `WINMAC_FG_TARGET=40` makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. Steady 40 also sets two of WinMac's switches for Macs where the processor is the limit, `WINMAC_HOT_CODE=1` and `WINMAC_METAL_THREAD_PRIORITY=1`. Their effect on a MacBook Air has not been measured. It does not make the game itself much faster, and controls still follow the rendered frames.
 

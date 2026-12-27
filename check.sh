@@ -180,7 +180,7 @@ echo "$WINMAC_OUTPUT ${WINMAC_UPSCALER_MODE:-${WINMAC_RENDER_SCALE}} $WINMAC_MET
 [[ "$WINMAC_MOTION_BLUR$WINMAC_AIM_VIGNETTE" == "${EXPECT_BLUR:-00}" ]]
 echo "${WINMAC_METAL_DRAWABLE:-panel}" > "$TEST_REPORT.screen"
 echo "${WINMAC_METAL_PRESENT_FILTER:-none} ${WINMAC_FSR4:-0}" > "$TEST_REPORT.scaling"
-printf '%s\n' "${WINMAC_MODS_DIR:-none} ${WINMAC_MODS:-none} ${SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD:-0} ${WINMAC_FG_TARGET:-0} ${WINMAC_FG_TEXT:-0} ${WINMAC_HOT_CODE:-0}${WINMAC_METAL_THREAD_PRIORITY:-0} ${WINMAC_ESC_MOUSE:-0}" > "$TEST_REPORT.mods"
+printf '%s\n' "${WINMAC_MODS_DIR:-none} ${WINMAC_MODS:-none} ${SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD:-0} ${WINMAC_FG_TARGET:-0} ${WINMAC_FG_TEXT:-0} ${WINMAC_HOT_CODE:-0}${WINMAC_METAL_THREAD_PRIORITY:-0} ${WINMAC_ESC_MOUSE:-0} ${MTL_HUD_ENABLED:-0}" > "$TEST_REPORT.mods"
 echo "${WINMAC_WATER_WAVES:-0} ${WINMAC_WATER_TESSELLATION:-0} $WINMAC_DRAW_SCALE $WINMAC_TRAFFIC_DENSITY $WINMAC_CROWD_DENSITY" > "$TEST_REPORT.world"
 echo "${WINMAC_TEXTURE_BACK:-none}" > "$TEST_REPORT.water"
 echo "$WINMAC_METALFX_FG_SETTLE$WINMAC_METALFX_FG_PROJECT${WINMAC_METALFX_FG_FLOW_DIV:--} ${WINMAC_METALFX_CALM:-0}${WINMAC_METALFX_CALM_EDGES:-0}${WINMAC_METALFX_RIM:-0} ${WINMAC_AMBIENT_NOISE_MOVES:-0}${WINMAC_METAL_AMBIENT_SMOOTH:-0}${WINMAC_METALFX_SOFT_LIGHT:-0} ${WINMAC_GLASS_SMOOTH:-1} $WINMAC_DEPTH_OF_FIELD$WINMAC_VIGNETTE$WINMAC_DARK_EDGES$WINMAC_HEAT_HAZE ${WINMAC_TREE_QUALITY:-0}${WINMAC_LIGHTING_QUALITY:-0} $WINMAC_MTL4_PRESENT_WHEN_DONE" > "$TEST_REPORT.look"
@@ -231,10 +231,10 @@ SILVEX_SCREEN_SCALE=0 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
 [[ $(cat "$TEST_REPORT.screen") == game ]]
 # The last step to the screen, and FSR 4 only where the player built it.
 # Mods come from their own folder and only when asked for, Steam's pad is let in, and text stays whole in made frames.
-WINMAC_MODS=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null; [[ $(cat "$TEST_REPORT.mods") == 'none none 1 0 1 00 1' ]]
+WINMAC_MODS=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null; [[ $(cat "$TEST_REPORT.mods") == 'none none 1 0 1 00 1 0' ]]
 mkdir -p "$tmp/My Mods/On"
-SILVEX_MODS="$tmp/My Mods/On" WINMAC_FG_TARGET=40 next 7 "$tmp/Local Folder/Test.exe" > "$tmp/mods.txt"
-grep -q 'Mods on' "$tmp/mods.txt"; [[ $(cat "$TEST_REPORT.mods") == "Z:${tmp//\//\\}\\My Mods\\On none 1 40 1 11 1" ]]
+SILVEX_METAL_HUD=1 SILVEX_MODS="$tmp/My Mods/On" WINMAC_FG_TARGET=40 next 7 "$tmp/Local Folder/Test.exe" > "$tmp/mods.txt"
+grep -q 'Mods on' "$tmp/mods.txt"; [[ $(cat "$TEST_REPORT.mods") == "Z:${tmp//\//\\}\\My Mods\\On none 1 40 1 11 1 1" ]]
 for way in edge metalfx linear; do SILVEX_SCALING=$way next 7 "$tmp/Local Folder/Test.exe" >/dev/null; [[ $(cat "$TEST_REPORT.scaling") == "$way 0" ]]; done
 SILVEX_FSR4=1 next 7 "$tmp/Local Folder/Test.exe" > "$tmp/fsr.txt"; grep -q 'FSR 4 is not installed' "$tmp/fsr.txt"; [[ $(cat "$TEST_REPORT.scaling") == "edge 0" ]]
 mkdir -p "$new/target/metal-fsr4/x86_64-unix"; echo x | tee "$new/target/metal-fsr4/fsr4-root" > "$new/target/metal-fsr4/x86_64-unix/winmac_metal.so"
@@ -267,7 +267,7 @@ SILVEX_FG_METHOD=motion,SILVEX_SMOOTH_LIGHT=1 01- 000 111 1 1111 00 1
 SILVEX_FG_METHOD=metalfx,SILVEX_SMOOTH_GLASS=1 00- 000 000 5 1111 00 1
 SILVEX_SCREEN_BLUR=0,SILVEX_DARK_CORNERS=0,SILVEX_HEAT_HAZE=0,SILVEX_PLANTS=1,SILVEX_LIGHTING=1 112 000 000 1 0000 12 1
 LOOK
-for bad in SILVEX_MODS=/no/such/folder SILVEX_MODS=mods WINMAC_FG_TARGET=33 SILVEX_SCALING=nearest SILVEX_FSR4=2 SILVEX_RAYS=2 SILVEX_RAYS=on SILVEX_MOTION_BLUR=2 SILVEX_AIM_SHADE=x SILVEX_FG_METHOD=x SILVEX_STEADY_EDGES=2 SILVEX_HEAT_HAZE=on SILVEX_PLANTS=2 SILVEX_LIGHTING=9; do
+for bad in WINMAC_FG_AHEAD=2 SILVEX_METAL_HUD=2 SILVEX_MODS=/no/such/folder SILVEX_MODS=mods WINMAC_FG_TARGET=33 SILVEX_SCALING=nearest SILVEX_FSR4=2 SILVEX_RAYS=2 SILVEX_RAYS=on SILVEX_MOTION_BLUR=2 SILVEX_AIM_SHADE=x SILVEX_FG_METHOD=x SILVEX_STEADY_EDGES=2 SILVEX_HEAT_HAZE=on SILVEX_PLANTS=2 SILVEX_LIGHTING=9; do
   if env "$bad" WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo "$bad accepted" >&2; exit 1; fi
 done
 [[ $(tr ',' '\n' < "$TEST_REPORT.water" | wc -l) -eq 9 ]]

@@ -30,6 +30,8 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 - **Three sets for a MacBook Air M5.** Steady 40 for an even 40 on screen, Performance for the most real frames, Quality for a finer picture. One click each.
 - **Mods.** Drop a download on the Mods page and switch it on. Your game's files are never changed.
 - **Play on a handheld, phone or TV.** Controllers that arrive through Steam Link now reach the game.
+- **Saves you can send.** One `.silvex` file holds your progress. A friend opens it in Silvex and plays on from there.
+- **Quick response** with made frames on. A real frame is shown the moment it is done, and the next pictures are predicted.
 - **Updates from the app**, when you click. Silvex never looks by itself.
 - **Hardware ray tracing**, if you want it. Real shade and reflected light on M3 and newer. Off by default.
 - **Share your graphics with a short code.** Copy six characters, enter them on another Mac, and it gets the same graphics.
@@ -95,6 +97,7 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
+- **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with Steady 40. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
 - **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
 
 Also on that page:
@@ -137,7 +140,7 @@ On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earl
 
 It is not a steady 60. The game's own work on the CPU is the main limit outdoors. The game uses about 11 GB of memory, so close other large apps on a 16 GB Mac.
 
-Generated frames make motion smoother. They do not make controls faster: those follow the rendered frames, about one frame later. The 40 in Native 40 is a target, and this Mac did not reach it in version 1.0.
+Generated frames make motion smoother. They do not make controls faster: those follow the rendered frames. Without **Quick response** they come about one more frame later. The 40 in Native 40 is a target, and this Mac did not reach it in version 1.0.
 
 [How it works, Terminal options and how to measure](docs/performance.md)
 
@@ -161,6 +164,8 @@ Pair a DualSense, DualShock or Xbox controller in macOS, or use the keyboard and
 > If W walks when you want to drive, let go of it and tap **G**. In a boat, tap **H** and hold **W**.
 
 **Controls → Remap Buttons and Keys** changes them.
+
+**Graphics → Show frame rate** offers Silvex's own counter or **Metal HUD**, Apple's figures for every frame shown, with graphics time, memory and a chart.
 
 **Full screen** uses macOS's own, and the game runs as an app of its own, called Silvex Game. macOS decides whether to turn on Game Mode for it. That part has not been confirmed yet.
 
@@ -200,6 +205,18 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 - Finished shaders are kept in `~/Library/Application Support/Silvex/MetalCache`, so later starts are faster. **Back Up** copies them and checks the copy.
 
 ## Saves and your files
+
+<p align="center"><img src="docs/saves-page.png" width="480" alt="The Saves page with three save files"></p>
+
+**Saves** shows when the game last saved, and keeps copies as `.silvex` files:
+
+- **Send to a Friend…** writes your progress to one file. Your friend double-clicks it, or drops it on the Saves page, and says yes.
+- Before another save takes the place of yours, Silvex keeps a copy of yours. **Play with This** brings it back.
+- After each game Silvex keeps a copy by itself, the newest five.
+- A file that was damaged or changed on its way is refused, and nothing is touched.
+- Only Silvex opens these files. They are sealed, but Silvex is open source, so do not think of that as a lock. They hold the game's saves and nothing about you or your Mac.
+- You and your friend need the same version of the game.
+
 
 - You do not need any saves to play. The game makes its first one as you play.
 - **Setup → Saves → Back Up** copies your saves to a new dated folder. Silvex can also do it before each game. Quit the game before you back up.

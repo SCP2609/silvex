@@ -7301,3 +7301,523 @@ L’installation s’est arrêtée avec le code {1}, sans raison donnée. Copiez
 設定がコード {1} で停止し、理由は示されませんでした。詳細をコピーして Silvex グループに送ってください。
 설정이 코드 {1}(으)로 중지되었고 이유가 없습니다. 세부 정보를 복사해 Silvex 그룹에 보내 주세요.
 La configuración se detuvo con el código {1} sin dar ningún motivo. Copia los detalles y envíalos al grupo de Silvex.
+
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+Metal HUD
+
+Nothing is drawn over the game
+游戏画面上不显示任何内容
+Поверх игры ничего не рисуется
+لا يُعرض شيء فوق اللعبة
+Rien n’est affiché par-dessus le jeu
+गेम के ऊपर कुछ नहीं दिखता
+ゲームの上には何も表示しません
+게임 위에 아무것도 표시하지 않습니다
+No se muestra nada sobre el juego
+
+Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart
+Apple 自带的数据：每个显示的帧（含生成帧）、图形时间、内存和图表
+Данные самой Apple: все показанные кадры, включая созданные, время графики, память и график
+أرقام Apple نفسها: كل إطار معروض ومنها المُنشأة، وزمن الرسومات، والذاكرة، ومخطط
+Les chiffres d’Apple : chaque image affichée, y compris les créées, temps graphique, mémoire et un graphique
+Apple के अपने आँकड़े: हर दिखाया गया फ़्रेम, बनाए हुए भी, ग्राफ़िक्स समय, मेमोरी और एक चार्ट
+Apple 純正の数値：生成分も含む全表示フレーム、グラフィック時間、メモリ、グラフ
+Apple 자체 수치: 생성 프레임을 포함한 모든 표시 프레임, 그래픽 시간, 메모리, 차트
+Las cifras de Apple: cada fotograma mostrado, también los creados, tiempo de gráficos, memoria y un gráfico
+
+Keep your progress, send it to a friend, or play on from theirs.
+保存您的进度，发送给朋友，或接着朋友的进度玩。
+Сохраните прогресс, отправьте его другу или продолжите с его места.
+احتفظ بتقدمك، أو أرسله إلى صديق، أو أكمل من تقدمه.
+Gardez votre progression, envoyez-la à un ami ou reprenez la sienne.
+अपनी प्रगति रखें, दोस्त को भेजें, या उसकी प्रगति से आगे खेलें।
+進行状況を残し、友だちに送り、友だちの続きから遊べます。
+진행 상황을 보관하고, 친구에게 보내고, 친구의 진행에서 이어서 하세요.
+Guarda tu progreso, envíalo a un amigo o sigue desde el suyo.
+
+Add a Save…
+添加存档…
+Добавить сохранение…
+إضافة ملف حفظ…
+Ajouter une sauvegarde…
+सेव जोड़ें…
+セーブを追加…
+저장 파일 추가…
+Añadir una partida…
+
+Add a Save
+添加存档
+Добавить сохранение
+إضافة ملف حفظ
+Ajouter une sauvegarde
+सेव जोड़ें
+セーブを追加
+저장 파일 추가
+Añadir una partida
+
+In the game now
+当前游戏中
+Сейчас в игре
+في اللعبة الآن
+Dans le jeu maintenant
+अभी गेम में
+現在のゲーム
+현재 게임
+En el juego ahora
+
+Your progress
+您的进度
+Ваш прогресс
+تقدمك
+Votre progression
+आपकी प्रगति
+あなたの進行状況
+내 진행 상황
+Tu progreso
+
+Last saved by the game {1}. {2} saves, {3}
+游戏上次存档：{1}。{2} 个存档，{3}
+Игра сохранила {1}. Сохранений: {2}, {3}
+آخر حفظ من اللعبة {1}. {2} ملفات حفظ، {3}
+Dernière sauvegarde du jeu {1}. {2} sauvegardes, {3}
+गेम ने पिछली बार {1} सेव किया। {2} सेव, {3}
+ゲームの最終セーブ：{1}。{2} 件、{3}
+게임이 마지막으로 저장: {1}. 저장 {2}개, {3}
+Último guardado del juego: {1}. {2} partidas, {3}
+
+Looking…
+正在查找…
+Поиск…
+جارٍ البحث…
+Recherche…
+खोज रहा है…
+確認中…
+찾는 중…
+Buscando…
+
+Keep a Copy…
+保留副本…
+Сохранить копию…
+الاحتفاظ بنسخة…
+Garder une copie…
+कॉपी रखें…
+コピーを残す…
+사본 보관…
+Guardar una copia…
+
+Keep a copy
+保留副本
+Сохранить копию
+الاحتفاظ بنسخة
+Garder une copie
+कॉपी रखें
+コピーを残す
+사본 보관
+Guardar una copia
+
+Keep
+保留
+Сохранить
+احتفاظ
+Garder
+रखें
+残す
+보관
+Guardar
+
+Give it a name, so that you find it again.
+给它起个名字，方便以后找到。
+Дайте ей имя, чтобы потом найти.
+امنحها اسمًا لتجدها لاحقًا.
+Donnez-lui un nom pour la retrouver.
+इसे नाम दें, ताकि बाद में मिल सके।
+あとで見つけられるよう名前を付けてください。
+나중에 찾을 수 있도록 이름을 지정하세요.
+Ponle un nombre para encontrarla después.
+
+Send to a Friend…
+发送给朋友…
+Отправить другу…
+إرسال إلى صديق…
+Envoyer à un ami…
+दोस्त को भेजें…
+友だちに送る…
+친구에게 보내기…
+Enviar a un amigo…
+
+Send to a Friend
+发送给朋友
+Отправить другу
+إرسال إلى صديق
+Envoyer à un ami
+दोस्त को भेजें
+友だちに送る
+친구에게 보내기
+Enviar a un amigo
+
+Send…
+发送…
+Отправить…
+إرسال…
+Envoyer…
+भेजें…
+送る…
+보내기…
+Enviar…
+
+Your friend opens this file in Silvex and plays on from here.
+您的朋友在 Silvex 中打开此文件，即可从这里继续玩。
+Друг откроет этот файл в Silvex и продолжит с этого места.
+يفتح صديقك هذا الملف في Silvex ويكمل من هنا.
+Votre ami ouvre ce fichier dans Silvex et reprend ici.
+आपका दोस्त यह फ़ाइल Silvex में खोलकर यहीं से आगे खेलता है।
+友だちはこのファイルを Silvex で開き、ここから続けられます。
+친구가 Silvex에서 이 파일을 열고 여기서부터 이어서 합니다.
+Tu amigo abre este archivo en Silvex y sigue desde aquí.
+
+Your save files
+您的存档文件
+Ваши файлы сохранений
+ملفات الحفظ لديك
+Vos fichiers de sauvegarde
+आपकी सेव फ़ाइलें
+セーブファイル
+내 저장 파일
+Tus archivos de partida
+
+Play with This
+使用此存档
+Играть с этим
+العب بهذا
+Jouer avec
+इससे खेलें
+これで遊ぶ
+이걸로 플레이
+Jugar con esta
+
+Play with {a}?
+使用 {a} 玩？
+Играть с {a}?
+هل تلعب بـ {a}؟
+Jouer avec {a} ?
+{a} से खेलें?
+{a} で遊びますか？
+{a}(으)로 플레이할까요?
+¿Jugar con {a}?
+
+this copy
+此副本
+этой копией
+هذه النسخة
+cette copie
+इस कॉपी
+このコピー
+이 사본
+esta copia
+
+It takes the place of the saves in the game now. Silvex keeps a copy of those first, so you can switch back.
+它会取代当前游戏中的存档。Silvex 会先保留一份副本，您可以随时换回。
+Она заменит текущие сохранения игры. Сначала Silvex сделает их копию, чтобы можно было вернуться.
+سيحل محل ملفات الحفظ الحالية في اللعبة. يحتفظ Silvex بنسخة منها أولًا لتتمكن من العودة.
+Elle remplace les sauvegardes actuelles du jeu. Silvex en garde d’abord une copie pour pouvoir revenir en arrière.
+यह गेम के मौजूदा सेव की जगह लेगा। Silvex पहले उनकी कॉपी रखता है, ताकि आप वापस जा सकें।
+現在のゲームのセーブと入れ替わります。先にコピーを残すので、元に戻せます。
+현재 게임의 저장을 대신합니다. Silvex가 먼저 사본을 보관하므로 되돌릴 수 있습니다.
+Sustituye las partidas actuales del juego. Silvex guarda antes una copia para que puedas volver.
+
+Your copy
+您的副本
+Ваша копия
+نسختك
+Votre copie
+आपकी कॉपी
+自分のコピー
+내 사본
+Tu copia
+
+Made by itself after a game
+游戏后自动创建
+Создана сама после игры
+أُنشئت تلقائيًا بعد لعبة
+Créée automatiquement après une partie
+गेम के बाद अपने आप बनी
+ゲーム後に自動作成
+게임 후 자동 생성
+Creada automáticamente tras una partida
+
+Your saves before you switched
+切换前您的存档
+Ваши сохранения до замены
+ملفات حفظك قبل التبديل
+Vos sauvegardes avant l’échange
+बदलने से पहले के आपके सेव
+切り替え前のセーブ
+전환하기 전의 내 저장
+Tus partidas antes del cambio
+
+Added
+已添加
+Добавлено
+مُضاف
+Ajoutée
+जोड़ा गया
+追加済み
+추가됨
+Añadida
+
+Last played {1}
+上次玩：{1}
+Последняя игра: {1}
+آخر لعب {1}
+Dernière partie {1}
+पिछली बार खेला {1}
+最後のプレイ：{1}
+마지막 플레이: {1}
+Última partida: {1}
+
+{1} saves
+{1} 个存档
+Сохранений: {1}
+{1} ملفات حفظ
+{1} sauvegardes
+{1} सेव
+セーブ {1} 件
+저장 {1}개
+{1} partidas
+
+Drop a .silvex file here
+将 .silvex 文件拖到这里
+Перетащите сюда файл .silvex
+أفلت ملف ‎.silvex هنا
+Déposez un fichier .silvex ici
+.silvex फ़ाइल यहाँ छोड़ें
+.silvex ファイルをここにドロップ
+여기에 .silvex 파일을 놓으세요
+Suelta aquí un archivo .silvex
+
+Silvex also keeps a copy by itself after each game, the newest {1}.
+Silvex 还会在每次游戏后自动保留副本，最多保留最新 {1} 份。
+Silvex также сам делает копию после каждой игры и хранит последние {1}.
+يحتفظ Silvex أيضًا بنسخة تلقائيًا بعد كل لعبة، أحدث {1}.
+Silvex garde aussi une copie après chaque partie, les {1} plus récentes.
+Silvex हर गेम के बाद अपने आप भी कॉपी रखता है, सबसे नई {1}।
+ゲームのたびに自動でコピーも残します（最新 {1} 件）。
+Silvex는 게임 후 자동으로 사본도 보관합니다(최신 {1}개).
+Silvex también guarda una copia tras cada partida, las {1} más recientes.
+
+Good to know
+须知
+Полезно знать
+من المفيد معرفته
+Bon à savoir
+जानने योग्य
+知っておきたいこと
+알아 두세요
+Conviene saber
+
+A .silvex file opens in Silvex only. It holds the saves of the game, and nothing about you, your Mac or the game's own files.
+.silvex 文件只能在 Silvex 中打开。它包含游戏存档，不含您、您的 Mac 或游戏自身文件的任何信息。
+Файл .silvex открывается только в Silvex. В нём сохранения игры и ничего о вас, вашем Mac или файлах самой игры.
+يُفتح ملف ‎.silvex في Silvex فقط. يحتوي على ملفات حفظ اللعبة، ولا شيء عنك أو عن جهاز Mac أو ملفات اللعبة نفسها.
+Un fichier .silvex ne s’ouvre que dans Silvex. Il contient les sauvegardes du jeu, et rien sur vous, votre Mac ou les fichiers du jeu.
+.silvex फ़ाइल केवल Silvex में खुलती है। इसमें गेम के सेव हैं, आपके, आपके Mac या गेम की फ़ाइलों के बारे में कुछ नहीं।
+.silvex ファイルは Silvex でのみ開けます。中身はゲームのセーブだけで、あなたや Mac、ゲーム本体の情報は含みません。
+.silvex 파일은 Silvex에서만 열립니다. 게임 저장만 들어 있고, 사용자나 Mac, 게임 파일에 대한 정보는 없습니다.
+Un archivo .silvex solo se abre en Silvex. Contiene las partidas del juego y nada sobre ti, tu Mac o los archivos del juego.
+
+Before you play with another save, Silvex keeps a copy of yours. Both of you need the same version of the game.
+在您使用其他存档之前，Silvex 会保留您的副本。双方需要相同版本的游戏。
+Перед игрой с чужим сохранением Silvex делает копию вашего. У обоих должна быть одна версия игры.
+قبل أن تلعب بملف حفظ آخر، يحتفظ Silvex بنسخة من ملفك. يحتاج كلاكما إلى الإصدار نفسه من اللعبة.
+Avant de jouer avec une autre sauvegarde, Silvex garde une copie de la vôtre. Il faut la même version du jeu des deux côtés.
+दूसरे सेव से खेलने से पहले Silvex आपके सेव की कॉपी रखता है। दोनों के पास गेम का एक ही संस्करण होना चाहिए।
+別のセーブで遊ぶ前に、Silvex が自分のセーブのコピーを残します。両方のゲームのバージョンが同じである必要があります。
+다른 저장으로 플레이하기 전에 Silvex가 내 저장의 사본을 보관합니다. 두 사람의 게임 버전이 같아야 합니다.
+Antes de jugar con otra partida, Silvex guarda una copia de la tuya. Ambos necesitan la misma versión del juego.
+
+Save files need the engine that comes with Silvex. Install it in Setup.
+存档文件需要 Silvex 自带的引擎。请在“设置”中安装。
+Файлам сохранений нужен движок из комплекта Silvex. Установите его в разделе «Настройка».
+تحتاج ملفات الحفظ إلى المحرك المرفق مع Silvex. ثبّته من الإعداد.
+Les fichiers de sauvegarde ont besoin du moteur fourni avec Silvex. Installez-le dans Configuration.
+सेव फ़ाइलों को Silvex के साथ आने वाला इंजन चाहिए। इसे सेटअप में इंस्टॉल करें।
+セーブファイルには Silvex 付属のエンジンが必要です。設定でインストールしてください。
+저장 파일에는 Silvex에 포함된 엔진이 필요합니다. 설정에서 설치하세요.
+Los archivos de partida necesitan el motor que viene con Silvex. Instálalo en Configuración.
+
+The game now has this save. Load it from the game's own menu.
+游戏现在使用此存档。请从游戏自己的菜单中加载。
+Теперь это сохранение в игре. Загрузите его из меню игры.
+أصبح ملف الحفظ هذا في اللعبة الآن. حمّله من قائمة اللعبة.
+Le jeu a maintenant cette sauvegarde. Chargez-la depuis le menu du jeu.
+गेम में अब यह सेव है। इसे गेम के अपने मेन्यू से लोड करें।
+このセーブがゲームに入りました。ゲームのメニューから読み込んでください。
+이제 게임에 이 저장이 있습니다. 게임 메뉴에서 불러오세요.
+El juego ya tiene esta partida. Cárgala desde el menú del juego.
+
+The game did not save in the last session. It saves at certain points, or from its own menu.
+上次游戏期间没有存档。游戏会在特定节点或通过其菜单存档。
+В прошлый раз игра не сохранилась. Она сохраняется в определённых местах или из своего меню.
+لم تحفظ اللعبة في الجلسة الأخيرة. تحفظ عند نقاط معينة أو من قائمتها.
+Le jeu n’a pas sauvegardé lors de la dernière session. Il le fait à certains moments ou depuis son menu.
+पिछले सेशन में गेम ने सेव नहीं किया। यह कुछ खास जगहों पर या अपने मेन्यू से सेव करता है।
+前回のセッションではセーブされませんでした。特定の地点か、ゲームのメニューからセーブされます。
+지난 세션에서 게임이 저장하지 않았습니다. 특정 지점이나 게임 메뉴에서 저장됩니다.
+El juego no guardó en la última sesión. Guarda en ciertos puntos o desde su menú.
+
+Ready to send: {a}
+可以发送：{a}
+Готово к отправке: {a}
+جاهز للإرسال: {a}
+Prêt à envoyer : {a}
+भेजने के लिए तैयार: {a}
+送信できます：{a}
+보낼 준비 완료: {a}
+Listo para enviar: {a}
+
+Kept as {a}.
+已保留为 {a}。
+Сохранено как {a}.
+حُفظ باسم {a}.
+Gardée sous le nom {a}.
+{a} नाम से रखा गया।
+{a} として残しました。
+{a}(으)로 보관했습니다.
+Guardada como {a}.
+
+Remove this save file?
+移除此存档文件？
+Удалить этот файл сохранения?
+هل تريد إزالة ملف الحفظ هذا؟
+Retirer ce fichier de sauvegarde ?
+यह सेव फ़ाइल हटाएँ?
+このセーブファイルを削除しますか？
+이 저장 파일을 제거할까요?
+¿Quitar este archivo de partida?
+
+It goes to the Trash. The saves in the game stay.
+它会移到废纸篓。游戏中的存档不受影响。
+Он отправится в Корзину. Сохранения в игре останутся.
+سينتقل إلى سلة المهملات. تبقى ملفات الحفظ في اللعبة.
+Il va à la corbeille. Les sauvegardes du jeu restent.
+यह ट्रैश में जाएगी। गेम के सेव बने रहेंगे।
+ゴミ箱に移動します。ゲーム内のセーブは残ります。
+휴지통으로 이동합니다. 게임의 저장은 그대로 유지됩니다.
+Va a la Papelera. Las partidas del juego se conservan.
+
+Checking the save file…
+正在检查存档文件…
+Проверка файла сохранения…
+جارٍ فحص ملف الحفظ…
+Vérification du fichier…
+सेव फ़ाइल जाँची जा रही है…
+セーブファイルを確認中…
+저장 파일 확인 중…
+Comprobando el archivo…
+
+Switching saves…
+正在切换存档…
+Замена сохранений…
+جارٍ تبديل ملفات الحفظ…
+Échange des sauvegardes…
+सेव बदले जा रहे हैं…
+セーブを切り替え中…
+저장 전환 중…
+Cambiando partidas…
+
+Writing the save file…
+正在写入存档文件…
+Запись файла сохранения…
+جارٍ كتابة ملف الحفظ…
+Écriture du fichier…
+सेव फ़ाइल लिखी जा रही है…
+セーブファイルを書き込み中…
+저장 파일 쓰는 중…
+Escribiendo el archivo…
+
+Copying your saves…
+正在复制您的存档…
+Копирование сохранений…
+جارٍ نسخ ملفات الحفظ…
+Copie de vos sauvegardes…
+आपके सेव कॉपी हो रहे हैं…
+セーブをコピー中…
+저장 복사 중…
+Copiando tus partidas…
+
+Finish your game first. Then open the save file again.
+请先结束游戏，然后再次打开存档文件。
+Сначала закончите игру, затем снова откройте файл сохранения.
+أنهِ لعبتك أولًا، ثم افتح ملف الحفظ مجددًا.
+Terminez d’abord votre partie, puis rouvrez le fichier.
+पहले अपना गेम ख़त्म करें, फिर सेव फ़ाइल दोबारा खोलें।
+先にゲームを終了してから、もう一度セーブファイルを開いてください。
+먼저 게임을 끝낸 다음 저장 파일을 다시 여세요.
+Termina primero tu partida y vuelve a abrir el archivo.
+
+This save file is damaged or was changed. Ask for it to be sent again. Nothing was changed.
+此存档文件已损坏或被修改。请让对方重新发送。未作任何更改。
+Файл сохранения повреждён или изменён. Попросите прислать его снова. Ничего не изменилось.
+ملف الحفظ هذا تالف أو جرى تغييره. اطلب إرساله مجددًا. لم يتغير شيء.
+Ce fichier est endommagé ou a été modifié. Demandez qu’on vous le renvoie. Rien n’a changé.
+यह सेव फ़ाइल ख़राब है या बदली गई है। इसे फिर भेजने को कहें। कुछ नहीं बदला।
+このセーブファイルは壊れているか変更されています。もう一度送ってもらってください。何も変更されていません。
+이 저장 파일은 손상되었거나 변경되었습니다. 다시 보내 달라고 하세요. 바뀐 것은 없습니다.
+Este archivo está dañado o fue modificado. Pide que te lo envíen de nuevo. No cambió nada.
+
+This is not a Silvex save file. Silvex opens files that end in .silvex.
+这不是 Silvex 存档文件。Silvex 打开以 .silvex 结尾的文件。
+Это не файл сохранения Silvex. Silvex открывает файлы с окончанием .silvex.
+هذا ليس ملف حفظ Silvex. يفتح Silvex الملفات المنتهية بـ ‎.silvex.
+Ce n’est pas une sauvegarde Silvex. Silvex ouvre les fichiers qui finissent par .silvex.
+यह Silvex सेव फ़ाइल नहीं है। Silvex .silvex वाली फ़ाइलें खोलता है।
+Silvex のセーブファイルではありません。Silvex は .silvex で終わるファイルを開きます。
+Silvex 저장 파일이 아닙니다. Silvex는 .silvex로 끝나는 파일을 엽니다.
+No es una partida de Silvex. Silvex abre archivos que terminan en .silvex.
+
+This save file is from a newer Silvex. Update Silvex first.
+此存档文件来自更新版本的 Silvex。请先更新 Silvex。
+Этот файл из более новой версии Silvex. Сначала обновите Silvex.
+ملف الحفظ هذا من إصدار أحدث من Silvex. حدّث Silvex أولًا.
+Ce fichier vient d’une version plus récente de Silvex. Mettez d’abord Silvex à jour.
+यह सेव फ़ाइल नए Silvex की है। पहले Silvex अपडेट करें।
+このセーブファイルは新しい Silvex のものです。先に Silvex を更新してください。
+이 저장 파일은 더 새로운 Silvex에서 만든 것입니다. 먼저 Silvex를 업데이트하세요.
+Este archivo es de un Silvex más nuevo. Actualiza Silvex primero.
+
+Quick response
+快速响应
+Быстрый отклик
+استجابة سريعة
+Réponse rapide
+तेज़ प्रतिक्रिया
+素早い反応
+빠른 반응
+Respuesta rápida
+
+Each real frame is shown at once, and the next pictures are predicted
+每个真实帧立即显示，之后的画面由预测生成
+Каждый настоящий кадр показывается сразу, следующие картинки предсказываются
+يُعرض كل إطار حقيقي فورًا، وتُتوقع الصور التالية
+Chaque image réelle s’affiche aussitôt, les suivantes sont prédites
+हर असली फ़्रेम तुरंत दिखता है, और अगले चित्रों का अनुमान लगाया जाता है
+実際のフレームをすぐに表示し、次の画像は予測で作ります
+실제 프레임을 바로 표시하고 다음 그림은 예측합니다
+Cada fotograma real se muestra al instante y los siguientes se predicen
+
+Made frames sit between two real ones. Cleaner edges, but the controls lag by most of a frame
+生成帧位于两个真实帧之间。边缘更干净，但操控会延迟近一帧
+Созданные кадры стоят между двумя настоящими. Края чище, но управление отстаёт почти на кадр
+تقع الإطارات المُنشأة بين إطارين حقيقيين. حواف أنظف، لكن التحكم يتأخر معظم إطار
+Les images créées sont entre deux réelles. Bords plus nets, mais les commandes ont presque une image de retard
+बनाए गए फ़्रेम दो असली फ़्रेमों के बीच होते हैं। किनारे साफ़, पर कंट्रोल लगभग एक फ़्रेम पीछे रहते हैं
+生成フレームは実際の 2 フレームの間に入ります。輪郭はきれいですが、操作がほぼ 1 フレーム遅れます
+생성 프레임이 실제 두 프레임 사이에 들어갑니다. 가장자리는 깔끔하지만 조작이 거의 한 프레임 늦습니다
+Los fotogramas creados van entre dos reales. Bordes más limpios, pero los controles se retrasan casi un fotograma

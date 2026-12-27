@@ -30,7 +30,7 @@ struct SharedSetup: Equatable {
         if let method = graphics.method { parts.append("M\(FrameMethod.allCases.firstIndex(of:method)!)") }
         // Four switches and the scaling in one number, each 0 for not chosen: the letters run out.
         let more = Self.later.reversed().reduce(graphics.scaling.map { Scaling.allCases.firstIndex(of:$0)! + 1 } ?? 0) { $0*3 + (graphics[keyPath:$1].map { $0 ? 2 : 1 } ?? 0) }
-            + 324 * (graphics.steadyForty.map { $0 ? 2 : 1 } ?? 0)
+            + 324 * (graphics.steadyForty.map { $0 ? 2 : 1 } ?? 0) + 972 * (graphics.quickResponse.map { $0 ? 2 : 1 } ?? 0)
         if more > 0 { parts.append("D\(more)") }
         if let steadiness { parts.append("N\(Steadiness.allCases.firstIndex(of:steadiness)!)") }
         let text = parts.joined(separator:"-")
@@ -63,7 +63,8 @@ struct SharedSetup: Equatable {
         if let rate = take("R") { guard Graphics.rates.contains(rate) else { throw newer }; graphics.presentHz = rate }
         if let method = take("M") { guard FrameMethod.allCases.indices.contains(method) else { throw newer }; graphics.method = FrameMethod.allCases[method] }
         if var more = take("D") {
-            guard (1...971).contains(more) else { throw newer }
+            guard (1...2915).contains(more) else { throw newer }
+            graphics.quickResponse = [nil,false,true][more / 972]; more %= 972
             graphics.steadyForty = [nil,false,true][more / 324]; more %= 324
             for path in later { graphics[keyPath:path] = [nil,false,true][more % 3]; more /= 3 }
             graphics.scaling = more > 0 ? Scaling.allCases[more-1] : nil
@@ -154,6 +155,10 @@ extension SharedSetup {
                     guard let on = g.steadyForty else { return nil }
                     out.put(30,5); out.put(on ? 1 : 0,1)
                 }
+                if g.quickResponse != from.quickResponse {
+                    guard let on = g.quickResponse else { return nil }
+                    out.put(31,5); out.put(on ? 1 : 0,1)
+                }
                 if let mode = setup.steadiness { out.put(11,5); out.put(Steadiness.allCases.firstIndex(of:mode)!,2) }
                 for (i,path) in shortSwitches.enumerated() where g[keyPath:path] != from[keyPath:path] {
                     guard let value = g[keyPath:path] else { return nil }
@@ -197,6 +202,7 @@ extension SharedSetup {
             else if id == 11 { guard let i = bits.take(2), i < Steadiness.allCases.count else { return nil }; found.steadiness = Steadiness.allCases[i] }
             else if id == 29 { guard let i = bits.take(2), i < Scaling.allCases.count else { return nil }; found.graphics.scaling = Scaling.allCases[i] }
             else if id == 30 { guard let on = bits.take(1) else { return nil }; found.graphics.steadyForty = on == 1 }
+            else if id == 31 { guard let on = bits.take(1) else { return nil }; found.graphics.quickResponse = on == 1 }
             else if shortSwitches.indices.contains(id - 12) { guard let on = bits.take(1) else { return nil }; found.graphics[keyPath:shortSwitches[id-12]] = on == 1 }
             else { return nil }
         }

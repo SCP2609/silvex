@@ -153,6 +153,10 @@ struct GraphicsPanel: View {
                 .disabled(!config.base.temporal || !Graphics.modern)
         }
         if store.modernEngine && Graphics.modern && config.frames == 4 {
+            Row(title:"Quick response",detail:config.isQuick ? "Each real frame is shown at once, and the next pictures are predicted" : "Made frames sit between two real ones. Cleaner edges, but the controls lag by most of a frame",
+                reset:undo(config.quickResponse != nil) { $0.quickResponse = nil }) {
+                Toggle(tr("Quick response"),isOn:Binding(get:{config.isQuick},set:{ on in store.library.graphics.quickResponse = on == config.holdsForty ? nil : on })).toggleStyle(.switch).disabled(!config.fills)
+            }
             option("Fill the screen","Makes a frame for every refresh. Off shows fewer frames and responds a little quicker",\.fillScreen)
         }
         if store.modernEngine {
@@ -180,7 +184,9 @@ struct GraphicsPanel: View {
             if store.game?.supportsTuning != false {
                 Row(title:"Full screen") { Toggle(tr("Full screen"),isOn:Binding(get:{store.library.options.fullscreen == true},set:{store.library.options.fullscreen=$0})).toggleStyle(.switch) }
             }
-            Row(title:"Show frame rate",detail:store.modernEngine ? "Frames on screen, CPU and GPU, in the corner of the game" : nil) { Toggle(tr("Show frame rate"),isOn:$store.library.options.hud).toggleStyle(.switch) }
+            Row(title:"Show frame rate",detail:store.library.options.counter.detail) {
+                GlassPicker($store.library.options.counter,Counter.allCases.map { ($0,$0.name) })
+            }
             Row(title:"Ask about open apps",detail:"Before you play, offers to quit apps that use a lot of memory") {
                 Toggle(tr("Ask about open apps"),isOn:Binding(get:{store.library.options.appWarning != false},set:{store.library.options.appWarning = $0 ? nil : false})).toggleStyle(.switch)
             }
