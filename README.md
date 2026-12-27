@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-<a href="https://buymeacoffee.com/zidhuxd"><img src="docs/button-coffee.png" width="143" alt="Buy me a coffee"></a>
+<a href="https://buymeacoffee.com/zidhuxd"><img src="docs/buy-me-a-coffee.svg" width="143" alt="Buy me a coffee"></a>
 <a href="https://t.me/+HoHORj9xV2QzY2E9"><img src="docs/get-help.svg" width="150" alt="Get help on Telegram"></a>
 </p>
 
