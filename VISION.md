@@ -7,7 +7,7 @@ Silvex wants to be a simple way to play a game you own on an Apple Silicon Mac. 
 - **Easy to use.** Install the engine, add your game, press Play. No Terminal needed on a recent Mac.
 - **Smooth on a normal Mac.** Not only on the most expensive one. A MacBook Air has no fan, so heat matters as much as speed.
 - **Open source.** Silvex now uses its own engine. It is built on earlier open source projects, which [NOTICE](NOTICE) credits. The code is free to read, change and share under GPL-3.0.
-- **Private.** No account, no analytics, no ads in the app.
+- **Private.** No account and no analytics.
 - **Honest.** We say what we measured, and we say what we did not test.
 
 ## What we will not do
