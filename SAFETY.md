@@ -2,9 +2,26 @@
 
 Some antivirus scanners show a warning for the Silvex disk image. We looked into it, and we believe it is a false alarm. This page explains what sets it off, what we checked, and what we could not confirm.
 
-Checked on 25 December 2026, for Silvex 2.0. Version 2.0.1 has the same Engine, so expect similar warnings. We have not scanned version 2.4.0 yet. It has a newer Engine, so the numbers can differ.
+## Version 2.4.0
 
-## What VirusTotal shows
+Scanned on 28 December 2026: **4 of 60 scanners show a warning** for `Silvex.dmg`. [See the current result](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66).
+
+| Scanner | What it says |
+| --- | --- |
+| Avast | Win64:MalwareX-gen [Misc] |
+| AVG | Win64:MalwareX-gen [Misc] |
+| Avira | TR/W64.Agent |
+| WithSecure | Trojan.TR/W64.Agent |
+
+These are broad names, not a specific known virus. "Win64" and "W64" point to Windows code, and the Engine is full of it. We think these are false alarms, but we have not proved it: we do not know which file sets them off, and the file checks further down were done for version 2.0, not repeated for 2.4.0.
+
+A low number is not proof that a file is safe, and a warning is not proof that it is harmful.
+
+## Version 2.0
+
+Checked on 25 December 2026. Version 2.0.1 has the same Engine, so expect similar warnings.
+
+### What VirusTotal showed
 
 | File | Result |
 | --- | --- |
@@ -14,7 +31,7 @@ Checked on 25 December 2026, for Silvex 2.0. Version 2.0.1 has the same Engine, 
 
 The results can change as scanners update. [See the current result for the 2.0 disk image](https://www.virustotal.com/gui/file/86471e82969f0267d58098b07873169937e3dc80fb2d150d5ceb5888c47e1aab).
 
-## Why it probably happens
+### Why it probably happens
 
 - **It carries Windows files.** Silvex runs a Windows game on a Mac, so the Engine holds more than 750 Windows files, nearly all of them from Wine. That is unusual inside a Mac app.
 - **The game loader works like a loader.** It puts the game's code into memory and starts programs. Some malware does this too, so scanners are wary of it.
@@ -22,7 +39,7 @@ The results can change as scanners update. [See the current result for the 2.0 d
 
 Most of the warnings use broad names, such as "MalwareX-gen", not the name of a specific known virus. One scanner says "Reverseshell", so we looked for that directly.
 
-## What we checked
+### What we checked in 2.0
 
 - The disk image on GitHub is exactly the one we built.
 - All 755 Windows files from Wine match our own Wine build, apart from build dates and a hidden user name.
@@ -30,7 +47,7 @@ Most of the warnings use broad names, such as "MalwareX-gen", not the name of a 
 - We found nothing in the game loader's source that lets anyone connect to your Mac or that sends your data out. It blocks the game from reaching the internet. That block does not cover mods you add.
 - The four web domains VirusTotal listed for the disk image had no warnings.
 
-## What we could not confirm
+### What we could not confirm
 
 - VirusTotal does not say which file inside the Engine sets off the warnings.
 - We read the game loader's source, but we have not rebuilt it to compare with the one in the disk image.
@@ -42,6 +59,12 @@ Download Silvex only from the [releases page](https://github.com/zidhuship/silve
 
 ```bash
 shasum -a 256 ~/Downloads/Silvex.dmg
+```
+
+For Silvex 2.4.0 it should show:
+
+```
+1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66
 ```
 
 For Silvex 2.0 it should show:
