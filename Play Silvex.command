@@ -50,7 +50,7 @@ controls_next() {
   DRIVING        W gas             S brake         A D steer       Space handbrake
                  N horn            Z radio         H headlights    F exit
   PHONE, MENU    Arrows            Return accept   Backspace back  Esc pause
-  SETTINGS       Fn + F10          Fn + F6 releases the pointer
+  SETTINGS       Fn + F10          Esc or Fn + F6 shows the pointer
 
 KEYS
 }
@@ -349,6 +349,8 @@ preset_next() {
     export WINMAC_MODS_DIR="Z:${SILVEX_MODS//\//\\}"
     print 'Mods on.'
   fi
+  # Esc opens the game's menu and shows the mouse pointer. A click in the game hides it again.
+  export WINMAC_ESC_MOUSE="${WINMAC_ESC_MOUSE:-1}"
   # Keyboard and controller are one player.
   export WINMAC_ONE_PAD=1
   # Which buttons the game draws: auto follows the device used last. Without this the engine always draws keys.

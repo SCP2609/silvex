@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-15. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-16. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -28,7 +28,7 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.4
 
 ## What changed in 2.4
 
-Engine 1.3-15. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+Engine 1.3-16. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
 
@@ -36,7 +36,11 @@ Engine 1.3-15. It starts from WinMac 0.1.19, which among other things keeps one 
 
 **Text stays whole.** Made frames move the picture with the world, which tore letters and the map when they could not be taken apart from it. In the engine's own test with letters over a moving picture, 100 % of their pixels were wrong before and none now, on Metal 3 and Metal 4.
 
-**One session, measured.** Quality 1080 with 4x on the MacBook Air M5, open world, minutes 4 to 6 on engine 1.3-15: 8.8 to 9.5 rendered FPS, 48 to 52 on screen, at macOS's thermal pressure level 2. A rendered frame took about 120 ms, and the graphics chip worked for about 50 of them. So the processor and the heat are the limit there. A session on engine 1.3-14 with the same settings gave 8 to 10. Steady 40 has not been measured.
+The first version of that, in engine 1.3-15, took dark or slowly moving parts of the world for text now and then, and held them still for a moment. On a real picture moved like a camera pan, up to 160 pixels of a made frame were wrong. It now also asks whether moving with the world would explain a pixel, and none are.
+
+**One session, measured.** Quality 1080 with 4x on the MacBook Air M5, open world, minutes 4 to 6 on engine 1.3-15: 8.8 to 9.5 rendered FPS, 48 to 52 on screen, at macOS's thermal pressure level 2. A rendered frame took about 120 ms, and the graphics chip worked for about 50 of them. So the processor and the heat are the limit there. A session on engine 1.3-14 with the same settings gave 8 to 10.
+
+**Steady 40, one session.** At 864 × 480 on engine 1.3-15, minutes 4 and 5 in the open world: 8.6 and 9.9 rendered FPS, 42 and 45 on screen, at the same thermal pressure. Later a rendered frame took 88 ms, 38 of them on the graphics chip. The two sessions were not in the same places, so the difference is not proof. Two pauses of 0.5 and 0.7 seconds were in it as well. It has since moved to 960 × 544, which has not been measured.
 
 We also wrote a frame maker of our own and compared it with the engine's on a made-up scene. The engine's was better on the world, by 38.5 dB against 37.5 dB, so it stays. Ours was much better on text (25 to 36 dB against 7 to 15 dB), so that part went in.
 

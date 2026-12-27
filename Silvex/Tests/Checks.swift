@@ -1296,7 +1296,7 @@ import Foundation
         precondition(new.gpuTime == 61.5 && new.delay == 74.2 && old.gpuTime == nil && old.delay == nil && new.total == 60)
         precondition(Sample.read(line.replacingOccurrences(of:"74.2",with:"-1.0"))!.delay == nil)
         var forty = Graphics.forty
-        precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && fast.environment["WINMAC_FG_TARGET"] == nil)
+        precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && forty.render == "960 × 544" && forty.viewPercent == 30 && forty.edges && forty.sharpen == 20 && fast.environment["WINMAC_FG_TARGET"] == nil)
         forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
         // It is one of the choices on a MacBook Air M5, in place of the largest picture, and is recognised again.
         let store = Store(preview:true)

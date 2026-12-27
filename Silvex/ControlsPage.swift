@@ -17,7 +17,7 @@ struct ControlsPage: View {
         }.frame(maxWidth:.infinity)
     }
     var body: some View {
-        PageView(title:"Controls",detail:"\(store.modernEngine ? "Fn F6" : "Fn F8") frees the pointer. Fn F10 opens the in-game settings.") {
+        PageView(title:"Controls",detail:store.modernEngine ? "Esc shows the mouse, a click goes back to the game. Fn F10 opens the in-game settings." : "Fn F8 frees the pointer. Fn F10 opens the in-game settings.") {
             GlassPicker($controller,[(true,"Controller"),(false,"Keyboard and Mouse")])
         } content: {
             if controller { ControllerPanel(store:store) } else {

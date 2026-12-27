@@ -7281,3 +7281,13 @@ Le téléchargement ne correspond pas à ce qu’indique GitHub ; il a été sup
 ダウンロードが GitHub の記載と一致しないため削除しました。何も変更されていません。もう一度お試しください。
 다운로드가 GitHub에 표시된 것과 달라 삭제했습니다. 바뀐 것은 없습니다. 다시 시도하세요.
 La descarga no coincide con lo que indica GitHub, así que se eliminó. No cambió nada. Inténtalo de nuevo.
+
+Esc shows the mouse, a click goes back to the game. Fn F10 opens the in-game settings.
+按 Esc 显示鼠标，点击即可返回游戏。Fn F10 打开游戏内设置。
+Esc показывает курсор, щелчок возвращает в игру. Fn F10 открывает настройки в игре.
+يُظهر Esc المؤشر، والنقر يعيدك إلى اللعبة. Fn F10 يفتح الإعدادات داخل اللعبة.
+Échap affiche la souris, un clic ramène au jeu. Fn F10 ouvre les réglages en jeu.
+Esc से माउस दिखता है, क्लिक करने पर गेम में लौटते हैं। Fn F10 से गेम की सेटिंग्स खुलती हैं।
+Esc でマウスを表示し、クリックでゲームに戻ります。Fn F10 でゲーム内設定が開きます。
+Esc는 마우스를 보여 주고, 클릭하면 게임으로 돌아갑니다. Fn F10은 게임 안 설정을 엽니다.
+Esc muestra el ratón y un clic vuelve al juego. Fn F10 abre los ajustes dentro del juego.

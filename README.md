@@ -100,7 +100,7 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 Also on that page:
 
 - **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
-- **MacBook Air M5** has three sets. **Steady 40** aims at 40 frames a second on screen, whatever the game renders: about 3x at 13 rendered frames, 4x at 10 and 5x at 8. It makes a third fewer pictures than 60 needs, and turns on two helpers for the processor, which is what holds a warm MacBook Air back. On that Mac it is also on the Play page. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
+- **MacBook Air M5** has three sets. **Steady 40** aims at 40 frames a second on screen, whatever the game renders: about 3x at 13 rendered frames, 4x at 10 and 5x at 8. It makes a third fewer pictures than 60 needs, renders 960 × 544, and turns on two helpers for the processor, which is what holds a warm MacBook Air back. On that Mac it is also on the Play page. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
 - **Screen scaling** is the last step to your display. **Edge** is the default: in our test it came closer to a sharp picture than MetalFX and took half the graphics time.
 - **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. It steps in at the first signs of heat, before the speed is gone, and stops when a step brings nothing. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
@@ -154,7 +154,8 @@ Pair a DualSense, DualShock or Xbox controller in macOS, or use the keyboard and
 | Space, Shift | Jump, sprint | |
 | Mouse | Look, aim, fire | |
 | E, Q, Tab | RB, cover, weapon wheel | E is the horn |
-| Fn + F8, F10, F11 | Free the pointer, in-game settings, full screen | |
+| Esc | Pause, and show the mouse. A click goes back to the game | |
+| Fn + F6, F10, F11 | Free the pointer, in-game settings, full screen | |
 
 > [!TIP]
 > If W walks when you want to drive, let go of it and tap **G**. In a boat, tap **H** and hold **W**.

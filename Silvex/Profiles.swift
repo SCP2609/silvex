@@ -111,9 +111,12 @@ struct Graphics: Codable, Equatable {
         return g
     }
     /// Forty shown a second, the lightest world to have the most real frames under them, and a third fewer pictures to make
-    /// and to scale than for 60.
+    /// and to scale than for 60. Measured on a warm MacBook Air M5: 42 to 45 on screen from 9 to 11 real ones at 864 × 480, which
+    /// looked blocky in motion. Half of 1080p with softer sharpening is a small step up from there.
     static var forty: Self {
-        var g = air(fine:false)
+        var g = air(fine:true)
+        g.viewDistance = 30; g.traffic = 10; g.crowds = 10
+        g.scale = 50; g.sharpness = 20; g.darkCorners = false
         g.steadyForty = true
         return g
     }
