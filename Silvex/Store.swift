@@ -801,7 +801,7 @@ enum Session {
     private func startSteady() {
         guard persistent, !isPreview, game?.linked != true, library.options.steady != .off else { return }
         let g = library.graphics
-        let plan = SteadyPlay(mode:library.options.steady,own:.init(view:g.viewPercent,traffic:g.trafficPercent,crowds:g.crowdPercent),
+        let plan = SteadyPlay(mode:g.holdsForty && library.options.steady == .coolest ? .balanced : library.options.steady,own:.init(view:g.viewPercent,traffic:g.trafficPercent,crowds:g.crowdPercent),
                               limit:g.resolvedRate(),fills:g.fills,fanless:Hardware.fanless,scaling:g.enlarged)
         pacing = plan
         steady = plan
@@ -1158,7 +1158,7 @@ enum Session {
                         self.verified = false
                         self.status = "Check your setup"
                         self.problemLog = Report.text(error.localizedDescription,lines:(error as? Problem)?.lines ?? [],game:self.game?.path)
-                        self.problem = error.localizedDescription + (withMods ? "\n\nMods were on. Turn them off in Mods and play again, to see whether one of them is the cause." : "")
+                        self.problem = tr(error.localizedDescription) + (withMods ? "\n\n" + tr("Mods were on. Turn them off in Mods and play again, to see whether one of them is the cause.") : "")
                     }
                 }
             }

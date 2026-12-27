@@ -27,7 +27,7 @@ Most of the warnings use broad names, such as "MalwareX-gen", not the name of a 
 - The disk image on GitHub is exactly the one we built.
 - All 755 Windows files from Wine match our own Wine build, apart from build dates and a hidden user name.
 - The Wine source we built from matches its expected checksum.
-- We found nothing in the game loader's source that lets anyone connect to your Mac or that sends your data out. It blocks the game from reaching the internet.
+- We found nothing in the game loader's source that lets anyone connect to your Mac or that sends your data out. It blocks the game from reaching the internet. That block does not cover mods you add.
 - The four web domains VirusTotal listed for the disk image had no warnings.
 
 ## What we could not confirm

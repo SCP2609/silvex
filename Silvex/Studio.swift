@@ -93,9 +93,9 @@ struct GraphicsPanel: View {
     /// The sets for this kind of Mac, one click each.
     @ViewBuilder private var air:some View {
         if Graphics.easy && store.modernEngine {
-            let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true)
-            Row(title:"MacBook Air M5",detail:now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Two sets made for a Mac without a fan") {
-                GlassPicker(choices:[(false,"Performance"),(true,"Quality")],selected:Binding<Bool?>(get:{ now == fast ? false : now == fine ? true : nil },set:{ store.library.graphics = .air(fine:$0 == true) }),height:26)
+            let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true), forty = Graphics.forty
+            Row(title:"MacBook Air M5",detail:now == forty ? "Holds 40 frames a second on screen, and stays cooler than 60" : now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Three sets made for a Mac without a fan") {
+                GlassPicker(choices:[(0,"Steady 40"),(1,"Performance"),(2,"Quality")],selected:Binding<Int?>(get:{ now == forty ? 0 : now == fast ? 1 : now == fine ? 2 : nil },set:{ store.library.graphics = $0 == 0 ? .forty : .air(fine:$0 == 2) }),height:26)
             }.disabled(store.locked || !store.canTune).padding(.top,8)
         }
     }
@@ -261,7 +261,7 @@ struct Inspector: View {
     private var frames:some View {
         let rate = config.resolvedRate() ?? 30
         return VStack(alignment:.leading,spacing:9) {
-            Text(tr:config.fg ? "Up to \(rate*config.frames) FPS" : "Up to \(rate) FPS").font(.system(size:20,weight:.semibold)).monospacedDigit()
+            Text(tr:config.fg ? "Up to \(config.holdsForty ? 40 : rate*config.frames) FPS" : "Up to \(rate) FPS").font(.system(size:20,weight:.semibold)).monospacedDigit()
             HStack(spacing:4) {
                 ForEach(0..<12,id:\.self) { i in
                     let real = i % max(1,config.frames) == 0

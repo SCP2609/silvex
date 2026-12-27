@@ -1,10 +1,11 @@
 #!/usr/bin/python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Make the next engine from the last one when only the Metal bridge, scripts or source changed:
+"""Make the next engine from the last one when Wine did not change:
 repack.py <last Engine.tar.xz> <engine checkout with target/metal built> <output folder> <version>
 
-Wine, winmac.exe and everything else built stay byte for byte as they were packed before (pack.py makes those). It stops when
-the checkout changes a Rust file or a Wine patch, because their programs would then be older than their source.
+Wine and everything else built stay byte for byte as they were packed before (pack.py makes those). When a Rust file changed,
+winmac.exe and winmac have to be built again as well. It stops when a Wine patch changed, because Wine would then be older than
+its source.
 """
 import hashlib, os, re, shutil, subprocess, sys
 
@@ -33,8 +34,13 @@ run("/usr/bin/tar", "-xJf", last, "-C", stage)
 # 1. The source, exactly as committed. What needs a program that is not built here may not differ.
 tracked = [n for n in run("git", "-C", src, "ls-files", "-z").decode().split("\0") if n]
 changed = [n for n in tracked if not os.path.isfile(stage + "/" + n) or read(stage + "/" + n) != neutral(read(src + "/" + n))]
-stale = [n for n in changed if n.endswith((".rs", "Cargo.lock", "Cargo.toml")) or "/patches" in n]
+gone = [n for n in (os.path.relpath(f + "/" + x, stage) for f, _, files in os.walk(stage) for x in files)
+        if not n.startswith(("target/", "licenses/")) and n not in tracked and not n.startswith(".silvex")]
+stale = [n for n in changed + gone if n.startswith("tools/macos/patches/")]
 assert not stale, "These need a full build and pack.py: " + ", ".join(stale)
+rust = [n for n in changed if n.endswith((".rs", "Cargo.lock", "Cargo.toml", ".s", ".def")) and not n.startswith("xtask/")]
+for name in gone: os.remove(stage + "/" + name)
+print("gone:", ", ".join(gone) or "nothing")
 for name in changed:
     os.makedirs(os.path.dirname(stage + "/" + name), exist_ok=True)
     shutil.copy2(src + "/" + name, stage + "/" + name)
@@ -45,15 +51,21 @@ newest = max(os.path.getmtime(src + "/" + n) for n in tracked if n.startswith("t
 for name in BUILT:
     assert os.path.getmtime(src + "/target/" + name) >= newest, "Build the bridge again: " + name
     shutil.copy2(src + "/target/" + name, stage + "/target/" + name)
+programs = ("x86_64-pc-windows-gnullvm/release/winmac.exe", "release/winmac") if rust else ()
+if rust: newest = max(os.path.getmtime(src + "/" + n) for n in rust)
+for name in programs:
+    assert os.path.getmtime(src + "/target/" + name) >= newest, "Build it again: " + name
+    shutil.copy2(src + "/target/" + name, stage + "/target/" + name)
 dll = stage + "/target/metal/x86_64-windows/winmac_metal.dll"
 strip = next((p for p in [shutil.which("x86_64-w64-mingw32-strip"), "/opt/homebrew/bin/x86_64-w64-mingw32-strip", os.environ.get("MINGW_STRIP")] if p and os.path.exists(p)), None)
 assert strip, "Set MINGW_STRIP to an x86_64-w64-mingw32-strip."
 mark = read(dll)[0x40:0x60]
 subprocess.run([strip, "--strip-debug", dll], check=True)
 assert mark.startswith(b"Wine ") and read(dll)[0x40:0x60] == mark, "Lost Wine's mark"
+if rust: subprocess.run([strip, "--strip-debug", stage + "/target/" + programs[0]], check=True)
 
 # 3. No path of this Mac, a signature for each changed program, one time for all.
-for name in changed + ["target/" + n for n in BUILT]:
+for name in changed + ["target/" + n for n in BUILT + programs]:
     path = stage + "/" + name
     data = read(path)
     if HOME in data:

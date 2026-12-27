@@ -5,7 +5,7 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.3.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.3.0"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="https://img.shields.io/badge/Download%20Silvex%202.4.0-4A63F0?style=flat&logo=apple&logoColor=white" width="306" alt="Download Silvex 2.4.0"></a>
 </p>
 
 <p align="center">
@@ -27,7 +27,10 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 - **2x, 3x and 4x frame generation.** Pick how many frames to show for each one the game renders, and a frame rate from 15 to 60.
 - **Sharp on the whole screen.** Apple's MetalFX enlarges the game to 1080p, then to every pixel of your display.
 - **Steady play.** While the game runs, Silvex watches heat, memory and speed, and lightens the world before a warm Mac slows down. It gives everything back when it can.
-- **Two sets for a MacBook Air M5.** Performance for the most real frames, Quality for a finer picture. One click each.
+- **Three sets for a MacBook Air M5.** Steady 40 for an even 40 on screen, Performance for the most real frames, Quality for a finer picture. One click each.
+- **Mods.** Drop a download on the Mods page and switch it on. Your game's files are never changed.
+- **Play on a handheld, phone or TV.** Controllers that arrive through Steam Link now reach the game.
+- **Updates from the app**, when you click. Silvex never looks by itself.
 - **Hardware ray tracing**, if you want it. Real shade and reflected light on M3 and newer. Off by default.
 - **Share your graphics with a short code.** Copy six characters, enter them on another Mac, and it gets the same graphics.
 - **Steady sound.** The sound is mixed on a thread of its own, so it keeps its pace on a warm Mac too.
@@ -45,7 +48,7 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 > [!IMPORTANT]
 > Silvex contains no game files, download links, keys or saves. Use your own copy of the game, and only open programs you trust: Wine can access the files on your Mac.
 
-**Is it safe?** Silvex has no analytics, asks for no password and does not connect to the internet by itself. Apple has not notarized it, so macOS warns you once. [What is inside, and answers to recent articles](docs/breakdown.md). Download it only from this page.
+**Is it safe?** Silvex has no analytics, asks for no password and does not connect to the internet by itself. It asks GitHub for a new version only when you click **Check for Updates**. Apple has not notarized it, so macOS warns you once. [What is inside, and answers to recent articles](docs/breakdown.md). Download it only from this page.
 
 <a id="set-up"></a>
 
@@ -92,12 +95,12 @@ Silvex has been tested on one Mac: a MacBook Air M5 with 16 GB. The other rows a
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
-- **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play.
+- **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
 
 Also on that page:
 
 - **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
-- **MacBook Air M5** has two sets. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
+- **MacBook Air M5** has three sets. **Steady 40** aims at 40 frames a second on screen, whatever the game renders: about 3x at 13 rendered frames, 4x at 10 and 5x at 8. It makes a third fewer pictures than 60 needs, which leaves the Mac cooler. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges.
 - **Screen scaling** is the last step to your display. **Edge** is the default: in our test it came closer to a sharp picture than MetalFX and took half the graphics time.
 - **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. It steps in at the first signs of heat, before the speed is gone, and stops when a step brings nothing. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
@@ -130,7 +133,7 @@ Smooth 1080 on a fanless MacBook Air M5 with 16 GB, once it was warm. The first 
 | Story scenes, 1.1 | About 19.5 | About 39 |
 | Open world, 1.1 | 11 to 16 | 22 to 31 |
 
-On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used engine 1.3-13 with 45% render scale. Versions 2.2 and 2.3 as a whole have not been measured in the game yet.
+On a hot MacBook Air M5 at 4x, Long session gave 9.5 rendered FPS where the earlier Smooth 1080 gave 8.3, with about 20% less graphics energy for each frame and 54 FPS on screen. Those runs used engine 1.3-13 with 45% render scale. Versions 2.2 to 2.4 as a whole have not been measured in the game yet.
 
 It is not a steady 60. The game's own work on the CPU is the main limit outdoors. The game uses about 11 GB of memory, so close other large apps on a 16 GB Mac.
 
@@ -159,6 +162,32 @@ Pair a DualSense, DualShock or Xbox controller in macOS, or use the keyboard and
 **Controls → Remap Buttons and Keys** changes them.
 
 **Full screen** uses macOS's own, and the game runs as an app of its own, called Silvex Game. macOS decides whether to turn on Game Mode for it. That part has not been confirmed yet.
+
+### Steam Link
+
+You can play on a phone, a TV or a handheld such as the AYN Odin 2 Portal, with its own controls:
+
+1. Install Steam on the Mac. In Steam, choose **Games → Add a Non-Steam Game** and pick **Silvex**.
+2. On the other device, open **Steam Link**, connect to the Mac and start Silvex from your library.
+3. Choose your game in Silvex and click **Play**.
+
+Steam gives the Mac a virtual Xbox 360 controller, which the engine used to leave out. We checked that the engine's controller library now accepts it, but **nobody has played this way yet**. Tell us how it goes. Streaming takes some graphics time of its own.
+
+## Mods
+
+Open **Mods** and drop a `.zip`, `.7z` or `.rar` on the page, just as you downloaded it. Silvex takes the plugin and its settings out of it, puts them in a folder of its own and loads them when the game starts.
+
+<p align="center"><img src="docs/mods-page.png" width="480" alt="The Mods page with one mod switched on"></p>
+
+- **Works:** plugins as `.dll` or `.asi`, also ones made for ViceHook. When a download brings ViceHook, Silvex keeps the newest one and loads it when a mod needs it.
+- **Does not work:** mods that replace files inside the game (`.rpf`), and ones for Windows graphics such as ReShade.
+- **Settings** opens the mod's own file. Your changes stay when you add a newer version of the mod.
+- After a game, each mod says whether the engine loaded it.
+
+The game must be the version the mod was made for. We tried Boat Overhaul 1.0.0 with ViceHook 0.31.0: both load in the engine outside a game. How it plays has not been tested.
+
+> [!WARNING]
+> A mod is a program. It can read the files on your Mac and use the internet, and the engine's network block does not cover it. Add only mods you trust, and back up your saves first.
 
 ## Shaders
 
@@ -192,6 +221,7 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 | **"Not all patches are applied"** | The message names the ones still to apply. See [manual setup](docs/manual-setup.md) |
 | **"This launcher expects the … commit in the README"** or **"Complete upstream setup.sh"** | Update to 2.0. Silvex always uses the engine it comes with, and brings your saves along |
 | **Keyboard keys are shown while you play with a controller** | Update to 2.0. For PlayStation symbols, choose **Controls → Button pictures in the game → PlayStation** |
+| **The game stops with mods on** | Turn off **Use mods** and play again. If that helps, turn them on one at a time |
 | **Controls feel late** | Choose Native 40. Generated frames add delay |
 | **Black screen** | See whether the count on the Shaders page changes. If it does not, quit the game and use **Setup → Check Setup** |
 | **Trails behind moving things** | Turn off frame generation in Graphics |
@@ -266,7 +296,7 @@ The first tests the app. The second applies every patch to a temporary copy of t
 
 Silvex is made by [Sidharth S](https://github.com/zidhuship) and released under [GPL-3.0-or-later](LICENSE), without warranty.
 
-It builds on the work of other open source projects. [NOTICE](NOTICE) lists what came from whom. The source code of the included engine is on the [release page](https://github.com/zidhuship/silvex/releases/latest).
+The included engine is a changed version of [WinMac](https://github.com/sahib453/WinMac) 0.1.19 and contains code by sahib453 and the WinMac contributors. They neither made nor checked the changes. Silvex also builds on the work of other open source projects. [NOTICE](NOTICE) lists what came from whom. The source code of the included engine is on the [release page](https://github.com/zidhuship/silvex/releases/latest).
 
 Silvex is an independent project. It is not affiliated with or endorsed by any game developer, publisher or platform holder. Trademarks belong to their owners.
 

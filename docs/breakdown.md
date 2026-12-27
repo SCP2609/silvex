@@ -5,7 +5,7 @@ In December 2026, security writers looked at Silvex and asked fair questions abo
 ## The short version
 
 - Silvex has no password prompt, no background service, no analytics and no game files.
-- The launcher has no code that connects to the internet. Its links open in your browser when you click them.
+- The launcher connects to the internet in one case only: when you click **Check for Updates** or **Install Update**. Until version 2.3 it could not connect at all.
 - Apple has **not** notarized Silvex. The warning macOS shows is correct, not a mistake.
 - The fake game download in the news is a different thing, from a different website. Only download Silvex from [this project's releases](https://github.com/zidhuship/silvex/releases).
 
@@ -55,8 +55,8 @@ tar -tJf /Applications/Silvex.app/Contents/Resources/Engine.tar.xz | less
 
 ## Does it send anything
 
-- **The launcher:** no. It does not use Apple's networking frameworks, and it does not check for updates by itself.
-- **The game:** the engine answers a game's Windows network calls as if the network cable were unplugged. Only connections inside your own Mac work.
+- **The launcher:** nothing about you. **Check for Updates** asks `api.github.com` for the newest release, and **Install Update** downloads `Silvex.dmg` from this project on GitHub. Both need your click. The request says "Silvex" and nothing else, though GitHub sees your IP address as any website does. The download is compared with the checksum GitHub lists before anything is replaced. That proves it is the file on GitHub, not who made it.
+- **The game:** the engine answers a game's Windows network calls as if the network cable were unplugged. Only connections inside your own Mac work. **Mods are not covered by this**: a mod you add can use the internet.
 - **On macOS 15 to 26.3:** the ready-built engine needs macOS 26.4, so there Silvex downloads source code and build tools to build an older one. It asks before it starts.
 
 To watch it yourself, use a firewall app such as LuLu or Little Snitch, or run this while Silvex is open. No output means no connections:

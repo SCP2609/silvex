@@ -129,6 +129,7 @@ import Combine
             store.language = ProcessInfo.processInfo.environment["SILVEX_LANGUAGE"].flatMap(Language.init) ?? .english
             store.page = Page.allCases.first { $0.rawValue.lowercased() == args[2] } ?? .play
             store.library.graphics = store.profile(.find(7))
+            store.mods = ModLibrary(URL(fileURLWithPath:ProcessInfo.processInfo.environment["SILVEX_MODS_FOLDER"] ?? "/var/empty/mods"))
             if args[2] == "live" {
                 store.page = .setup
                 store.setupProgress = SetupProgress(phase:.wine,title:"Compiling Wine",elapsed:535,quiet:1,completed:3191,total:5189,estimate:164)

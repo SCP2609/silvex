@@ -2902,26 +2902,6 @@ About
 정보
 Acerca de
 
-Build {1}. New versions are listed on GitHub.
-版本号 {1}。新版本发布在 GitHub。
-Сборка {1}. Новые версии выходят на GitHub.
-الإصدار {1}. تُنشر الإصدارات الجديدة على GitHub.
-Build {1}. Les nouvelles versions sont sur GitHub.
-बिल्ड {1}। नए वर्शन GitHub पर मिलते हैं।
-ビルド {1}。新しいバージョンは GitHub にあります。
-빌드 {1}. 새 버전은 GitHub에 올라옵니다.
-Compilación {1}. Las versiones nuevas se publican en GitHub.
-
-See Releases
-查看版本
-Все версии
-عرض الإصدارات
-Voir les versions
-वर्शन देखें
-リリースを見る
-릴리스 보기
-Ver versiones
-
 Setup guide
 安装指南
 Инструкция
@@ -4521,16 +4501,6 @@ Silvex के बारे में
 Silvex について
 Silvex에 관하여
 Acerca de Silvex
-
-See Releases…
-查看版本…
-Все версии…
-عرض الإصدارات…
-Voir les versions…
-वर्शन देखें…
-リリースを見る…
-릴리스 보기…
-Ver versiones…
 
 Get Help on Telegram…
 在 Telegram 上获取帮助…
@@ -6652,16 +6622,6 @@ Une image plus fine dans un monde léger. Un peu plus lent et plus chaud
 가벼운 월드에서 더 고운 화면. 조금 느리고 따뜻함
 Una imagen más fina en un mundo ligero. Algo más lento y cálido
 
-Two sets made for a Mac without a fan
-为无风扇 Mac 准备的两套设置
-Два набора для Mac без вентилятора
-مجموعتان لأجهزة Mac بلا مروحة
-Deux réglages pour un Mac sans ventilateur
-बिना पंखे वाले Mac के लिए दो सेट
-ファンのない Mac 用の 2 つの設定
-팬 없는 Mac을 위한 두 가지 설정
-Dos ajustes para un Mac sin ventilador
-
 Performance
 性能
 Скорость
@@ -6811,3 +6771,513 @@ macOS इस Mac को धीमा कर रहा है
 macOS がこの Mac を減速しています
 macOS가 이 Mac의 속도를 낮추는 중
 macOS está frenando este Mac
+
+Mods
+模组
+Моды
+التعديلات
+Mods
+मॉड
+Mod
+모드
+Mods
+
+Steady 40
+稳定 40
+Ровные 40
+40 ثابتة
+40 stables
+स्थिर 40
+安定 40
+안정 40
+40 estables
+
+Holds 40 frames a second on screen, and stays cooler than 60
+屏幕保持每秒 40 帧，比 60 帧更凉
+Держит 40 кадров в секунду на экране и греется меньше, чем при 60
+يحافظ على 40 إطارًا في الثانية على الشاشة، ويبقى أبرد من 60
+Garde 40 images par seconde à l’écran, et chauffe moins qu’à 60
+स्क्रीन पर 40 फ़्रेम प्रति सेकंड रखता है और 60 से ठंडा रहता है
+画面を毎秒 40 フレームに保ち、60 より熱くなりません
+화면을 초당 40프레임으로 유지하고 60보다 덜 뜨겁습니다
+Mantiene 40 fotogramas por segundo en pantalla y se calienta menos que con 60
+
+Three sets made for a Mac without a fan
+为无风扇 Mac 准备的三套设置
+Три набора для Mac без вентилятора
+ثلاث مجموعات لأجهزة Mac بلا مروحة
+Trois réglages pour un Mac sans ventilateur
+बिना पंखे वाले Mac के लिए तीन सेट
+ファンのない Mac 向けの 3 つの設定
+팬이 없는 Mac을 위한 세 가지 설정
+Tres ajustes para un Mac sin ventilador
+
+Makes as many frames as 40 a second take
+按每秒 40 帧所需数量生成帧
+Создаёт столько кадров, сколько нужно для 40 в секунду
+ينشئ من الإطارات ما يكفي لبلوغ 40 في الثانية
+Crée autant d’images qu’il en faut pour 40 par seconde
+40 प्रति सेकंड के लिए जितने फ़्रेम चाहिए उतने बनाता है
+毎秒 40 フレームに必要な分だけフレームを作ります
+초당 40프레임에 필요한 만큼 프레임을 만듭니다
+Crea los fotogramas necesarios para llegar a 40 por segundo
+
+Silvex loads them when the game starts. Your game's files are never changed.
+Silvex 在游戏启动时加载它们，绝不更改您的游戏文件。
+Silvex загружает их при запуске игры. Файлы игры не меняются.
+يحمّلها Silvex عند بدء اللعبة. لا تتغير ملفات لعبتك أبدًا.
+Silvex les charge au lancement du jeu. Les fichiers du jeu ne sont jamais modifiés.
+गेम शुरू होने पर Silvex इन्हें लोड करता है। आपके गेम की फ़ाइलें कभी नहीं बदलतीं।
+ゲームの起動時に Silvex が読み込みます。ゲームのファイルは変更されません。
+게임이 시작될 때 Silvex가 불러옵니다. 게임 파일은 절대 바뀌지 않습니다.
+Silvex los carga al iniciar el juego. Los archivos del juego nunca se modifican.
+
+Use mods
+使用模组
+Включить моды
+استخدام التعديلات
+Utiliser les mods
+मॉड इस्तेमाल करें
+Mod を使う
+모드 사용
+Usar mods
+
+Add a Mod…
+添加模组…
+Добавить мод…
+إضافة تعديل…
+Ajouter un mod…
+मॉड जोड़ें…
+Mod を追加…
+모드 추가…
+Añadir un mod…
+
+Add a Mod
+添加模组
+Добавить мод
+إضافة تعديل
+Ajouter un mod
+मॉड जोड़ें
+Mod を追加
+모드 추가
+Añadir un mod
+
+Drop a mod here
+将模组拖到这里
+Перетащите мод сюда
+أفلت تعديلًا هنا
+Déposez un mod ici
+मॉड यहाँ छोड़ें
+ここに Mod をドロップ
+여기에 모드를 놓으세요
+Suelta un mod aquí
+
+A .zip, .7z or .rar as you downloaded it, a folder, or a .dll or .asi file.
+下载的 .zip、.7z 或 .rar，文件夹，或 .dll、.asi 文件。
+Скачанный .zip, .7z или .rar, папка либо файл .dll или .asi.
+ملف ‎.zip أو ‎.7z أو ‎.rar كما نزّلته، أو مجلد، أو ملف ‎.dll أو ‎.asi.
+Un .zip, .7z ou .rar tel que téléchargé, un dossier, ou un fichier .dll ou .asi.
+डाउनलोड की हुई .zip, .7z या .rar, कोई फ़ोल्डर, या .dll या .asi फ़ाइल।
+ダウンロードしたままの .zip、.7z、.rar、フォルダ、または .dll や .asi ファイル。
+내려받은 그대로의 .zip, .7z, .rar, 폴더 또는 .dll, .asi 파일.
+Un .zip, .7z o .rar tal como lo descargaste, una carpeta, o un archivo .dll o .asi.
+
+Your mods
+您的模组
+Ваши моды
+تعديلاتك
+Vos mods
+आपके मॉड
+追加した Mod
+내 모드
+Tus mods
+
+Settings
+设置
+Настройки
+الإعدادات
+Réglages
+सेटिंग्स
+設定
+설정
+Ajustes
+
+Opens the mod's own settings file.
+打开模组自带的设置文件。
+Открывает файл настроек самого мода.
+يفتح ملف إعدادات التعديل نفسه.
+Ouvre le fichier de réglages du mod.
+मॉड की अपनी सेटिंग्स फ़ाइल खोलता है।
+Mod 自身の設定ファイルを開きます。
+모드의 설정 파일을 엽니다.
+Abre el archivo de ajustes del propio mod.
+
+Loads by itself when a mod needs it. The newest one you added is kept.
+模组需要时自动加载。保留您添加的最新版本。
+Загружается сам, когда нужен моду. Хранится самая новая из добавленных версий.
+يُحمَّل تلقائيًا عندما يحتاجه تعديل. يُحتفظ بأحدث نسخة أضفتها.
+Se charge seul quand un mod en a besoin. La version la plus récente est gardée.
+मॉड को ज़रूरत होने पर अपने आप लोड होता है। आपका जोड़ा सबसे नया संस्करण रखा जाता है।
+Mod が必要とするときに自動で読み込まれます。追加した中で最新のものが残ります。
+모드에 필요할 때 자동으로 불러옵니다. 추가한 것 중 최신 버전을 유지합니다.
+Se carga solo cuando un mod lo necesita. Se conserva la versión más nueva que añadiste.
+
+Loaded in the last game
+上次游戏中已加载
+Загружен в последней игре
+حُمِّل في آخر لعبة
+Chargé lors de la dernière partie
+पिछले गेम में लोड हुआ
+前回のゲームで読み込まれました
+지난 게임에서 불러옴
+Cargado en la última partida
+
+The engine could not load it in the last game
+上次游戏中引擎无法加载它
+В последней игре движок не смог его загрузить
+لم يتمكن المحرك من تحميله في آخر لعبة
+Le moteur n’a pas pu le charger lors de la dernière partie
+पिछले गेम में इंजन इसे लोड नहीं कर सका
+前回のゲームでエンジンが読み込めませんでした
+지난 게임에서 엔진이 불러오지 못했습니다
+El motor no pudo cargarlo en la última partida
+
+Loads with the next game
+下次游戏时加载
+Загрузится со следующей игрой
+يُحمَّل مع اللعبة التالية
+Se chargera à la prochaine partie
+अगले गेम के साथ लोड होगा
+次のゲームで読み込まれます
+다음 게임에서 불러옵니다
+Se cargará en la próxima partida
+
+Version {1}. Loads with the next game
+版本 {1}。下次游戏时加载
+Версия {1}. Загрузится со следующей игрой
+الإصدار {1}. يُحمَّل مع اللعبة التالية
+Version {1}. Se chargera à la prochaine partie
+संस्करण {1}। अगले गेम के साथ लोड होगा
+バージョン {1}。次のゲームで読み込まれます
+버전 {1}. 다음 게임에서 불러옵니다
+Versión {1}. Se cargará en la próxima partida
+
+Needs ViceHook. Add its ViceHook.dll here too.
+需要 ViceHook。请将 ViceHook.dll 也添加到这里。
+Нужен ViceHook. Добавьте сюда и его ViceHook.dll.
+يحتاج إلى ViceHook. أضف ملف ViceHook.dll هنا أيضًا.
+Nécessite ViceHook. Ajoutez aussi son ViceHook.dll ici.
+ViceHook चाहिए। उसकी ViceHook.dll भी यहाँ जोड़ें।
+ViceHook が必要です。ViceHook.dll もここに追加してください。
+ViceHook가 필요합니다. ViceHook.dll도 여기에 추가하세요.
+Necesita ViceHook. Añade aquí también su ViceHook.dll.
+
+What works
+哪些可用
+Что работает
+ما الذي يعمل
+Ce qui fonctionne
+क्या चलता है
+使えるもの
+사용할 수 있는 것
+Qué funciona
+
+Plugins that change how the game plays: .dll and .asi files, also ones made for ViceHook. The game has to be the version the mod was made for.
+改变玩法的插件：.dll 和 .asi 文件，包括为 ViceHook 制作的。游戏必须是模组所针对的版本。
+Плагины, меняющие игру: файлы .dll и .asi, в том числе для ViceHook. Версия игры должна быть той, для которой сделан мод.
+الإضافات التي تغيّر أسلوب اللعب: ملفات ‎.dll و‎.asi، ومنها المصنوعة لـ ViceHook. يجب أن تكون اللعبة بالإصدار الذي صُنع له التعديل.
+Les plugins qui changent le jeu : fichiers .dll et .asi, y compris ceux pour ViceHook. Le jeu doit être dans la version prévue par le mod.
+गेम का खेल बदलने वाले प्लगइन: .dll और .asi फ़ाइलें, ViceHook वाली भी। गेम वही संस्करण होना चाहिए जिसके लिए मॉड बना है।
+ゲームの動きを変えるプラグイン（.dll と .asi、ViceHook 用も含む）。ゲームは Mod の対象バージョンである必要があります。
+게임 플레이를 바꾸는 플러그인: .dll 및 .asi 파일, ViceHook용 포함. 게임은 모드가 만들어진 버전이어야 합니다.
+Los plugins que cambian el juego: archivos .dll y .asi, también los hechos para ViceHook. El juego debe ser la versión para la que se hizo el mod.
+
+What does not: mods that replace files inside the game (.rpf), and ones for Windows graphics such as ReShade.
+不可用：替换游戏内文件的模组（.rpf），以及 ReShade 等 Windows 图形模组。
+Что не работает: моды, заменяющие файлы внутри игры (.rpf), и моды для графики Windows, например ReShade.
+ما لا يعمل: التعديلات التي تستبدل ملفات داخل اللعبة (‎.rpf)، وتعديلات رسومات Windows مثل ReShade.
+Ce qui ne fonctionne pas : les mods qui remplacent des fichiers du jeu (.rpf) et ceux pour les graphismes Windows, comme ReShade.
+क्या नहीं चलता: गेम के अंदर की फ़ाइलें बदलने वाले मॉड (.rpf) और ReShade जैसे Windows ग्राफ़िक्स वाले मॉड।
+使えないもの：ゲーム内のファイルを置き換える Mod（.rpf）と、ReShade などの Windows グラフィック用 Mod。
+사용할 수 없는 것: 게임 내부 파일을 교체하는 모드(.rpf)와 ReShade 같은 Windows 그래픽용 모드.
+Qué no: los mods que reemplazan archivos del juego (.rpf) y los de gráficos de Windows, como ReShade.
+
+A mod is a program. It can read the files on your Mac and use the internet, so add only mods you trust. Back up your saves first, and turn mods off if the game stops.
+模组是程序，可以读取您 Mac 上的文件并使用互联网，因此只添加您信任的模组。请先备份存档；如果游戏停止运行，请关闭模组。
+Мод — это программа. Он может читать файлы на вашем Mac и выходить в интернет, поэтому добавляйте только те, которым доверяете. Сначала сохраните копию сохранений и отключите моды, если игра останавливается.
+التعديل برنامج. يمكنه قراءة ملفات جهاز Mac واستخدام الإنترنت، فأضف فقط ما تثق به. انسخ ملفات الحفظ احتياطيًا أولًا، وأوقف التعديلات إذا توقفت اللعبة.
+Un mod est un programme. Il peut lire les fichiers de votre Mac et utiliser internet : n’ajoutez que des mods de confiance. Sauvegardez d’abord vos parties, et désactivez les mods si le jeu s’arrête.
+मॉड एक प्रोग्राम है। यह आपके Mac की फ़ाइलें पढ़ सकता है और इंटरनेट इस्तेमाल कर सकता है, इसलिए केवल भरोसेमंद मॉड जोड़ें। पहले अपने सेव का बैकअप लें, और गेम रुक जाए तो मॉड बंद करें।
+Mod はプログラムです。Mac のファイルを読み、インターネットを使えるため、信頼できるものだけを追加してください。先にセーブをバックアップし、ゲームが止まるときは Mod をオフにしてください。
+모드는 프로그램입니다. Mac의 파일을 읽고 인터넷을 사용할 수 있으므로 신뢰하는 모드만 추가하세요. 먼저 저장 파일을 백업하고, 게임이 멈추면 모드를 끄세요.
+Un mod es un programa. Puede leer los archivos de tu Mac y usar internet, así que añade solo mods de confianza. Haz antes una copia de tus partidas y desactiva los mods si el juego se detiene.
+
+Mods need the engine that comes with Silvex. Install it in Setup.
+模组需要 Silvex 自带的引擎。请在“设置”中安装。
+Модам нужен движок из комплекта Silvex. Установите его в разделе «Настройка».
+تحتاج التعديلات إلى المحرك المرفق مع Silvex. ثبّته من الإعداد.
+Les mods ont besoin du moteur fourni avec Silvex. Installez-le dans Configuration.
+मॉड को Silvex के साथ आने वाला इंजन चाहिए। इसे सेटअप में इंस्टॉल करें।
+Mod には Silvex 付属のエンジンが必要です。設定でインストールしてください。
+모드에는 Silvex에 포함된 엔진이 필요합니다. 설정에서 설치하세요.
+Los mods necesitan el motor que viene con Silvex. Instálalo en Configuración.
+
+Added {a}.
+已添加 {a}。
+Добавлено: {a}.
+أُضيف {a}.
+{a} ajouté.
+{a} जोड़ा गया।
+{a} を追加しました。
+{a} 추가됨.
+Se añadió {a}.
+
+Adding the mod…
+正在添加模组…
+Добавление мода…
+جارٍ إضافة التعديل…
+Ajout du mod…
+मॉड जोड़ा जा रहा है…
+Mod を追加中…
+모드 추가 중…
+Añadiendo el mod…
+
+Remove {a}?
+移除 {a}？
+Удалить {a}?
+إزالة {a}؟
+Retirer {a} ?
+{a} हटाएँ?
+{a} を削除しますか？
+{a}을(를) 제거할까요?
+¿Quitar {a}?
+
+Its settings go too. You can add it again from your download.
+其设置也会移除。您可以用下载的文件重新添加。
+Его настройки тоже удалятся. Мод можно снова добавить из скачанного файла.
+ستُزال إعداداته أيضًا. يمكنك إضافته مجددًا من الملف الذي نزّلته.
+Ses réglages aussi. Vous pourrez le rajouter depuis votre téléchargement.
+इसकी सेटिंग्स भी हट जाएँगी। आप इसे डाउनलोड से फिर जोड़ सकते हैं।
+設定も削除されます。ダウンロードしたファイルから再び追加できます。
+설정도 함께 제거됩니다. 내려받은 파일로 다시 추가할 수 있습니다.
+También se quitan sus ajustes. Puedes volver a añadirlo desde tu descarga.
+
+Mods were on. Turn them off in Mods and play again, to see whether one of them is the cause.
+当时启用了模组。请在“模组”中关闭后再玩一次，看看是否由其中一个引起。
+Моды были включены. Отключите их в разделе «Моды» и сыграйте снова, чтобы понять, в них ли причина.
+كانت التعديلات مفعّلة. أوقفها من قسم التعديلات والعب مجددًا لمعرفة إن كان أحدها السبب.
+Les mods étaient activés. Désactivez-les dans Mods et rejouez pour voir si l’un d’eux est en cause.
+मॉड चालू थे। इन्हें मॉड में बंद करके फिर खेलें, ताकि पता चले कि वजह इनमें से कोई है या नहीं।
+Mod がオンでした。Mod でオフにしてもう一度プレイし、原因かどうか確かめてください。
+모드가 켜져 있었습니다. 모드에서 끄고 다시 플레이해 원인인지 확인하세요.
+Los mods estaban activos. Desactívalos en Mods y vuelve a jugar para ver si alguno es la causa.
+
+{a} already brings a file named {b}. Turn that mod off first.
+{a} 已包含名为 {b} 的文件。请先关闭该模组。
+В {a} уже есть файл {b}. Сначала отключите этот мод.
+يحتوي {a} بالفعل على ملف باسم {b}. أوقف ذلك التعديل أولًا.
+{a} contient déjà un fichier nommé {b}. Désactivez d’abord ce mod.
+{a} में {b} नाम की फ़ाइल पहले से है। पहले वह मॉड बंद करें।
+{a} にはすでに {b} というファイルがあります。先にその Mod をオフにしてください。
+{a}에 이미 {b} 파일이 있습니다. 먼저 그 모드를 끄세요.
+{a} ya trae un archivo llamado {b}. Desactiva antes ese mod.
+
+Choose a .zip, .7z or .rar, a folder, or a .dll or .asi file.
+请选择 .zip、.7z 或 .rar，文件夹，或 .dll、.asi 文件。
+Выберите .zip, .7z или .rar, папку либо файл .dll или .asi.
+اختر ملف ‎.zip أو ‎.7z أو ‎.rar، أو مجلدًا، أو ملف ‎.dll أو ‎.asi.
+Choisissez un .zip, .7z ou .rar, un dossier, ou un fichier .dll ou .asi.
+.zip, .7z या .rar, कोई फ़ोल्डर, या .dll या .asi फ़ाइल चुनें।
+.zip、.7z、.rar、フォルダ、または .dll や .asi ファイルを選んでください。
+.zip, .7z, .rar, 폴더 또는 .dll, .asi 파일을 선택하세요.
+Elige un .zip, .7z o .rar, una carpeta, o un archivo .dll o .asi.
+
+This mod replaces files inside the game. Silvex never changes your game, so it can only use mods that come as a .dll or .asi plugin.
+此模组会替换游戏内的文件。Silvex 绝不更改您的游戏，因此只能使用 .dll 或 .asi 插件形式的模组。
+Этот мод заменяет файлы внутри игры. Silvex не меняет игру, поэтому подходят только моды в виде плагинов .dll или .asi.
+يستبدل هذا التعديل ملفات داخل اللعبة. لا يغيّر Silvex لعبتك أبدًا، لذا يستخدم فقط التعديلات التي تأتي كإضافة ‎.dll أو ‎.asi.
+Ce mod remplace des fichiers du jeu. Silvex ne modifie jamais votre jeu : seuls les mods sous forme de plugin .dll ou .asi sont utilisables.
+यह मॉड गेम के अंदर की फ़ाइलें बदलता है। Silvex आपका गेम कभी नहीं बदलता, इसलिए केवल .dll या .asi प्लगइन वाले मॉड चलते हैं।
+この Mod はゲーム内のファイルを置き換えます。Silvex はゲームを変更しないため、.dll か .asi のプラグイン形式の Mod だけが使えます。
+이 모드는 게임 내부 파일을 교체합니다. Silvex는 게임을 바꾸지 않으므로 .dll 또는 .asi 플러그인 모드만 사용할 수 있습니다.
+Este mod reemplaza archivos del juego. Silvex nunca cambia tu juego, así que solo sirven los mods en forma de plugin .dll o .asi.
+
+This mod changes Windows graphics. Silvex draws with Metal, so it would do nothing here.
+此模组更改 Windows 图形。Silvex 使用 Metal 绘制，因此它在这里不起作用。
+Этот мод меняет графику Windows. Silvex рисует через Metal, поэтому здесь он ничего не даст.
+يغيّر هذا التعديل رسومات Windows. يرسم Silvex باستخدام Metal، فلن يفعل شيئًا هنا.
+Ce mod change les graphismes Windows. Silvex dessine avec Metal : il ne ferait rien ici.
+यह मॉड Windows ग्राफ़िक्स बदलता है। Silvex Metal से चित्र बनाता है, इसलिए यहाँ इसका असर नहीं होगा।
+この Mod は Windows のグラフィックを変えるものです。Silvex は Metal で描画するため、ここでは効果がありません。
+이 모드는 Windows 그래픽을 바꿉니다. Silvex는 Metal로 그리므로 여기서는 효과가 없습니다.
+Este mod cambia los gráficos de Windows. Silvex dibuja con Metal, así que aquí no haría nada.
+
+There is no .dll or .asi plugin in here, so there is nothing Silvex can load.
+这里没有 .dll 或 .asi 插件，Silvex 没有可加载的内容。
+Здесь нет плагина .dll или .asi, поэтому Silvex нечего загружать.
+لا توجد هنا إضافة ‎.dll أو ‎.asi، فلا شيء يمكن لـ Silvex تحميله.
+Il n’y a pas de plugin .dll ou .asi ici : Silvex n’a rien à charger.
+इसमें कोई .dll या .asi प्लगइन नहीं है, इसलिए Silvex के लोड करने लायक कुछ नहीं है।
+.dll や .asi のプラグインがないため、Silvex が読み込めるものがありません。
+여기에는 .dll 또는 .asi 플러그인이 없어 Silvex가 불러올 것이 없습니다.
+Aquí no hay ningún plugin .dll o .asi, así que Silvex no tiene nada que cargar.
+
+Could not unpack this file. It may be damaged or have a password.
+无法解压此文件。它可能已损坏或有密码。
+Не удалось распаковать файл. Возможно, он повреждён или защищён паролем.
+تعذّر فك ضغط هذا الملف. قد يكون تالفًا أو محميًا بكلمة مرور.
+Impossible de décompresser ce fichier. Il est peut-être endommagé ou protégé par un mot de passe.
+यह फ़ाइल नहीं खुली। शायद यह ख़राब है या इस पर पासवर्ड है।
+このファイルを展開できませんでした。壊れているか、パスワードがかかっている可能性があります。
+이 파일의 압축을 풀 수 없습니다. 손상되었거나 암호가 있을 수 있습니다.
+No se pudo descomprimir este archivo. Puede estar dañado o tener contraseña.
+
+Build {1}. Silvex goes online only when you click.
+内部版本 {1}。Silvex 只在您点击时联网。
+Сборка {1}. Silvex выходит в сеть только по вашему щелчку.
+البنية {1}. لا يتصل Silvex بالإنترنت إلا عندما تنقر.
+Build {1}. Silvex ne se connecte que lorsque vous cliquez.
+बिल्ड {1}। Silvex केवल आपके क्लिक करने पर ऑनलाइन जाता है।
+ビルド {1}。Silvex はクリックしたときだけ接続します。
+빌드 {1}. Silvex는 클릭할 때만 온라인에 연결합니다.
+Compilación {1}. Silvex solo se conecta cuando haces clic.
+
+Asking GitHub…
+正在查询 GitHub…
+Запрос к GitHub…
+جارٍ سؤال GitHub…
+Demande à GitHub…
+GitHub से पूछ रहा है…
+GitHub に問い合わせ中…
+GitHub에 확인 중…
+Consultando GitHub…
+
+You have the newest version.
+您使用的是最新版本。
+У вас самая новая версия.
+لديك أحدث إصدار.
+Vous avez la version la plus récente.
+आपके पास सबसे नया संस्करण है।
+最新バージョンです。
+최신 버전입니다.
+Tienes la versión más reciente.
+
+Silvex {1} is out. The download is {2}.
+Silvex {1} 已发布。下载大小为 {2}。
+Вышел Silvex {1}. Размер загрузки: {2}.
+صدر Silvex {1}. حجم التنزيل {2}.
+Silvex {1} est sorti. Le téléchargement fait {2}.
+Silvex {1} आ गया है। डाउनलोड {2} का है।
+Silvex {1} が公開されました。ダウンロードは {2} です。
+Silvex {1}이 나왔습니다. 다운로드 크기는 {2}입니다.
+Ya salió Silvex {1}. La descarga ocupa {2}.
+
+Downloading Silvex {1}: {2}%
+正在下载 Silvex {1}：{2}%
+Загрузка Silvex {1}: {2}%
+جارٍ تنزيل Silvex {1}: {2}%
+Téléchargement de Silvex {1} : {2}%
+Silvex {1} डाउनलोड हो रहा है: {2}%
+Silvex {1} をダウンロード中：{2}%
+Silvex {1} 다운로드 중: {2}%
+Descargando Silvex {1}: {2}%
+
+Installing Silvex {1}. It opens again by itself.
+正在安装 Silvex {1}。它会自动重新打开。
+Установка Silvex {1}. Он откроется снова сам.
+جارٍ تثبيت Silvex {1}. سيُفتح مجددًا تلقائيًا.
+Installation de Silvex {1}. Il se rouvrira tout seul.
+Silvex {1} इंस्टॉल हो रहा है। यह अपने आप फिर खुलेगा।
+Silvex {1} をインストール中。自動で再び開きます。
+Silvex {1} 설치 중. 자동으로 다시 열립니다.
+Instalando Silvex {1}. Se volverá a abrir solo.
+
+Check for Updates
+检查更新
+Проверить обновления
+البحث عن تحديثات
+Rechercher des mises à jour
+अपडेट देखें
+アップデートを確認
+업데이트 확인
+Buscar actualizaciones
+
+Check for Updates…
+检查更新…
+Проверить обновления…
+البحث عن تحديثات…
+Rechercher des mises à jour…
+अपडेट देखें…
+アップデートを確認…
+업데이트 확인…
+Buscar actualizaciones…
+
+Release Page
+发布页面
+Страница выпуска
+صفحة الإصدار
+Page des versions
+रिलीज़ पेज
+リリースページ
+릴리스 페이지
+Página de versiones
+
+Install Update
+安装更新
+Установить обновление
+تثبيت التحديث
+Installer la mise à jour
+अपडेट इंस्टॉल करें
+アップデートをインストール
+업데이트 설치
+Instalar actualización
+
+Install Silvex {1}?
+安装 Silvex {1}？
+Установить Silvex {1}?
+تثبيت Silvex {1}؟
+Installer Silvex {1} ?
+Silvex {1} इंस्टॉल करें?
+Silvex {1} をインストールしますか？
+Silvex {1}을 설치할까요?
+¿Instalar Silvex {1}?
+
+Silvex downloads it from GitHub, checks it, then opens again. Your games, saves, mods and settings stay.
+Silvex 会从 GitHub 下载并检查它，然后重新打开。您的游戏、存档、模组和设置都会保留。
+Silvex скачает его с GitHub, проверит и откроется снова. Игры, сохранения, моды и настройки останутся.
+سينزّله Silvex من GitHub ويتحقق منه ثم يُفتح مجددًا. تبقى ألعابك وملفات الحفظ والتعديلات والإعدادات.
+Silvex le télécharge depuis GitHub, le vérifie, puis se rouvre. Vos jeux, sauvegardes, mods et réglages restent.
+Silvex इसे GitHub से डाउनलोड करके जाँचता है, फिर दोबारा खुलता है। आपके गेम, सेव, मॉड और सेटिंग्स बने रहते हैं।
+Silvex が GitHub からダウンロードして確認し、再び開きます。ゲーム、セーブ、Mod、設定はそのまま残ります。
+Silvex가 GitHub에서 내려받아 확인한 뒤 다시 열립니다. 게임, 저장 파일, 모드, 설정은 그대로 유지됩니다.
+Silvex lo descarga de GitHub, lo comprueba y se vuelve a abrir. Tus juegos, partidas, mods y ajustes se conservan.
+
+Installing the update…
+正在安装更新…
+Установка обновления…
+جارٍ تثبيت التحديث…
+Installation de la mise à jour…
+अपडेट इंस्टॉल हो रहा है…
+アップデートをインストール中…
+업데이트 설치 중…
+Instalando la actualización…
+
+Could not reach GitHub. Check your internet connection, then try again.
+无法连接 GitHub。请检查网络连接后重试。
+Не удалось связаться с GitHub. Проверьте подключение к интернету и попробуйте снова.
+تعذّر الوصول إلى GitHub. تحقق من اتصالك بالإنترنت ثم حاول مجددًا.
+Impossible de joindre GitHub. Vérifiez votre connexion internet, puis réessayez.
+GitHub तक नहीं पहुँच सका। अपना इंटरनेट कनेक्शन जाँचें, फिर दोबारा कोशिश करें।
+GitHub に接続できませんでした。インターネット接続を確認して、もう一度お試しください。
+GitHub에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도하세요.
+No se pudo conectar con GitHub. Comprueba tu conexión a internet e inténtalo de nuevo.
+
+The download does not match what GitHub lists, so it was deleted. Nothing was changed. Try again.
+下载的文件与 GitHub 所列不符，已删除。未作任何更改。请重试。
+Загруженный файл не совпадает с указанным на GitHub и удалён. Ничего не изменилось. Попробуйте снова.
+لا يطابق التنزيل ما يذكره GitHub، فحُذف. لم يتغير شيء. حاول مجددًا.
+Le téléchargement ne correspond pas à ce qu’indique GitHub ; il a été supprimé. Rien n’a changé. Réessayez.
+डाउनलोड GitHub की सूची से मेल नहीं खाता, इसलिए हटा दिया गया। कुछ नहीं बदला। फिर कोशिश करें।
+ダウンロードが GitHub の記載と一致しないため削除しました。何も変更されていません。もう一度お試しください。
+다운로드가 GitHub에 표시된 것과 달라 삭제했습니다. 바뀐 것은 없습니다. 다시 시도하세요.
+La descarga no coincide con lo que indica GitHub, así que se eliminó. No cambió nada. Inténtalo de nuevo.

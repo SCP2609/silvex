@@ -11,6 +11,12 @@ https://github.com/sahib453/WinMac (the included engine from version 1.1 on, com
 requests 616, 617, 618, 619, 634 and 635. The water texture
 patch is by autoclave73 in issue 468, based on pull request 353 by 5ame-24)
 
+From version 2.4 on, the included engine is a changed version of WinMac 0.1.19. It is
+not WinMac, and the WinMac contributors neither made nor checked the changes.
+
+Contains code from WinMac by sahib453 and the WinMac contributors
+https://github.com/sahib453/WinMac
+
 Released under GPL-3.0-or-later, without warranty. See LICENSE. Modified in
 December 2026.
 

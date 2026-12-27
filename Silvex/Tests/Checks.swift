@@ -21,6 +21,8 @@ import Foundation
         try airTests()
         try sweepTests(base)
         steadyTests()
+        try modTests(base)
+        try updateTests(base)
         try pcProgramTests(base)
         let files = base.appendingPathComponent("Two Words")
         let backend = base.appendingPathComponent("engine")
@@ -1039,7 +1041,7 @@ import Foundation
         g.sharpScreen = false; g.water = 2; g.viewDistance = 35; g.traffic = 0; g.crowds = 150; g.method = .motion
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
-        g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear
+        g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1058,7 +1060,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D324","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D972","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1138,6 +1140,144 @@ import Foundation
         precondition(plan().note.count <= 23 && p.note.count <= 23)
         print("PASS · steady play: starts light without a fan, one step at a time, gives back, never above the player's own")
     }
+    static func holds(_ fine: Bool,line: Int = #line) { precondition(fine,"line \(line)") }
+    static func modTests(_ base: URL) throws {
+        let fm = FileManager.default, root = base.appendingPathComponent("mod test"), down = root.appendingPathComponent("downloads")
+        try fm.createDirectory(at:down,withIntermediateDirectories:true)
+        // The first bytes of a Windows plugin, with a version block and any text.
+        func plugin(_ text: String = "", version: (UInt8,UInt8) = (0,0), machine: [UInt8] = [0x64,0x86]) -> Data {
+            var d = Data(count:512)
+            d[0] = 0x4D; d[1] = 0x5A; d[0x3C] = 0x80; d[0x80] = 0x50; d[0x81] = 0x45; d[0x84] = machine[0]; d[0x85] = machine[1]
+            for (i,b) in [0xBD,0x04,0xEF,0xFE,0,0,1,0,version.1,0,version.0,0,0,0,0,0].enumerated() { d[0x100+i] = UInt8(b) }
+            return d + Data(text.utf8)
+        }
+        func put(_ path: String,_ data: Data) throws -> URL {
+            let url = down.appendingPathComponent(path)
+            try fm.createDirectory(at:url.deletingLastPathComponent(),withIntermediateDirectories:true)
+            try data.write(to:url)
+            return url
+        }
+        func zip(_ name: String,_ folder: String) throws -> URL {
+            let out = down.appendingPathComponent(name), task = Process()
+            task.executableURL = URL(fileURLWithPath:"/usr/bin/bsdtar")
+            task.arguments = ["-a","-cf",out.path,"-C",down.appendingPathComponent(folder).path,"."]
+            try task.run(); task.waitUntilExit()
+            precondition(task.terminationStatus == 0)
+            return out
+        }
+        func refused(_ lib: inout ModLibrary,_ url: URL,_ part: String) {
+            let before = lib.mods
+            do { try lib.add(url); preconditionFailure("Accepted: \(url.lastPathComponent)") } catch { precondition(error.localizedDescription.contains(part),error.localizedDescription) }
+            precondition(lib.mods == before)
+        }
+        let place = root.appendingPathComponent("Mods")
+        var lib = ModLibrary(place)
+        precondition(lib.active == nil && lib.isOn && lib.mods.isEmpty)
+        // As a mod is really packed: the plugin and its settings in one folder, its host in another, things to read beside them.
+        _ = try put("boat/Boat/mods/BigBoat.dll",plugin("needs ViceHook.dll",version:(1,2)))
+        _ = try put("boat/Boat/mods/BigBoat.ini",Data("speed = 100".utf8))
+        _ = try put("boat/Boat/mods/data/waves.dat",Data("w".utf8))
+        _ = try put("boat/Boat/Host 3/ViceHook.dll",plugin(version:(0,31)))
+        _ = try put("boat/Boat/READ ME FIRST.txt",Data("hello".utf8))
+        _ = try put("boat/Boat/source.zip",Data("zip".utf8))
+        let boat = try zip("boat.zip","boat")
+        try holds(lib.add(boat) == ["Big Boat"])
+        precondition(lib.mods.count == 1 && lib.mods[0].version == "1.2" && lib.mods[0].needsHost && lib.hostVersion == "0.31" && !lib.lacksHost(lib.mods[0]))
+        func on(_ name: String) -> Bool { fm.fileExists(atPath:lib.on.appendingPathComponent(name).path) }
+        precondition(on("BigBoat.dll") && on("BigBoat.ini") && on("data/waves.dat") && on("ViceHook.dll") && !on("READ ME FIRST.txt") && !on("source.zip"))
+        precondition(lib.active == lib.on)
+        // The player's own settings stay when the mod is added again, and an older host does not replace a newer one.
+        let own = lib.on.appendingPathComponent("BigBoat.ini")
+        try Data("speed = 120".utf8).write(to:own)
+        _ = try put("boat/Boat/Host 3/ViceHook.dll",plugin(version:(0,30)))
+        _ = try put("boat/Boat/mods/BigBoat.dll",plugin("needs ViceHook.dll",version:(1,3)))
+        try lib.add(zip("boat2.zip","boat"))
+        try holds(lib.mods.count == 1 && lib.mods[0].version == "1.3" && lib.hostVersion == "0.31" && String(contentsOf:own,encoding:.utf8) == "speed = 120")
+        // Off: nothing of it is left where the engine looks, and its host goes with it. On again: all of it is back.
+        try lib.set(lib.mods[0].id,enabled:false)
+        precondition(lib.active == nil && !on("BigBoat.dll") && !on("data") && !on("ViceHook.dll"))
+        try lib.set(lib.mods[0].id,enabled:true)
+        try holds(on("BigBoat.dll") && on("data/waves.dat") && on("ViceHook.dll") && String(contentsOf:own,encoding:.utf8) == "speed = 120")
+        // A single plugin, one of a name that ends like another's, and what the engine says about them.
+        try lib.add(put("one/Boat.asi",plugin()))
+        lib.beginGame()
+        lib.heard(#"2026-01-01T00:00:00Z  INFO engine::mods: mods: loaded path=Z:\Users\a b\Mods\On\BigBoat.dll"#)
+        precondition(lib.mods[0].last == .loaded && lib.mods[1].last == nil)
+        lib.heard(#"WARN mods: LoadLibraryW failed path=Z:\Mods\On\Boat.asi code=126"#)
+        precondition(lib.mods[1].last == .failed && lib.mods[0].last == .loaded)
+        // Kept for the next start.
+        lib.endGame()
+        precondition(ModLibrary(place).mods == lib.mods)
+        try lib.turn(false); precondition(lib.active == nil); try lib.turn(true)
+        // Two that bring the same file.
+        _ = try put("clash/Other.dll",plugin()); _ = try put("clash/BigBoat.ini",Data())
+        refused(&lib,down.appendingPathComponent("clash"),"Big Boat already brings")
+        // What cannot work, and why.
+        _ = try put("rpf/update.rpf",Data([1])); refused(&lib,down.appendingPathComponent("rpf"),"replaces files inside the game")
+        _ = try put("dx/dxgi.dll",plugin()); refused(&lib,down.appendingPathComponent("dx"),"Metal")
+        _ = try put("loader/dinput8.dll",plugin()); refused(&lib,down.appendingPathComponent("loader"),"only need the mod")
+        _ = try put("empty/read.txt",Data()); refused(&lib,down.appendingPathComponent("empty"),"nothing Silvex can load")
+        refused(&lib,try put("x86/Old.dll",plugin(machine:[0x4C,0x01])),"64-bit")
+        refused(&lib,try put("text/Text.dll",Data("hello".utf8)),"not a Windows plugin")
+        refused(&lib,try put("broken.zip",Data("no zip".utf8)),"Could not unpack")
+        try fm.createDirectory(at:down.appendingPathComponent("link"),withIntermediateDirectories:true)
+        try fm.createSymbolicLink(atPath:down.path + "/link/Evil.dll",withDestinationPath:"/etc/hosts")
+        refused(&lib,try zip("link.zip","link"),"links"); refused(&lib,down.appendingPathComponent("link"),"links")
+        let escape = Process()
+        escape.executableURL = URL(fileURLWithPath:"/usr/bin/python3")
+        escape.arguments = ["-I","-c","import sys,zipfile; z=zipfile.ZipFile(sys.argv[1],'w'); z.writestr('../../Evil.dll',b'MZ'); z.close()",down.path + "/escape.zip"]
+        try escape.run(); escape.waitUntilExit()
+        refused(&lib,down.appendingPathComponent("escape.zip"),"outside its own folder")
+        precondition(!fm.fileExists(atPath:root.path + "/Evil.dll") && !fm.fileExists(atPath:place.path + "/Evil.dll"))
+        for mod in lib.mods { try lib.remove(mod.id) }
+        try holds(lib.mods.isEmpty && !on("BigBoat.dll") && !on("ViceHook.dll") && fm.contentsOfDirectory(atPath:lib.on.path).isEmpty)
+        try holds(!fm.contentsOfDirectory(atPath:place.path).contains { $0.hasPrefix(".adding") })
+        print("PASS · mods are unpacked safely, switched on and off with their settings, and explained when they cannot work")
+    }
+    static func updateTests(_ base: URL) throws {
+        func answer(_ tag: String,digest: String? = "sha256:" + String(repeating:"a",count:64),url: String = "https://github.com/zidhuship/silvex/releases/download/v9/Silvex.dmg") -> Data {
+            var asset: [String:Any] = ["name":"Silvex.dmg","size":5,"browser_download_url":url]
+            asset["digest"] = digest
+            return try! JSONSerialization.data(withJSONObject:["tag_name":tag,"body":"## New\n- **Mods** and `more`, see [this](https://x.y)","assets":[asset],"draft":false,"prerelease":false])
+        }
+        let found = try SelfUpdate.read(answer("v2.10.0"),current:"2.9.1")!
+        precondition(found.version == "2.10.0" && found.sha256.count == 64 && found.notes == "New\n• Mods and more, see this")
+        for same in ["2.4.0","v2.4.0","2.4","2.3.9"] { try holds(SelfUpdate.read(answer(same),current:"2.4.0") == nil) }
+        for bad in [answer("v9.0.0",digest:nil),answer("v9.0.0",digest:"md5:1"),answer("v9.0.0",url:"http://github.com/zidhuship/silvex/releases/download/a"),
+                    answer("v9.0.0",url:"https://github.com.evil.com/zidhuship/silvex/releases/download/a"),answer("v9.0.0",url:"https://github.com/someone/else/releases/download/a"),
+                    answer("nightly"),Data("<html>".utf8)] {
+            do { _ = try SelfUpdate.read(bad,current:"2.4.0"); preconditionFailure("Accepted") } catch {}
+        }
+        // The whole install, with an app of its own on an image of its own.
+        let fm = FileManager.default, root = base.appendingPathComponent("update test"), place = root.appendingPathComponent("Applications")
+        func app(_ version: String,in folder: URL,id: String = "test.silvex.update") throws -> URL {
+            let app = folder.appendingPathComponent("Silvex.app"), inside = app.appendingPathComponent("Contents")
+            try fm.createDirectory(at:inside.appendingPathComponent("MacOS"),withIntermediateDirectories:true)
+            try fm.copyItem(atPath:"/usr/bin/true",toPath:inside.path + "/MacOS/Silvex")
+            try PropertyListSerialization.data(fromPropertyList:["CFBundleIdentifier":id,"CFBundleShortVersionString":version,"CFBundleExecutable":"Silvex","CFBundlePackageType":"APPL"],format:.xml,options:0).write(to:inside.appendingPathComponent("Info.plist"))
+            try tool("/usr/bin/codesign",["--force","--sign","-",app.path])
+            return app
+        }
+        func tool(_ path: String,_ arguments: [String]) throws {
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath:path); task.arguments = arguments
+            task.standardOutput = FileHandle.nullDevice; task.standardError = FileHandle.nullDevice
+            try task.run(); task.waitUntilExit()
+            precondition(task.terminationStatus == 0,path)
+        }
+        func version(_ app: URL) -> String? { (NSDictionary(contentsOf:app.appendingPathComponent("Contents/Info.plist")) as? [String:Any])?["CFBundleShortVersionString"] as? String }
+        let here = try app("1.0",in:place), disk = root.appendingPathComponent("new")
+        _ = try app("1.1",in:disk)
+        let image = root.appendingPathComponent("get/Silvex.dmg")
+        try fm.createDirectory(at:image.deletingLastPathComponent(),withIntermediateDirectories:true)
+        try tool("/usr/bin/hdiutil",["create","-srcfolder",disk.path,"-format","UDZO",image.path])
+        do { try SelfUpdate.install(image,over:here,version:"1.2"); preconditionFailure("Accepted another version") } catch { precondition(error.localizedDescription.contains("not Silvex 1.2"),error.localizedDescription) }
+        precondition(version(here) == "1.0")
+        try SelfUpdate.install(image,over:here,version:"1.1")
+        try holds(version(here) == "1.1" && fm.contentsOfDirectory(atPath:place.path) == ["Silvex.app"])
+        try holds(SelfUpdate.digest(image).count == 64)
+        print("PASS · updates: only a newer, checked download of this project, and the app is replaced whole")
+    }
     static func airTests() throws {
         let easy = Graphics.easy
         defer { Graphics.easy = easy }
@@ -1155,6 +1295,9 @@ import Foundation
         let new = Sample.read(line)!, old = Sample.read("FPS_SAMPLE t=6 duration=1 real=12 generated=48 queue=0 built=5 max_ms=90 us=1")!
         precondition(new.gpuTime == 61.5 && new.delay == 74.2 && old.gpuTime == nil && old.delay == nil && new.total == 60)
         precondition(Sample.read(line.replacingOccurrences(of:"74.2",with:"-1.0"))!.delay == nil)
+        var forty = Graphics.forty
+        precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && fast.environment["WINMAC_FG_TARGET"] == nil)
+        forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
         var run = Benchmark()
         for n in 0...60 { run.record(Sample(real:12,total:60,duration:1,time:Double(n),gpuTime:60,delay:80),settled:true,constrained:false,pressure:n == 30 ? 2 : 0) }
         let report = RunReport(run,profile:fast)!
@@ -1175,7 +1318,7 @@ import Foundation
                 var one = Graphics(preset:id); one.scale = 60; usual.append(one)
                 one = Graphics(preset:id); one.rayTracing = true; usual.append(one)
             }
-            usual += [.air(fine:false),.air(fine:true)]
+            usual += [.air(fine:false),.air(fine:true),.forty]
             for g in usual {
                 let code = SharedSetup(graphics:g).short
                 let back = try SharedSetup.find(code)
@@ -1190,6 +1333,7 @@ import Foundation
                 g.presentHz = maybe(Graphics.rates.randomElement()!); g.method = maybe(FrameMethod.allCases.randomElement()!)
                 for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
                              \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4] { g[keyPath:path] = maybe(Bool.random()) }
+                g.steadyForty = maybe(Bool.random())
                 g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
                 let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"

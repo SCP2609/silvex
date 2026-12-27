@@ -367,6 +367,10 @@ preset_next() {
   # 4x makes as many frames as the screen still has room for, not always three. A warm Mac without a fan renders
   # 8 to 12 frames a second, and the screen now stays near 60 there.
   export WINMAC_METALFX_FG_FILL="${WINMAC_METALFX_FG_FILL:-1}"
+  # A set number of frames on screen, whatever is rendered.
+  case "${WINMAC_FG_TARGET:-}" in ''|40) ;; *) fail 'Invalid number of frames.' ;; esac
+  # Text and the map stay whole in the frames 3x and 4x make.
+  export WINMAC_FG_TEXT="${WINMAC_FG_TEXT:-1}"
   # The game is an app of its own, with Silvex's icon. macOS turns Game Mode on for it in full screen.
   export SILVEX_TITLE='Silvex Game' WINMAC_APP=1 WINMAC_APP_NAME='Silvex Game' SILVEX_GAME_MODE="${SILVEX_FULLSCREEN:-0}"
   if [[ -f "$here/Silvex.icns" ]]; then export WINMAC_APP_ICON="$here/Silvex.icns"; fi

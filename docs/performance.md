@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.3 includes engine 1.3-14. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.4 includes engine 1.3-15. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -25,6 +25,18 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.3
 2. MetalFX Temporal rebuilds it at 1920 × 1080 from several frames.
 3. Frame generation makes the pictures in between, from the motion the game reports.
 4. MetalFX Spatial enlarges the result to every pixel of the display. This is **Sharp full screen** in Graphics. With it off, macOS stretches 1080 lines over the display.
+
+## What changed in 2.4
+
+Engine 1.3-15. It starts from WinMac 0.1.19, which among other things keeps one copy of each graphics program in memory and not two, and checks where the game writes much faster. Silvex's own parts are on top. **None of this has been measured in a game yet.**
+
+**Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
+
+**Steady 40.** `WINMAC_FG_TARGET=40` makes as many frames as 40 a second take. In a calculation with 7 to 20 rendered frames a second, the average is 40 every time. Below 7 the engine reaches its limit of nine made frames. It does not make the game itself faster, and controls still follow the rendered frames.
+
+**Text stays whole.** Made frames move the picture with the world, which tore letters and the map when they could not be taken apart from it. In the engine's own test with letters over a moving picture, 100 % of their pixels were wrong before and none now, on Metal 3 and Metal 4.
+
+We also wrote a frame maker of our own and compared it with the engine's on a made-up scene. The engine's was better on the world, by 38.5 dB against 37.5 dB, so it stays. Ours was much better on text (25 to 36 dB against 7 to 15 dB), so that part went in.
 
 ## What changed in 2.3
 

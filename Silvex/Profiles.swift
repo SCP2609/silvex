@@ -85,6 +85,9 @@ struct Graphics: Codable, Equatable {
     // 4x makes a frame for every refresh of the screen. On unless turned off.
     var fillScreen: Bool?
     var fills: Bool { fg && frames == 4 && fillScreen != false }
+    // Forty frames shown a second in place of one for each refresh: as many made ones as that takes. Off unless turned on.
+    var steadyForty: Bool?
+    var holdsForty: Bool { fills && steadyForty == true }
     /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
     /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
     var longSession: Bool {
@@ -107,6 +110,13 @@ struct Graphics: Codable, Equatable {
         else { g.sharpness = 30; g.darkCorners = false; g.viewDistance = 30; g.traffic = 10; g.crowds = 10 }
         return g
     }
+    /// Forty shown a second, the lightest world to have the most real frames under them, and a third fewer pictures to make
+    /// and to scale than for 60.
+    static var forty: Self {
+        var g = air(fine:false)
+        g.steadyForty = true
+        return g
+    }
     var making: FrameMethod { method ?? .flow }
     /// An M5 without a fan holds about 12 rendered frames once it is warm. Four frames shown for each look smoother there
     /// than two, and a limit of 15 fills a 60 Hz screen exactly and leaves the sound its time.
@@ -116,7 +126,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -125,6 +135,7 @@ struct Graphics: Codable, Equatable {
     /// and macOS then takes most of its power away (measured: 13.7 W cool, 5.1 W hot).
     var tooHot: Bool { Self.easy && fg && pacing > (frames == 4 ? 15 : 20) }
     var motion: String {
+        if holdsForty { return "Makes as many frames as 40 a second take" }
         guard pacing != 0 else { return frames == 1 ? "Only rendered frames" : "\(frames - 1) generated for each rendered frame" }
         return frames == 1 ? "Up to \(pacing) FPS" : "\(pacing) rendered, up to \(pacing * frames) FPS shown"
     }
@@ -188,6 +199,7 @@ struct Graphics: Codable, Equatable {
                    "SILVEX_FG":fg ? "1":"0"]
         if fg { env["SILVEX_FG_MULTIPLIER"] = String(frames) }
         if fg && frames == 4 && fillScreen == false { env["WINMAC_METALFX_FG_FILL"] = "0" }
+        if holdsForty { env["WINMAC_FG_TARGET"] = "40" }
         if fg, let method { env["SILVEX_FG_METHOD"] = method.rawValue }
         for (name,on) in [("STEADY_EDGES",edges),("SMOOTH_LIGHT",light),("SMOOTH_GLASS",glass)] where on {
             env["SILVEX_\(name)"] = "1"
