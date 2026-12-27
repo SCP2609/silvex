@@ -1298,6 +1298,15 @@ import Foundation
         var forty = Graphics.forty
         precondition(forty.environment["WINMAC_FG_TARGET"] == "40" && forty.frames == 4 && forty.custom && forty != fast && forty.render == "960 × 544" && forty.viewPercent == 30 && forty.edges && forty.sharpen == 20 && fast.environment["WINMAC_FG_TARGET"] == nil)
         forty.generate(2); precondition(forty.environment["WINMAC_FG_TARGET"] == nil)
+        // Chosen in an earlier build, it moves along with the set. One that was changed by hand does not.
+        for own in [false,true] {
+            var saved = Library(), g = Graphics.earlierForty[0]
+            if own { g.viewDistance = 77 }
+            saved.games = [Game(name:"A",path:"/a/a.exe",preset:7,graphics:g)]
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".json")
+            try saved.save(to:file)
+            try holds(Library.openForUpgrade(at:file).games[0].graphics == (own ? g : .forty))
+        }
         // It is one of the choices on a MacBook Air M5, in place of the largest picture, and is recognised again.
         let store = Store(preview:true)
         holds(store.picks == [6,7,8,10,40]); store.pick(40)

@@ -197,7 +197,13 @@ struct ModePicker:View {
                         }),height:36,size:14,
                         hint:Self.hint)
                 .disabled(store.locked || store.game?.supportsTuning == false)
-            if selected == nil { Text(tr:"Your own").font(.system(size:13,weight:.medium)).foregroundStyle(Color.accentBlue) }
+            if selected == nil {
+                // Left out where there is no room, rather than one letter under the other.
+                ViewThatFits(in:.horizontal) {
+                    Text(tr:"Your own").font(.system(size:13,weight:.medium)).foregroundStyle(Color.accentBlue).lineLimit(1).fixedSize()
+                    Color.clear.frame(width:0,height:0)
+                }
+            }
         }
     }
 }

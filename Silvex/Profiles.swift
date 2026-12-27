@@ -110,6 +110,8 @@ struct Graphics: Codable, Equatable {
         else { g.sharpness = 30; g.darkCorners = false; g.viewDistance = 30; g.traffic = 10; g.crowds = 10 }
         return g
     }
+    /// What the set was in earlier builds of 2.4.0.
+    static var earlierForty: [Self] { var g = air(fine:false); g.steadyForty = true; return [g] }
     /// Forty shown a second, the lightest world to have the most real frames under them, and a third fewer pictures to make
     /// and to scale than for 60. Measured on a warm MacBook Air M5: 42 to 45 on screen from 9 to 11 real ones at 864 × 480, which
     /// looked blocky in motion. Half of 1080p with softer sharpening is a small step up from there.
@@ -307,6 +309,8 @@ extension Library {
         var value = try JSONDecoder().decode(Library.self,from:raw)
         guard (value.format ?? 1) <= 2 else { throw Problem("Use a newer version of Silvex to open this library.") }
         value.refreshAutomatic()
+        // Steady 40 as it was chosen is Steady 40 as it is now. One the player changed stays theirs.
+        for i in value.games.indices where value.games[i].graphics.map(Graphics.earlierForty.contains) == true { value.games[i].graphics = .forty }
         if value.format == nil {
             let dest = url.deletingLastPathComponent().appendingPathComponent("Library.before-2.0.json")
             if !fm.fileExists(atPath:dest.path) {
