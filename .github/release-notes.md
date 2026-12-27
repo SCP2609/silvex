@@ -32,6 +32,8 @@ The speed, the upscalers, the mods and Steam Link have not been measured in a ga
 
 New here? You also need Apple's free Game Porting Toolkit and your own copy of a compatible game. The [setup guide](https://github.com/zidhuship/silvex#set-up) shows every step. The included engine needs macOS 26.4 or later and an Apple silicon Mac.
 
+**Why is it not signed, and is it malware?** [A plain answer](https://github.com/zidhuship/silvex/blob/main/VISION.md#why-is-the-dmg-not-signed), with the reasons to worry too.
+
 ## Source code
 
 You do not need it to play. `engine-1.3-19-source.tar.gz` is the source of the engine, with its Wine patches. The Wine and library sources the patches apply to are in the [1.2 release](https://github.com/zidhuship/silvex/releases/tag/v1.2). No game files are included.

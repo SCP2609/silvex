@@ -53,7 +53,7 @@ Silvex installs its own engine, tunes the picture for your Mac and starts your o
 > [!IMPORTANT]
 > Silvex contains no game files, download links, keys or saves. Use your own copy of the game, and only open programs you trust: Wine can access the files on your Mac.
 
-**Is it safe?** Silvex has no analytics, asks for no password and does not connect to the internet by itself. It asks GitHub for a new version only when you click **Check for Updates**. Apple has not notarized it, so macOS warns you once. [What is inside, and answers to recent articles](docs/breakdown.md). Download it only from this page.
+**Is it safe?** Silvex has no analytics, asks for no password and does not connect to the internet by itself. It asks GitHub for a new version only when you click **Check for Updates**. Apple has not checked it, so macOS warns you once. Read [why the DMG is not signed, and what to worry about](VISION.md#why-is-the-dmg-not-signed), or [what is inside, and answers to recent articles](docs/breakdown.md). Download it only from this page.
 
 <a id="set-up"></a>
 

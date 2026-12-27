@@ -2,7 +2,7 @@
 
 Some antivirus scanners show a warning for the Silvex disk image. We looked into it, and we believe it is a false alarm. This page explains what sets it off, what we checked, and what we could not confirm.
 
-Checked on 25 December 2026, for Silvex 2.0. Version 2.0.1 has the same Engine, so expect similar warnings.
+Checked on 25 December 2026, for Silvex 2.0. Version 2.0.1 has the same Engine, so expect similar warnings. We have not scanned version 2.4.0 yet. It has a newer Engine, so the numbers can differ.
 
 ## What VirusTotal shows
 
@@ -18,7 +18,7 @@ The results can change as scanners update. [See the current result for the 2.0 d
 
 - **It carries Windows files.** Silvex runs a Windows game on a Mac, so the Engine holds more than 750 Windows files, nearly all of them from Wine. That is unusual inside a Mac app.
 - **The game loader works like a loader.** It puts the game's code into memory and starts programs. Some malware does this too, so scanners are wary of it.
-- **Silvex is not signed with a paid Apple developer account.** Scanners have no known publisher to trust, and macOS shows its own warning.
+- **Silvex is not signed with a paid Apple developer account.** Scanners have no known publisher to trust, and macOS shows its own warning. [Why it is not signed](VISION.md#why-is-the-dmg-not-signed).
 
 Most of the warnings use broad names, such as "MalwareX-gen", not the name of a specific known virus. One scanner says "Reverseshell", so we looked for that directly.
 
@@ -54,12 +54,6 @@ For Silvex 2.0.1 it should show:
 
 ```
 8523af60bbf39f6bb8b9d6db04602c22776403b81c3590c9d05a8041b7c4b78b
-```
-
-For Silvex 2.3.0 it should show:
-
-```
-34d379d673ebeff4462e55268dcbe0e9ca2da7c51101c9c8b05c748d63342089
 ```
 
 If it shows anything else, do not open the file. Other versions have their own checksum in `SHA256SUMS.txt` on the releases page.
