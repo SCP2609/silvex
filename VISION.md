@@ -45,7 +45,7 @@ We did not put any malware in it. But you should not believe that only because w
 **Reasons to worry**
 
 - Apple has not checked it.
-- Some antivirus scanners show a warning. For version 2.4.1 it is [2 of 43](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d), with 20 more that gave no answer. For 2.4.0 it was [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. We found [one small Wine tool](SAFETY.md) that set off warnings and left it out of 2.4.1. Other ordinary Wine files still set some off, and we keep those because games may need them. We think these are false alarms, but only the antivirus companies can confirm that.
+- Some antivirus scanners show a warning. For version 2.4.1 it is [2 of 43](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d), with 20 more that gave no answer. For 2.4.0 it was [4 of 60](https://www.virustotal.com/gui/file/1df1b74e40d87866e8853efb9445c3f322043fe5270ca693ef959b71d0289f66), and for 2.0 it was 7 of 59. We found [one small Wine tool](SECURITY.md) that set off warnings and left it out of 2.4.1. Other ordinary Wine files still set some off, and we keep those because games may need them. We think these are false alarms, but only the antivirus companies can confirm that.
 - Nobody independent has audited it.
 - The engine is built on the maker's own Mac, not in public. You can read its source, but nobody else has yet confirmed that the ready-built file matches it.
 - Silvex runs Windows programs. A bad game copy or a bad mod can read and change your files. Silvex cannot protect you from that.
@@ -59,7 +59,7 @@ We did not put any malware in it. But you should not believe that only because w
 - It goes online only when you click **Check for Updates** or **Install Update**. On macOS older than 26.4, setup also downloads source code and build tools, and asks first.
 - The engine stops the game from using the internet. Mods are not covered.
 
-More detail: [What is inside Silvex](docs/breakdown.md) and [Is Silvex safe?](SAFETY.md)
+More detail: [What is inside Silvex](docs/breakdown.md) and [Is Silvex safe?](SECURITY.md)
 
 ## What should I do?
 

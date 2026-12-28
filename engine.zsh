@@ -77,7 +77,7 @@ count=0 last=5
   now=$(( 5 + 55 * count / facts[files] ))
   if (( now > last && now <= 60 )); then last=$now; percent $now; fi
 done
-# Earlier engines had this Wine tool. Nothing uses it and antivirus programs warn about it (SAFETY.md).
+# Earlier engines had this Wine tool. Nothing uses it and antivirus programs warn about it (SECURITY.md).
 /bin/rm -f "$wine/lib/wine/x86_64-windows/fsutil.exe" "$prefix/drive_c/windows/system32/fsutil.exe"
 percent 60
 

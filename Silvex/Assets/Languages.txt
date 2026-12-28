@@ -1512,15 +1512,15 @@ Afficher la fréquence d’images
 프레임 속도 표시
 Mostrar los FPS
 
-Frames on screen, CPU and GPU, in the corner of the game
-在游戏角落显示屏幕帧数、CPU 和 GPU
-Кадры на экране, CPU и GPU в углу игры
-الإطارات على الشاشة وCPU وGPU في زاوية اللعبة
-Images à l’écran, CPU et GPU, dans un coin du jeu
-गेम के कोने में स्क्रीन के फ़्रेम, CPU और GPU
-画面の FPS、CPU、GPU をゲームの隅に表示
-화면 프레임, CPU, GPU를 게임 구석에 표시
-Fotogramas en pantalla, CPU y GPU, en la esquina del juego
+Frames on screen, CPU and GPU, in the right corner of the game
+在游戏右上角显示屏幕帧数、CPU 和 GPU
+Кадры на экране, CPU и GPU в правом углу игры
+الإطارات على الشاشة وCPU وGPU في الزاوية اليمنى من اللعبة
+Images à l’écran, CPU et GPU, dans le coin droit du jeu
+गेम के दाएँ कोने में स्क्रीन के फ़्रेम, CPU और GPU
+画面の FPS、CPU、GPU をゲームの右隅に表示
+화면 프레임, CPU, GPU를 게임 오른쪽 구석에 표시
+Fotogramas en pantalla, CPU y GPU, en la esquina derecha del juego
 
 Ask about open apps
 询问已打开的应用
@@ -6802,15 +6802,15 @@ Vise 40 images par seconde à l’écran, avec moins d’images à créer que po
 화면에서 초당 40프레임을 목표로 하며, 60보다 만들 그림이 적습니다
 Apunta a 40 fotogramas por segundo en pantalla, con menos imágenes que crear que para 60
 
-Three sets made for a Mac without a fan
-为无风扇 Mac 准备的三套设置
-Три набора для Mac без вентилятора
-ثلاث مجموعات لأجهزة Mac بلا مروحة
-Trois réglages pour un Mac sans ventilateur
-बिना पंखे वाले Mac के लिए तीन सेट
-ファンのない Mac 向けの 3 つの設定
-팬이 없는 Mac을 위한 세 가지 설정
-Tres ajustes para un Mac sin ventilador
+Four sets made for a Mac without a fan
+为无风扇 Mac 准备的四套设置
+Четыре набора для Mac без вентилятора
+أربع مجموعات لأجهزة Mac بلا مروحة
+Quatre réglages pour un Mac sans ventilateur
+बिना पंखे वाले Mac के लिए चार सेट
+ファンのない Mac 向けの 4 つの設定
+팬이 없는 Mac을 위한 네 가지 설정
+Cuatro ajustes para un Mac sin ventilador
 
 Makes as many frames as 40 a second take
 按每秒 40 帧所需数量生成帧
@@ -7312,15 +7312,15 @@ Metal HUD
 Metal HUD
 Metal HUD
 
-Nothing is drawn over the game
-游戏画面上不显示任何内容
-Поверх игры ничего не рисуется
-لا يُعرض شيء فوق اللعبة
-Rien n’est affiché par-dessus le jeu
-गेम के ऊपर कुछ नहीं दिखता
-ゲームの上には何も表示しません
-게임 위에 아무것도 표시하지 않습니다
-No se muestra nada sobre el juego
+No figures. Only the Silvex name, in the left corner
+不显示数据，仅在左上角显示 Silvex 名称
+Без показателей. Только имя Silvex в левом углу
+بلا أرقام. اسم Silvex فقط في الزاوية اليسرى
+Aucun chiffre. Seulement le nom Silvex, dans le coin gauche
+कोई आँकड़े नहीं। केवल बाएँ कोने में Silvex का नाम
+数値なし。左隅に Silvex の名前だけを表示
+수치 없음. 왼쪽 구석에 Silvex 이름만 표시
+Sin cifras. Solo el nombre Silvex, en la esquina izquierda
 
 Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart
 Apple 自带的数据：每个显示的帧（含生成帧）、图形时间、内存和图表
@@ -7961,3 +7961,73 @@ Ce réglage et l’upscaler changent aussitôt, même en jeu
 これとアップスケーラーは、プレイ中でもすぐに切り替わります
 이 설정과 업스케일러는 플레이 중에도 바로 바뀝니다
 Esto y el escalador cambian al instante, también mientras juegas
+
+Best picture
+最佳画质
+Лучшая картинка
+أفضل صورة
+Meilleure image
+सबसे अच्छी तस्वीर
+最高画質
+최고 화질
+Mejor imagen
+
+The finest picture and a longer view, at 40 frames a second on screen. The warmest of the four
+最精细的画面和更远的视野，屏幕上每秒 40 帧。四套中发热最多
+Самая чёткая картинка и дальний обзор при 40 кадрах в секунду на экране. Греет Mac сильнее остальных трёх
+أدق صورة ورؤية أبعد، بمعدل 40 إطارًا في الثانية على الشاشة. الأكثر تسخينًا بين الأربع
+L'image la plus fine et une vue plus lointaine, à 40 images par seconde à l'écran. Le plus chaud des quatre
+सबसे बारीक तस्वीर और ज़्यादा दूर का दृश्य, स्क्रीन पर 40 फ़्रेम प्रति सेकंड। चारों में सबसे गर्म
+最も精細な映像と遠い視界。画面上は毎秒 40 フレーム。4 つの中で最も熱くなります
+가장 섬세한 화면과 더 먼 시야, 화면에 초당 40프레임. 네 가지 중 가장 뜨거워집니다
+La imagen más fina y una vista más lejana, a 40 fotogramas por segundo en pantalla. El que más calienta de los cuatro
+
+Fine detail
+精细细节
+Мелкие детали
+التفاصيل الدقيقة
+Détails fins
+बारीक विवरण
+細かいディテール
+미세 디테일
+Detalle fino
+
+Gives back the fine lines and textures MetalFX leaves soft
+还原 MetalFX 处理后偏软的细线和纹理
+Возвращает тонкие линии и текстуры, которые MetalFX оставляет мягкими
+يعيد الخطوط الدقيقة والتفاصيل التي يتركها MetalFX باهتة
+Rend les lignes fines et les textures que MetalFX laisse floues
+MetalFX से नरम रह गई बारीक रेखाएँ और बनावट वापस लाता है
+MetalFX でぼやける細い線や質感を取り戻します
+MetalFX가 흐리게 남긴 가는 선과 질감을 되살립니다
+Recupera las líneas finas y texturas que MetalFX deja suaves
+
+Needs a Sharpness above 0
+需要锐度大于 0
+Нужна резкость выше 0
+يحتاج إلى حدة أعلى من 0
+Demande une netteté supérieure à 0
+शार्पनेस 0 से ऊपर होनी चाहिए
+シャープネスを 0 より大きくしてください
+선명도가 0보다 커야 합니다
+Necesita una nitidez mayor que 0
+
+HDR
+HDR
+HDR
+HDR
+HDR
+HDR
+HDR
+HDR
+HDR
+
+The game's own HDR picture. A MacBook Air shows it only while its screen is below full brightness
+游戏自带的 HDR 画面。MacBook Air 只有在屏幕未调到最高亮度时才能显示
+Собственная HDR-картинка игры. MacBook Air показывает её, только пока яркость экрана ниже максимальной
+صورة HDR الخاصة باللعبة. يعرضها MacBook Air فقط عندما يكون سطوع الشاشة أقل من الحد الأقصى
+L'image HDR du jeu. Un MacBook Air ne l'affiche que si la luminosité de l'écran est sous le maximum
+गेम की अपनी HDR तस्वीर। MacBook Air इसे तभी दिखाता है जब स्क्रीन की चमक पूरी से कम हो
+ゲーム本来の HDR 映像。MacBook Air では画面の明るさが最大未満のときだけ表示されます
+게임 자체의 HDR 화면. MacBook Air에서는 화면 밝기가 최대보다 낮을 때만 표시됩니다
+La imagen HDR del propio juego. Un MacBook Air la muestra solo con el brillo de la pantalla por debajo del máximo

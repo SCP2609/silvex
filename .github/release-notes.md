@@ -1,21 +1,24 @@
-# Silvex 2.4.1
+# Silvex 2.5.0
 
-**One file behind the antivirus warnings is out.** Four of 60 scanners warned about the 2.4.0 disk image. We scanned the engine piece by piece and found a file that sets them off: `fsutil.exe`, a tiny tool that comes with Wine and makes a second name for a file. We read its code and found nothing harmful in it. Nothing in Silvex uses it, so engine 1.3-20 leaves it out. Everything else in the engine is the same.
+This version is about the picture.
 
-Warnings remain: [2 of 43 scanners](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d), Avira and WithSecure, still warn about this version, so at least one more file sets them off. Twenty others gave no answer. [What we found and what we could not check](https://github.com/zidhuship/silvex/blob/main/SAFETY.md).
+- **Fine detail.** Thin lines and textures that MetalFX leaves soft come back. It is on by itself, and you can change it while you play.
+- **Best picture.** A new set for a MacBook Air M5: the finest picture the game can render, a longer view and steadier light, aiming at 40 frames a second on screen. It is the warmest set, and we have not measured it in a game yet.
+- **HDR.** The game's own HDR picture, now also with 3x and 4x frame generation. It is a new switch, off by default, and not tested in a game yet. A MacBook Air's own screen has only a little room for HDR, and none at full brightness.
+- **Quicker 3x and 2x.** With 3x, a real frame is now shown at once, as with 4x, and no picture is made that your screen has no time to show. 2x can do the same: turn on **Quick response**. It is off there because the usual way gives cleaner edges.
+- **Cleaner made frames while you move.** Dark doors, fences and posts no longer leave black pieces behind, and what they uncover is filled in better. They are also as sharp as the real frames, so the picture no longer switches between sharp and soft.
+- **Everything from 2.4:** a choice of upscalers, Steady 40, quicker controls with made frames on, saves you can send, mods and controllers.
 
-We tested this engine without a game. Your games, saves and settings stay. Everything new in 2.4 is on the [2.4.0 page](https://github.com/zidhuship/silvex/releases/tag/v2.4.0).
+Your games, saves and settings stay. [What each setting does](https://github.com/zidhuship/silvex/blob/main/docs/guide.md) and [the exact values and measurements](https://github.com/zidhuship/silvex/blob/main/docs/performance.md#best-picture).
 
 ## Install or update
 
 1. Quit Silvex and your game. Open **Silvex.dmg** and drag **Silvex** onto **Applications**.
 2. Apple has not notarized Silvex, so macOS blocks it the first time. If you downloaded it from this page and want to go on, open **System Settings → Privacy & Security** and choose **Open Anyway**.
-3. In Silvex, open **Setup** and update the engine.
+3. In Silvex, open **Setup** and update the engine. Fine detail and HDR with 3x and 4x need the new one.
 
 New here? You also need Apple's free Game Porting Toolkit and your own copy of a compatible game. The [setup guide](https://github.com/zidhuship/silvex#set-up) shows every step. The included engine needs macOS 26.4 or later and an Apple silicon Mac.
 
-**Why is it not signed, and is it malware?** [A plain answer](https://github.com/zidhuship/silvex/blob/main/VISION.md#why-is-the-dmg-not-signed), with the reasons to worry too.
-
 ## Source code
 
-You do not need it to play. `engine-1.3-20-source.tar.gz` is the source of the engine, with its Wine patches. The Wine and library sources the patches apply to are in the [1.2 release](https://github.com/zidhuship/silvex/releases/tag/v1.2). No game files are included.
+You do not need it to play. `engine-1.3-25-source.tar.gz` is the source of the engine, with its Wine patches. The Wine and library sources the patches apply to are in the [1.2 release](https://github.com/zidhuship/silvex/releases/tag/v1.2). No game files are included.

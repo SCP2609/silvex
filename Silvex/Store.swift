@@ -137,10 +137,10 @@ enum Session {
         didSet {
             guard persistent else { return }
             do { try library.save() } catch { problem = error.localizedDescription }
-            // The two settings that also change while the game runs.
+            // The three settings that also change while the game runs.
             if tracking, library.graphics.live != oldValue.graphics.live {
                 writeLive()
-                log.note("Upscaler: " + library.graphics.upscales.name + (library.graphics.extraSharp == true ? ", extra sharpening" : ""))
+                log.note("Upscaler: " + library.graphics.upscales.name + (library.graphics.extraSharp == true ? ", extra sharpening" : library.graphics.details ? ", fine detail" : ""))
             }
         }
     }

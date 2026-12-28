@@ -227,7 +227,7 @@ extension Graphics {
     var summary: String {
         "\(base.name), \(render) to \(output.name), \(fg ? "\(frames)x frames, \(making.name)" : "no made frames"), limit \(pacing == 0 ? "auto" + (resolvedRate().map { " (\($0))" } ?? "") : String(pacing))"
             + ", view \(viewPercent) %, traffic \(trafficPercent) %, crowds \(crowdPercent) %, water \(waterLevel), sharpness \(sharpen)"
-            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40"),(isQuick,"quick response"),(fills && !isQuick,"quick response off"),(upscaler != nil,upscales.name),(extraSharp == true,"extra sharpening")].filter(\.0).map { ", " + $0.1 }.joined()
+            + [(edges,"steady edges"),(light,"smooth light"),(glass,"smooth glass"),(richPlants == true,"rich plants"),(richLight == true,"rich light"),(sharpScreen == false,"no screen scaling"),(longSession,"long session"),(traces,"ray tracing"),(fsr4 == true,"FSR 4"),(scaling != nil,"\(enlarged.rawValue) scaling"),(motionBlur == true,"motion blur"),(fg && frames == 4 && !fills,"no screen filling"),(holdsForty,"steady 40"),(isQuick,"quick response"),(fills && !isQuick,"quick response off"),(upscaler != nil,upscales.name),(extraSharp == true,"extra sharpening"),(details,"fine detail"),(hdr == true,"HDR")].filter(\.0).map { ", " + $0.1 }.joined()
     }
 }
 

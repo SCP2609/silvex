@@ -18,7 +18,7 @@
 Silvex sets up the engine, tunes the picture for your Mac and starts the game you own. It uses its own engine, and it is open source.
 
 - **Smoother motion** with 2x, 3x and 4x frame generation
-- **Sharp picture** with MetalFX or FSR
+- **Sharp picture** with MetalFX or FSR, and finer detail on top
 - **Steady play** that eases the load before a warm Mac slows down
 - **Controller, keyboard and mouse**, mods, and saves you can share
 - **Nine languages**, no account and no analytics
@@ -46,7 +46,7 @@ Tested on one Mac only, a MacBook Air M5 with 16 GB. The game itself draws far f
 ## More
 
 - [Guide](docs/guide.md): picture settings, controls, Steam Link, mods, saves, troubleshooting
-- [Is it safe?](SAFETY.md) and [what is inside](docs/breakdown.md)
+- [Is it safe?](SECURITY.md) and [what is inside](docs/breakdown.md)
 - [Vision](VISION.md) · [Measurements](docs/performance.md) · [Get help](https://t.me/+HoHORj9xV2QzY2E9)
 
 <a id="build-silvex"></a>

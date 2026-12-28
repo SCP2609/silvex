@@ -52,8 +52,8 @@ enum Counter: String, CaseIterable, Hashable {
     var name: String { switch self { case .off: "Off"; case .silvex: "Silvex"; case .metal: "Metal HUD" } }
     var detail: String {
         switch self {
-        case .off: "Nothing is drawn over the game"
-        case .silvex: "Frames on screen, CPU and GPU, in the corner of the game"
+        case .off: "No figures. Only the Silvex name, in the left corner"
+        case .silvex: "Frames on screen, CPU and GPU, in the right corner of the game"
         case .metal: "Apple's own figures: every frame shown, made ones too, graphics time, memory and a chart"
         }
     }
@@ -81,6 +81,8 @@ struct Options: Codable {
         var env = ["WINMAC_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
          "WINMAC_MOUSE_PAD":mouse ? "1":"0", "WINMAC_STEER_RAMP":smoothing ? "1":"0",
          "WINMAC_METAL_FPS_OVERLAY":counter == .silvex ? "1":"0"]
+        // The name stays in the left corner with every choice. The figures, Silvex's or Apple's, are on the right.
+        env["SILVEX_HUD_LABEL"] = "1"
         if counter == .metal { env["SILVEX_METAL_HUD"] = "1" }
         return env
     }

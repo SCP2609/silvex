@@ -345,6 +345,15 @@ preset_next() {
   # What builds the full picture from the rendered one: a start value each, which SILVEX_LIVE can change during play.
   case "${SILVEX_UPSCALER:-metalfx}" in metalfx|fsr3|fsr1|bicubic|bilinear) export SILVEX_UPSCALER="${SILVEX_UPSCALER:-metalfx}" ;; *) fail 'Invalid upscaler option.' ;; esac
   case "${SILVEX_CAS:-0}" in 0|1) export SILVEX_CAS="${SILVEX_CAS:-0}" ;; *) fail 'Invalid sharpening option.' ;; esac
+  # The fine detail MetalFX leaves soft, in place of plain sharpening. Another upscaler or CAS has its own.
+  case "${SILVEX_FINE_DETAIL:-1}" in 0|1) export SILVEX_FINE_DETAIL="${SILVEX_FINE_DETAIL:-1}" ;; *) fail 'Invalid detail setting.' ;; esac
+  # The game's own HDR picture, where the screen has room above white. Highlights are rolled off into what the screen can show
+  # at that moment, and the map and text stay at the brightness of plain white. The made frames take the finished picture whole.
+  case "${SILVEX_HDR:-0}" in
+    0) export WINMAC_HDR=0 ;;
+    1) export WINMAC_HDR=1 WINMAC_HDR_CAP="${WINMAC_HDR_CAP:-1}" WINMAC_HDR_TONE_MAP="${WINMAC_HDR_TONE_MAP:-1}" WINMAC_HDR_HUD="${WINMAC_HDR_HUD:-1}" WINMAC_METALFX_FG_SCENE=0 ;;
+    *) fail 'Invalid HDR option.' ;;
+  esac
   # Plugins the player added in Silvex, loaded from their own folder. Nothing goes into the game's folder.
   unset WINMAC_MODS WINMAC_MODS_DIR
   if [[ -n "${SILVEX_MODS:-}" ]]; then
@@ -379,6 +388,13 @@ preset_next() {
   # for stay on the fast cores. Both are WinMac's, off there by default. Not in the other sets, so that they can be compared.
   if [[ "${WINMAC_FG_TARGET:-}" == 40 ]]; then
     export WINMAC_HOT_CODE="${WINMAC_HOT_CODE:-1}" WINMAC_METAL_THREAD_PRIORITY="${WINMAC_METAL_THREAD_PRIORITY:-1}"
+  fi
+  # A MacBook Air has four fast cores. The game's 13 job threads took all of them, and the few threads that every frame
+  # passes through waited. They now go first. In the engine's own test on a MacBook Air M5: 73 ms a frame, not 81.
+  if [[ -z "${WINMAC_THREAD_ORDER:-}" ]]; then
+    case "$(/usr/sbin/sysctl -n hw.model 2>/dev/null) $(/usr/sbin/system_profiler SPHardwareDataType 2>/dev/null)" in
+      *MacBookAir*|*'Model Name: MacBook Air'*) export WINMAC_THREAD_ORDER=1 ;;
+    esac
   fi
   # Made frames after the newest real one, which then waits for nothing, in place of between two.
   case "${WINMAC_FG_AHEAD:-0}" in 0|1) ;; *) fail 'Invalid response setting.' ;; esac

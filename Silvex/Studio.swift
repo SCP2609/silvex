@@ -93,9 +93,14 @@ struct GraphicsPanel: View {
                 GlassPicker(choices:config.qualities.map { ($0.0,$0.1) },selected:Binding<Int?>(get:{ config.qualities.first { $0.0 == config.percent }?.0 },set:{ store.library.graphics.scale = $0 }),height:26)
             }
         }
+        if store.modernEngine && store.game?.linked != true && (Self.brighter || config.hdr == true) {
+            option("HDR","The game's own HDR picture. A MacBook Air shows it only while its screen is below full brightness",\.hdr,usual:false)
+        }
         if store.hasFSR4 { option("FSR 4","AMD's upscaler in place of MetalFX. Steadier thin lines, and slower",\.fsr4,usual:false) }
     }
-    /// The only two settings here that also change while the game runs.
+    /// A screen that can show more than plain white: always on a MacBook Pro, with room below full brightness on an Air.
+    private static var brighter: Bool { NSScreen.screens.contains { $0.maximumPotentialExtendedDynamicRangeColorComponentValue > 1 } }
+    /// The only settings here that also change while the game runs.
     @ViewBuilder private var upscaling:some View {
         let config = store.library.graphics
         if store.modernEngine && config.base.temporal && !(config.fsr4 == true && store.hasFSR4) && store.game?.linked != true {
@@ -106,14 +111,19 @@ struct GraphicsPanel: View {
                 reset:config.extraSharp == true ? { store.library.graphics.extraSharp = nil } : nil) {
                 Toggle(tr("Extra sharpening"),isOn:Binding(get:{config.extraSharp == true},set:{store.library.graphics.extraSharp = $0 ? true : nil})).toggleStyle(.switch)
             }
+            if config.upscales == .metalfx && config.extraSharp != true {
+                Row(title:"Fine detail",detail:config.sharpen > 0 ? "Gives back the fine lines and textures MetalFX leaves soft" : "Needs a Sharpness above 0",reset:config.fineDetail == false ? { store.library.graphics.fineDetail = nil } : nil) {
+                    Toggle(tr("Fine detail"),isOn:Binding(get:{config.details},set:{store.library.graphics.fineDetail = $0 ? nil : false})).toggleStyle(.switch).disabled(config.sharpen == 0)
+                }
+            }
         }
     }
     /// The sets for this kind of Mac, one click each.
     @ViewBuilder private var air:some View {
         if Graphics.easy && store.modernEngine {
-            let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true), forty = Graphics.forty
-            Row(title:"MacBook Air M5",detail:now == forty ? "Aims at 40 frames a second on screen, with fewer pictures to make than 60" : now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : "Three sets made for a Mac without a fan") {
-                GlassPicker(choices:[(0,"Steady 40"),(1,"Performance"),(2,"Quality")],selected:Binding<Int?>(get:{ now == forty ? 0 : now == fast ? 1 : now == fine ? 2 : nil },set:{ store.library.graphics = $0 == 0 ? .forty : .air(fine:$0 == 2) }),height:26)
+            let now = store.library.graphics, fast = Graphics.air(fine:false), fine = Graphics.air(fine:true), forty = Graphics.forty, best = Graphics.best
+            Row(title:"MacBook Air M5",detail:now == forty ? "Aims at 40 frames a second on screen, with fewer pictures to make than 60" : now == fast ? "The most real frames: the lightest world, and no effects" : now == fine ? "A finer picture in a light world. A little slower and warmer" : now == best ? "The finest picture and a longer view, at 40 frames a second on screen. The warmest of the four" : "Four sets made for a Mac without a fan") {
+                GlassPicker(choices:[(0,"Steady 40"),(1,"Performance"),(2,"Quality"),(3,"Best picture")],selected:Binding<Int?>(get:{ now == forty ? 0 : now == fast ? 1 : now == fine ? 2 : now == best ? 3 : nil },set:{ store.library.graphics = $0 == 0 ? .forty : $0 == 3 ? .best : .air(fine:$0 == 2) }),height:26)
             }.disabled(store.locked || !store.canTune).padding(.top,8)
         }
     }
@@ -170,11 +180,13 @@ struct GraphicsPanel: View {
             GlassPicker(Binding(get:{config.frames},set:{store.library.graphics.generate($0)}),[(1,"Off"),(2,"2x"),(3,"3x"),(4,"4x")])
                 .disabled(!config.base.temporal || !Graphics.modern)
         }
-        if store.modernEngine && Graphics.modern && config.frames == 4 {
+        if store.modernEngine && Graphics.modern && config.fg {
             Row(title:"Quick response",detail:config.isQuick ? "Each real frame is shown at once, and the next pictures are predicted" : "Made frames sit between two real ones. Cleaner edges, but the controls lag by most of a frame",
                 reset:undo(config.quickResponse != nil) { $0.quickResponse = nil }) {
-                Toggle(tr("Quick response"),isOn:Binding(get:{config.isQuick},set:{ on in store.library.graphics.quickResponse = on ? nil : false })).toggleStyle(.switch).disabled(!config.fills)
+                Toggle(tr("Quick response"),isOn:Binding(get:{config.isQuick},set:{ on in store.library.graphics.quickResponse = on == (config.frames > 2) ? nil : on })).toggleStyle(.switch).disabled(!config.canBeQuick)
             }
+        }
+        if store.modernEngine && Graphics.modern && config.frames == 4 {
             option("Fill the screen","Makes a frame for every refresh. Off shows fewer frames and responds a little quicker",\.fillScreen)
         }
         if store.modernEngine {

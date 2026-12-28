@@ -67,12 +67,17 @@ struct Graphics: Codable, Equatable {
     var upscales: Upscaler { upscaler ?? .metalfx }
     // AMD's CAS sharpening on the finished picture, before the made frames. Off unless turned on.
     var extraSharp: Bool?
+    // The detail MetalFX leaves soft, given back after it in place of plain sharpening. On unless turned off.
+    var fineDetail: Bool?
+    var details: Bool { fineDetail != false && upscales == .metalfx && extraSharp != true && fsr4 != true && base.temporal && sharpen > 0 }
+    // The game's own HDR picture, on a screen that shows more than white. Off unless turned on.
+    var hdr: Bool?
     /// The share of the full height AMD's quality modes render. Ultra Performance is below what 3x and 4x need.
     var qualities: [(Int,String)] {
         [(min(most,66),"Quality"),(59,"Balanced"),(50,"Performance")] + (frames > 2 ? [] : [(33,"Ultra Performance")])
     }
     /// Both for the engine while the game runs. FSR 4 is a part of its own, which has no such choice.
-    var live: String { fsr4 == true ? "" : "up=\(upscales.rawValue)\ncas=\(extraSharp == true ? 1 : 0)\n" }
+    var live: String { fsr4 == true ? "" : "up=\(upscales.rawValue)\ncas=\(extraSharp == true ? 1 : 0)\ndetail=\(fineDetail == false ? 0 : 1)\n" }
     // Hardware ray tracing in place of the engine's estimated light. Off unless turned on.
     var rayTracing: Bool?
     // Blur in motion, and the darker picture while aiming. Off unless turned on.
@@ -99,9 +104,11 @@ struct Graphics: Codable, Equatable {
     // Forty frames shown a second in place of one for each refresh: as many made ones as that takes. Off unless turned on.
     var steadyForty: Bool?
     var holdsForty: Bool { fills && steadyForty == true }
-    // Made frames after the newest real one in place of between two: the real one waits for nothing. On unless turned off.
+    // Made frames after the newest real one in place of between two: the real one waits for nothing. On with 3x and 4x unless
+    // turned off. Off with 2x unless turned on: MetalFX makes its one frame between two real ones, with cleaner edges.
     var quickResponse: Bool?
-    var isQuick: Bool { fills && quickResponse != false }
+    var canBeQuick: Bool { fg && (frames < 4 || fillScreen != false) }
+    var isQuick: Bool { canBeQuick && (quickResponse ?? (frames > 2)) }
     /// The lighter set for playing long on a warm Mac. Measured on a hot MacBook Air M5 at 4x, against Smooth 1080:
     /// 9.5 rendered frames a second in place of 8.3, about 20 % less graphics energy for each, 54 on screen.
     var longSession: Bool {
@@ -122,6 +129,15 @@ struct Graphics: Codable, Equatable {
         g.screenBlur = false; g.heatHaze = false
         if fine { g.scale = 58; g.sharpness = 35; g.steadyEdges = true }
         else { g.sharpness = 30; g.darkCorners = false; g.viewDistance = 30; g.traffic = 10; g.crowds = 10 }
+        return g
+    }
+    /// The best picture a MacBook Air M5 makes at 40 shown a second. The processor holds each frame back there (105 ms a frame,
+    /// 48 of them graphics, at 864 × 480), so the finest render costs less than it looks: two thirds of 1080p, the size FSR and
+    /// MetalFX call Quality. A longer view than Steady 40, all the fixes for edges and light, and no effect that softens.
+    static var best: Self {
+        var g = air(fine:true)
+        g.scale = 66; g.sharpness = 25; g.viewDistance = 50
+        g.smoothLight = true; g.steadyForty = true
         return g
     }
     /// What the set was in earlier builds of 2.4.0.
@@ -145,7 +161,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil || upscaler != nil || extraSharp == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil || upscaler != nil || extraSharp == true || fineDetail == false || hdr == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -232,7 +248,9 @@ struct Graphics: Codable, Equatable {
         else {
             if let upscaler { env["SILVEX_UPSCALER"] = upscaler.rawValue }
             if extraSharp == true { env["SILVEX_CAS"] = "1" }
+            if fineDetail == false { env["SILVEX_FINE_DETAIL"] = "0" }
         }
+        if hdr == true { env["SILVEX_HDR"] = "1" }
         if traces { env["SILVEX_RAYS"] = "1" }
         if motionBlur == true { env["SILVEX_MOTION_BLUR"] = "1" }
         if aimShade == true { env["SILVEX_AIM_SHADE"] = "1" }

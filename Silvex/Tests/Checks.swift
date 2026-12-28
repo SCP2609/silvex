@@ -1049,7 +1049,7 @@ import Foundation
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
         g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true; g.quickResponse = false
-        g.upscaler = .bilinear; g.extraSharp = true
+        g.upscaler = .bilinear; g.extraSharp = true; g.fineDetail = true; g.hdr = true
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1068,7 +1068,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D52488","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D472392","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1105,6 +1105,9 @@ import Foundation
         precondition(!p.memoryLow)
         p = plan(); feed(&p,30,12,.nominal,pressed:true)
         precondition(p.memoryLow)
+        // 12 from the first second, cool or not. 15 did no better: in the open world all of them end near 8.
+        p = plan(); feed(&p,300,12,.nominal); precondition(p.rate == 12)
+        p = plan(limit:10); precondition(p.rate == 10)
         // With a fan nothing changes until it is needed, and all of it is given back.
         p = plan(fanless:false,limit:30)
         precondition(p.level == 0 && p.file == "note=Cool\n")
@@ -1152,12 +1155,12 @@ import Foundation
     static func counterTests() throws {
         // One of the two counters at a time, and what earlier versions saved still says the same.
         var o = try JSONDecoder().decode(Options.self,from:Data(#"{"sensitivity":1,"mouse":true,"smoothing":true,"hud":false}"#.utf8))
-        holds(o.counter == .off && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == nil)
+        holds(o.counter == .off && o.environment["SILVEX_HUD_LABEL"] == "1" && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == nil)
         o.counter = .metal
-        holds(o.counter == .metal && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == "1")
+        holds(o.counter == .metal && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "0" && o.environment["SILVEX_METAL_HUD"] == "1" && o.environment["SILVEX_HUD_LABEL"] == "1")
         let back = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(o)); holds(back.counter == .metal)
         o.counter = .silvex
-        holds(o.counter == .silvex && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "1" && o.environment["SILVEX_METAL_HUD"] == nil)
+        holds(o.counter == .silvex && o.environment["WINMAC_METAL_FPS_OVERLAY"] == "1" && o.environment["SILVEX_METAL_HUD"] == nil && o.environment["SILVEX_HUD_LABEL"] == "1")
         holds(Options().counter == .silvex)
         print("PASS · Silvex's counter, Apple's Metal HUD or none")
     }
@@ -1413,12 +1416,20 @@ import Foundation
         // 4x responds at once unless told otherwise. 2x has no such frames.
         holds(forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == "1" && fast.isQuick && fast.environment["WINMAC_FG_AHEAD"] == "1")
         forty.quickResponse = false; holds(!forty.isQuick && forty.environment["WINMAC_FG_AHEAD"] == nil); forty.quickResponse = nil
-        var asked = fast; asked.fillScreen = false; holds(!asked.isQuick); asked.fillScreen = nil; asked.quickResponse = false; holds(!asked.isQuick && asked.custom); asked.quickResponse = nil; asked.generate(2); holds(!asked.isQuick)
+        var asked = fast; asked.fillScreen = false; holds(!asked.isQuick); asked.fillScreen = nil; asked.quickResponse = false; holds(!asked.isQuick && asked.custom); asked.quickResponse = nil; asked.generate(2); holds(!asked.isQuick && asked.environment["WINMAC_FG_AHEAD"] == nil)
+        asked.quickResponse = true; holds(asked.isQuick && asked.environment["WINMAC_FG_AHEAD"] == "1"); asked.quickResponse = nil
+        asked.generate(3); holds(asked.isQuick && asked.environment["WINMAC_FG_AHEAD"] == "1" && !asked.fills); asked.generate(1); holds(!asked.isQuick)
         // The upscaler: a start value, the same for the engine to read during play, and nothing of it beside FSR 4.
         var up = fast
-        holds(up.environment["SILVEX_UPSCALER"] == nil && up.live == "up=metalfx\ncas=0\n")
+        holds(up.environment["SILVEX_UPSCALER"] == nil && up.live == "up=metalfx\ncas=0\ndetail=1\n" && up.details && up.environment["SILVEX_FINE_DETAIL"] == nil && up.environment["SILVEX_HDR"] == nil)
+        up.fineDetail = false; up.hdr = true
+        holds(up.custom && !up.details && up.live == "up=metalfx\ncas=0\ndetail=0\n" && up.environment["SILVEX_FINE_DETAIL"] == "0" && up.environment["SILVEX_HDR"] == "1" && up.summary.contains("HDR"))
+        up.fineDetail = nil; up.hdr = nil
+        // The best picture: the largest render the game takes at 1080p, forty shown a second.
+        let best = Graphics.best
+        holds(best.render == "1264 × 720" && best.holdsForty && best.details && best.edges && best.light && best.viewPercent == 50 && best.custom)
         up.upscaler = .fsr3; up.extraSharp = true
-        holds(up.custom && up.environment["SILVEX_UPSCALER"] == "fsr3" && up.environment["SILVEX_CAS"] == "1" && up.live == "up=fsr3\ncas=1\n" && up.summary.contains("FSR 3.1, extra sharpening"))
+        holds(up.custom && up.environment["SILVEX_UPSCALER"] == "fsr3" && up.environment["SILVEX_CAS"] == "1" && !up.details && up.live == "up=fsr3\ncas=1\ndetail=1\n" && up.summary.contains("FSR 3.1, extra sharpening"))
         up.fsr4 = true; holds(up.environment["SILVEX_UPSCALER"] == nil && up.live.isEmpty); up.fsr4 = nil
         holds(up.qualities.map(\.0) == [66,59,50]); up.generate(2); up.scale = 33
         holds(up.qualities.map(\.0) == [66,59,50,33] && up.percent == 33 && up.environment["SILVEX_SCALE"] == "33"); up.generate(4); holds(up.percent == 45)
@@ -1459,7 +1470,7 @@ import Foundation
                 var one = Graphics(preset:id); one.scale = 60; usual.append(one)
                 one = Graphics(preset:id); one.rayTracing = true; usual.append(one)
             }
-            usual += [.air(fine:false),.air(fine:true),.forty]
+            usual += [.air(fine:false),.air(fine:true),.forty,.best]
             for g in usual {
                 let code = SharedSetup(graphics:g).short
                 let back = try SharedSetup.find(code)
@@ -1475,7 +1486,7 @@ import Foundation
                 for path in [\Graphics.generation,\.extraDetail,\.lightWorld,\.sharpScreen,\.steadyEdges,\.smoothLight,\.smoothGlass,\.screenBlur,\.darkCorners,
                              \.heatHaze,\.richPlants,\.richLight,\.fillScreen,\.rayTracing,\.motionBlur,\.aimShade,\.fsr4] { g[keyPath:path] = maybe(Bool.random()) }
                 g.steadyForty = maybe(Bool.random()); g.quickResponse = maybe(Bool.random())
-                g.upscaler = maybe(Upscaler.allCases.randomElement()!); g.extraSharp = maybe(Bool.random())
+                g.upscaler = maybe(Upscaler.allCases.randomElement()!); g.extraSharp = maybe(Bool.random()); g.fineDetail = maybe(Bool.random()); g.hdr = maybe(Bool.random())
                 g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
                 let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"

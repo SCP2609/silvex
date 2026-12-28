@@ -2,7 +2,7 @@
 
 What limits the frame rate, what each setting changes, and how to measure it. Figures marked *measured* come from a fanless MacBook Air M5 with 16 GB, sound on. Everything else is a starting point to test.
 
-This page describes the engine that comes with Silvex 1.1 and later. Version 2.4.1 includes engine 1.3-20. It is 1.3-19 without one unused Wine tool. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
+This page describes the engine that comes with Silvex 1.1 and later. Version 2.5.0 includes engine 1.3-25, which adds Fine detail, HDR with 3x and 4x, and Quick response with 2x and 3x. If Silvex built the engine on your Mac, you have the previous one: it has 60 Hz frame generation in place of 2x, 3x and 4x.
 
 ## What limits the frame rate
 
@@ -32,11 +32,17 @@ Engine 1.3-19. This is Silvex's own engine, open source, built on an earlier pro
 
 **Quick response.** Until now 3x and 4x made their frames between two real ones. That needs the later one to be done first, and it then waited until the made ones were shown. It now shows a real frame at once and predicts the pictures after it from its own motion, until the next real one is done. In the engine's own present, with 100 ms from frame to frame and next to no graphics work, a real frame went to the screen 43 ms after the title handed it over before, and 2 to 3 ms now. The time the game itself needs for a frame stays, and it is most of the delay on a warm MacBook Air.
 
+**2x and 3x.** From engine 1.3-21 the same works there, with one or two made frames for each real one. Each is made for the refresh it will be seen at, and one the screen has no refresh for is left out: 3x at 30 rendered frames on a 60 Hz screen makes one, not two. In a test with 100 ms a frame, the engine handed a real frame of 3x to the screen after 2 ms, where it took 32 ms before *(measured, not in a game)*. It is on with 3x. With 2x it is off, because MetalFX makes its one frame between two real ones with cleaner edges.
+
 What it costs is certainty. On a made-up scene with known pictures, half a frame ahead: 32 dB against the true picture, where holding the last frame gave 23 dB. Frames between two real ones came to 39 dB there. A made picture takes 0.8 ms of graphics time at 1080p on a MacBook Air M5. The effect in the game has not been measured. The session log now has the time from the game to the screen for every minute.
 
 It is now on with every 4x set, not only Steady 40. In a 9-minute session with it off, the way to the screen took 25 to 167 ms *(measured, averages of a minute)*. The effect of having it on has not been measured in the game.
 
 **A choice of upscaler.** See [Upscalers](#upscalers).
+
+**As sharp as the real frames.** A frame made ahead was read from the real one with a plain average of four pixels, which left it softer. From engine 1.3-25 it is read more sharply. In a made-up 1080p scene with fine texture, made frames had 93 to 99 % of the true picture's sharpness in most cases, and now have 97 to 102 %. How close they come to the true picture is otherwise the same. Each takes 1.04 ms of graphics time on a MacBook Air M5, against 0.87 ms. This was measured without the game.
+
+**Black pieces behind moving things.** Text on the screen is kept in its place in made frames. Until engine 1.3-22 a pixel counted as text when it looked the same in two frames, and a dark door or fence that passes does that by chance, so pieces of it stayed behind. Now it has to stand still in three real frames. On a made-up scene with a mesh and thin posts, the pixels that are clearly wrong half a frame ahead went from 2.6, 2.5 and 4.0 % (slow, medium, very fast) to 0.8, 1.1 and 3.2 % *(measured, not in a game)*. Text that has just appeared can shake for its first three real frames.
 
 **Frames at their own time.** 3x and 4x used to space their frames evenly between two rendered ones. A 60 Hz screen often cannot show them evenly: at 12 rendered frames and 3x, one picture stays for one refresh and the next for two, so even motion looked uneven. Each picture now shows the moment it is on screen for.
 
@@ -48,11 +54,44 @@ It is now on with every 4x set, not only Steady 40. In a 9-minute session with i
 
 The first version of that, in engine 1.3-15, took dark or slowly moving parts of the world for text now and then, and held them still for a moment. On a real picture moved like a camera pan, up to 160 pixels of a made frame were wrong. It now also asks whether moving with the world would explain a pixel, and none are.
 
+**Who gets the fast cores.** A MacBook Air has four. The game asks for its 13 job threads to run ahead of nearly everything, so they took all four while the few threads that every frame passes through waited. On a MacBook Air, Silvex now starts the engine with `WINMAC_THREAD_ORDER=1`, which turns that order around. In the engine's own stand-in for a busy frame on an M5: 73 ms in place of 81 *(measured, without the game)*. The gain in the game has not been measured. `WINMAC_THREAD_ORDER=0` turns it off.
+
 **One session, measured.** Quality 1080 with 4x on the MacBook Air M5, open world, minutes 4 to 6 on engine 1.3-15: 8.8 to 9.5 rendered FPS, 48 to 52 on screen, at macOS's thermal pressure level 2. A rendered frame took about 120 ms, and the graphics chip worked for about 50 of them. So the processor and the heat are the limit there. A session on engine 1.3-14 with the same settings gave 8 to 10.
 
 **Steady 40, one session.** At 864 × 480 on engine 1.3-15, minutes 4 and 5 in the open world: 8.6 and 9.9 rendered FPS, 42 and 45 on screen, at the same thermal pressure. Later a rendered frame took 88 ms, 38 of them on the graphics chip. The two sessions were not in the same places, so the difference is not proof. Two pauses of 0.5 and 0.7 seconds were in it as well. It has since moved to 960 × 544, which has not been measured.
 
 We also wrote a frame maker of our own and compared it with the engine's on a made-up scene. The engine's was better on the world, by 38.5 dB against 37.5 dB, so it stays. Ours was much better on text (25 to 36 dB against 7 to 15 dB), so that part went in.
+
+## Best picture
+
+For a MacBook Air M5: **Graphics → MacBook Air M5 → Best picture**. The aim is the finest picture at 35 to 40 frames a second on screen, not more frames. **We have not measured it in a game yet.**
+
+| Setting | Value | Why |
+| --- | --- | --- |
+| Resolution, Render scale | 1080p, 66% (1264 × 720) | The most the game can render. In the last session at 864 × 480 a frame took about 105 ms, 48 of them on the graphics chip *(measured)*, so there is room for a finer one |
+| Upscaler | MetalFX | Closest to the true picture in our test |
+| Fine detail, Sharpness | On, 25 | See below |
+| Steady edges, Smooth light and shade | On | Fewer blinking wires, less grain |
+| View distance | 50% | Steady 40 has 30% |
+| Traffic, Crowds | 15% | These cost processor time, which is what is short |
+| Frame generation | 4x Smart, 40 a second | The real frame goes to the screen first, then the made ones |
+| Background blur, Heat haze | Off | They soften the picture |
+| Screen scaling | Edge | Sharper than MetalFX's, for half the time |
+
+If the Mac gets hot, **Steady play** makes the world lighter by itself. For fewer pauses, use Steady 40.
+
+**HDR** is a switch of its own on the same page. The game then draws its HDR10 picture. Highlights are rolled off into what the screen can show at that moment, and the map and text stay at normal white. The built-in screen of a MacBook Air has no room above white at full brightness, and at most twice white when it is dimmed. With HDR on, the last step to the screen is MetalFX's, not Edge.
+
+## Fine detail
+
+MetalFX builds a full picture from several small ones, and leaves thin lines and textures a little soft. Plain sharpening makes everything harder. Fine detail looks at the 5 × 5 pixels around each one, sees which way an edge runs, and uses weights made for that case. The weights come from shapes and letters that our own program draws, with no game pictures in them. `tools/macos/detail/train.sh` in the engine's source makes them again.
+
+| After MetalFX | Beside the true picture | Edges, 1 is as sharp as the true ones | Graphics time for a real frame |
+| --- | --- | --- | --- |
+| Sharpening, as before | 32.9 dB | 0.75 | 0.2 ms |
+| **Fine detail** | 33.4 dB | 0.86 | 0.7 ms |
+
+*Measured* on made-up scenes and still pictures that were not used for the weights, 864 × 486 and 1114 × 626 to 1080p to 2940 × 1654, MacBook Air M5. **Not from a game.** The cost: what still changes between two frames of a still picture grows by 7 to 20%. Turn it off in Graphics → **Fine detail**, or with `SILVEX_FINE_DETAIL=0`.
 
 ## Upscalers
 
@@ -68,7 +107,7 @@ The game calls its upscaler once in every real frame. Silvex's engine answers th
 
 *Measured* on a made-up scene with a known true picture, 864 × 486 to 1080p, MacBook Air M5. **Not from a game.** So on this Mac, FSR 3.1 is no way to more frames. It is there to compare, and for scenes where MetalFX leaves trails.
 
-**How to choose.** Graphics → **Upscaler** and **Extra sharpening** (AMD's CAS). Both also change while the game runs, within about a second. From Terminal: `SILVEX_UPSCALER=fsr3 SILVEX_CAS=1` for the start, and lines such as `up=fsr1` or `cas=0` in the file that `SILVEX_LIVE` names. The session log has a line for each change.
+**How to choose.** Graphics → **Upscaler** and **Extra sharpening** (AMD's CAS). Both, and Fine detail, also change while the game runs, within about a second. From Terminal: `SILVEX_UPSCALER=fsr3 SILVEX_CAS=1` for the start, and lines such as `up=fsr1`, `cas=0` or `detail=0` in the file that `SILVEX_LIVE` names. The session log has a line for each change.
 
 **Quality presets.** Graphics → **Upscaling quality** sets the render scale, for any of the methods. This one needs a new start of the game.
 

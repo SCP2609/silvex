@@ -19,7 +19,7 @@ assert HOME.startswith(b"/Users/"), "Pack from a normal user account."
 BUILT = ("metal/x86_64-unix/winmac_metal.so", "metal/x86_64-unix/winmac-msc-worker", "metal/x86_64-unix/dualsense-volume",
          "metal/x86_64-windows/winmac_metal.dll", "metal/arm64-unix/winmac_metal.dylib", "metal/gpu-family", "metal/winmac-family.h")
 
-# Wine's own small tools that nothing here starts and that antivirus programs take for malware. SAFETY.md says why.
+# Wine's own small tools that nothing here starts and that antivirus programs take for malware. SECURITY.md says why.
 LEFT_OUT = {"fsutil.exe"}
 
 def run(*command):

@@ -18,7 +18,7 @@ NEUTRAL = b"/Users/" + b"_" * (len(HOME) - 7)
 APPLE = {"d3d10", "d3d11", "d3d12", "d3d12core", "dxgi", "nvapi64", "nvngx-on-metalfx"}
 LIBRARIES = {"libSDL2-2.0.0", "libfreetype.6", "libgmp.10", "libgnutls.30", "libhogweed.6", "libnettle.8"}
 
-# Wine's own small tools that nothing here starts and that antivirus programs take for malware. SAFETY.md says why.
+# Wine's own small tools that nothing here starts and that antivirus programs take for malware. SECURITY.md says why.
 LEFT_OUT = {"fsutil.exe"}
 
 def run(*command, **options):
