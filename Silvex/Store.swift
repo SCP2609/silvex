@@ -214,7 +214,7 @@ enum Session {
     @Published var clearing = false
     @Published var mods = ModLibrary()
     @Published var modNote = ""
-    /// The saves the game has now, and the .silvex files in Silvex's own folder.
+    /// The saves the game has now, and the .svx files in Silvex's own folder.
     @Published var currentSave: SaveInfo?
     @Published var saveCopies = [SaveCopyFile]()
     @Published var savesRead = false
@@ -436,7 +436,7 @@ enum Session {
         panel.title = tr("Add a Save")
         panel.directoryURL = FileManager.default.urls(for:.downloadsDirectory,in:.userDomainMask).first
         panel.allowsMultipleSelection = true
-        panel.allowedContentTypes = [UTType(filenameExtension:SaveFiles.ending) ?? .data]
+        panel.allowedContentTypes = SaveFiles.endings.map { UTType(filenameExtension:$0) ?? .data }
         if panel.runModal() == .OK { addSaves(panel.urls) }
     }
     /// From the page, a drop or a double-click in Finder. The file is checked and copied first, and used only after a yes.

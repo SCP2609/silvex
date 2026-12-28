@@ -132,7 +132,7 @@ import Combine
             store.currentSave = SaveInfo(title:"00000000",name:"",made:Date(),saved:Date().addingTimeInterval(-300),saves:16,bytes:6_100_000)
             store.savesRead = true
             store.saveCopies = [("Before the last mission",.copy,-7200.0),("Alex, chapter 4",.added,-90000.0),("Automatic",.automatic,-600.0)].map { name,origin,ago in
-                SaveCopyFile(url:URL(fileURLWithPath:"/" + name + ".silvex"),info:SaveInfo(title:"00000000",name:name,made:Date(),saved:Date().addingTimeInterval(ago),saves:15,bytes:6_000_000,origin:origin),size:0) }
+                SaveCopyFile(url:URL(fileURLWithPath:"/" + name + ".svx"),info:SaveInfo(title:"00000000",name:name,made:Date(),saved:Date().addingTimeInterval(ago),saves:15,bytes:6_000_000,origin:origin),size:0) }
             store.mods = ModLibrary(URL(fileURLWithPath:ProcessInfo.processInfo.environment["SILVEX_MODS_FOLDER"] ?? "/var/empty/mods"))
             if args[2] == "live" {
                 store.page = .setup
@@ -252,7 +252,7 @@ import Combine
         menu.addItem(withTitle:"", action:nil, keyEquivalent:"").submenu = file
         NSApp.mainMenu = menu
     }
-    // A .silvex file, opened in Finder. When that starts Silvex, the file comes before there is anything to show it in.
+    // A .svx file, opened in Finder. When that starts Silvex, the file comes before there is anything to show it in.
     private var filesToOpen = [URL]()
     func application(_ application:NSApplication,open urls:[URL]) {
         let saves = urls.filter { $0.isFileURL }

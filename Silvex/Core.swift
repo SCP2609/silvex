@@ -276,7 +276,7 @@ struct Job {
             return Job(script:file, arguments:check ? ["--check"] : ["--silvex",String(library.preset.legacy)], environment:env)
         }
         let root = URL(fileURLWithPath: library.engine).resolvingSymlinksInPath().standardizedFileURL
-        guard !library.engine.isEmpty, fm.fileExists(atPath:root.appendingPathComponent(".winmac-root").path),
+        guard !library.engine.isEmpty, [".silvex-root",".winmac-root"].contains(where:{ fm.fileExists(atPath:root.appendingPathComponent($0).path) }),
               fm.isExecutableFile(atPath:root.appendingPathComponent("tools/macos/repro-native.sh").path) else {
             throw Problem("The engine was not found. Open Setup to install it.")
         }

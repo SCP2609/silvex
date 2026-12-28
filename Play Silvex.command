@@ -14,7 +14,7 @@ next=0
 base=$stack_base
 export PATH="/opt/homebrew/opt/rustup/bin:/opt/homebrew/bin:$PATH"
 
-# Steam Link shows the controller of a phone, TV or handheld as an Xbox 360 pad made by Steam. SDL, which reads the pads,
+# Steam Link shows the controller of a phone, TV or handheld as a 360 pad made by Steam. SDL, which reads the pads,
 # leaves that one out unless it is told not to.
 export SDL_GAMECONTROLLER_ALLOW_STEAM_VIRTUAL_GAMEPAD=1
 
@@ -490,7 +490,7 @@ public_choice() {
 
 # Every file the seven patches touch is compared with what they should make of it. Nothing is changed.
 check_source() {
-  [[ -f "$engine/.winmac-root" && -x "$engine/tools/macos/repro-native.sh" ]] ||
+  [[ ( -f "$engine/.silvex-root" || -f "$engine/.winmac-root" ) && -x "$engine/tools/macos/repro-native.sh" ]] ||
     fail 'The engine is missing. Open Setup in Silvex to install it.'
   # The ready-built engine is checked as one archive when it is installed, and needs no Git.
   [[ ! -f "$engine/.silvex-prebuilt" ]] && (( ! next )) || return 0

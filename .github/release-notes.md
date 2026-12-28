@@ -1,8 +1,13 @@
-# Silvex 2.5.0
+# Silvex 2.5.1
 
-This version brings a better picture, new settings for the MacBook Air M5, a smaller download and clearer help when something goes wrong.
+A small update to 2.5.0.
 
-## New features
+## New in 2.5.1
+
+- **Save files end in .svx.** Saves you send or keep now have a short ending of their own. Older `.silvex` files still open.
+- **Clearer names.** The controls page and the settings use plainer names for controllers and button pictures.
+
+## New features in 2.5
 
 - **Fine detail.** Thin lines and textures that MetalFX leaves soft come back. It is on by itself, and you can change it while you play.
 - **New Automatic settings for a MacBook Air M5.** A 720p picture with 2x frame generation, richer plants and light, and no background blur or dark corners. Other Macs keep their settings, and so do games where you chose your own.
@@ -10,7 +15,7 @@ This version brings a better picture, new settings for the MacBook Air M5, a sma
 - **HDR.** The game's own HDR picture, now also with 3x and 4x frame generation. It is a new switch, off by default, and not tested in a game yet. A MacBook Air's own screen has only a little room for HDR, and none at full brightness.
 - **Quicker 3x and 2x.** With 3x, a real frame is now shown at once, as with 4x, and no picture is made that your screen has no time to show. 2x can do the same: turn on **Quick response**. It is off there because the usual way gives cleaner edges.
 - **Cleaner made frames while you move.** Dark doors, fences and posts no longer leave black pieces behind, and what they uncover is filled in better. They are also as sharp as the real frames, so the picture no longer switches between sharp and soft.
-- **Lighter ray tracing.** With **Hardware ray tracing** on, an M5 gets the game's shapes ready with less work. By [Texasforever48](https://github.com/Texasforever48). A small part of a frame, and not measured in a game yet.
+- **Lighter ray tracing.** With **Hardware ray tracing** on, an M5 gets the game's shapes ready with less work. A small part of a frame, and not measured in a game yet.
 - **A smaller download.** The engine inside is about a fifth smaller. Only data for programmers was left out, no part of the engine.
 - **Clearer help after a crash.** Silvex now compares your game folder with the game's own list of files and tells you if some are missing or damaged. **Copy Details** keeps the crash itself.
 - **New window names.** The launcher is **Silvex**, and the game window and its Dock icon are **Silvex Launcher**.

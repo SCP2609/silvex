@@ -3,7 +3,7 @@ import Compression
 import CryptoKit
 import Foundation
 
-/// What a .silvex file says about itself, readable without opening the save in it.
+/// What a .svx file says about itself, readable without opening the save in it.
 struct SaveInfo: Codable, Equatable {
     /// How it came to be: the player's own copy, one Silvex made, or one from somebody else.
     enum Origin: String, Codable { case copy, automatic, replaced, added }
@@ -25,7 +25,7 @@ struct SaveCopyFile: Identifiable, Equatable {
     var id: String { url.lastPathComponent }
 }
 
-/// The game's saves as one file with the ending .silvex, to keep or to send to somebody else who plays with Silvex.
+/// The game's saves as one file with the ending .svx, to keep or to send to somebody else who plays with Silvex.
 ///
 /// In it are the newest complete version of each save and nothing about the player, the Mac or the game's own files. The file
 /// is sealed: Silvex opens it, other launchers do not, and one that was damaged or changed on its way is refused before
@@ -34,7 +34,9 @@ struct SaveCopyFile: Identifiable, Equatable {
 ///
 /// Layout: "SILVEXS1", the length of the description (4 bytes), the description as JSON, 16 random bytes, the sealed data.
 enum SaveFiles {
-    static let ending = "silvex"
+    static let ending = "svx"
+    /// Files from before 2.5.1 end in .silvex. They are the same inside and go on working.
+    static let endings = [ending,"silvex"]
     static let type = "io.github.zidhuship.silvex.save"
     private static let mark = Data("SILVEXS1".utf8)
     private static let most = 256 << 20, mostFiles = 4000
@@ -137,7 +139,7 @@ enum SaveFiles {
     private static func split(_ data: Data) throws -> (info: SaveInfo, head: Data, salt: Data, sealed: Data) {
         let data = Data(data)
         guard data.prefix(mark.count) == mark else {
-            throw data.prefix(6) == mark.prefix(6) ? Problem("This save file is from a newer Silvex. Update Silvex first.") : Problem("This is not a Silvex save file. Silvex opens files that end in .silvex.")
+            throw data.prefix(6) == mark.prefix(6) ? Problem("This save file is from a newer Silvex. Update Silvex first.") : Problem("This is not a Silvex save file. Silvex opens files that end in .svx.")
         }
         guard data.count > 12 else { throw damaged }
         let length = (0..<4).reduce(0) { $0 | Int(data[8+$1]) << (8*$1) }
@@ -210,7 +212,7 @@ enum SaveFiles {
     /// The copies in `folder`, newest first. A file that cannot be read is left out, not deleted.
     static func list(_ folder: URL) -> [SaveCopyFile] {
         ((try? FileManager.default.contentsOfDirectory(at:folder,includingPropertiesForKeys:[.fileSizeKey],options:.skipsHiddenFiles)) ?? [])
-            .filter { $0.pathExtension.lowercased() == ending }
+            .filter { endings.contains($0.pathExtension.lowercased()) }
             .compactMap { url in (try? describe(url)).map { SaveCopyFile(url:url,info:$0,size:(try? url.resourceValues(forKeys:[.fileSizeKey]).fileSize) ?? 0) } }
             .sorted { ($0.info.made,$0.id) > ($1.info.made,$1.id) }
     }

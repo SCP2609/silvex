@@ -73,7 +73,7 @@ struct GraphicsPanel: View {
         let base = store.profile(config.base)
         Heading("Picture","sparkles.tv")
         Row(title:"Resolution",detail:!Graphics.supportsSeriesX ? "1440p and 4K need 24 GB of memory and an M3 Pro or better"
-                : config.output.seriesX ? "Runs the game as on an Xbox Series X. Needs more memory and runs warmer"
+                : config.output.seriesX ? "Runs the game as on a Series X console. Needs more memory and runs warmer"
                 : config.upscaler == nil ? "What MetalFX builds from each frame" : nil,
             reset:undo(config.output != base.output) { $0.show(base.output) }) {
             GlassPicker(Binding(get:{config.output},set:{ var next = config; next.show($0); store.library.graphics = next }),

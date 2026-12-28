@@ -1942,15 +1942,15 @@ Connectez une manette
 컨트롤러 연결
 Conecta un mando
 
-Pair DualSense, DualShock or Xbox over Bluetooth, or plug it in.
-通过蓝牙配对 DualSense、DualShock 或 Xbox 手柄，或用线连接。
-Подключите DualSense, DualShock или Xbox по Bluetooth или кабелем.
-اقرن DualSense أو DualShock أو Xbox عبر بلوتوث، أو وصّله بسلك.
-Jumelez une DualSense, DualShock ou Xbox en Bluetooth, ou branchez-la.
-DualSense, DualShock या Xbox को Bluetooth से जोड़ें, या केबल लगाएँ।
-DualSense、DualShock、Xbox を Bluetooth でペアリングするか、ケーブルで接続します。
-DualSense, DualShock, Xbox를 Bluetooth로 연결하거나 케이블로 꽂으세요.
-Enlaza un DualSense, DualShock o Xbox por Bluetooth, o conéctalo por cable.
+Pair your controller over Bluetooth, or plug it in.
+通过蓝牙配对您的手柄，或用线连接。
+Подключите контроллер по Bluetooth или кабелем.
+اقرن وحدة التحكم عبر بلوتوث، أو وصّلها بسلك.
+Jumelez votre manette en Bluetooth, ou branchez-la.
+अपना कंट्रोलर Bluetooth से जोड़ें, या केबल लगाएँ।
+コントローラーを Bluetooth でペアリングするか、ケーブルで接続します。
+컨트롤러를 Bluetooth로 연결하거나 케이블로 꽂으세요.
+Enlaza tu mando por Bluetooth, o conéctalo por cable.
 
 Press a button to test it.
 按任意按钮进行测试。
@@ -7592,15 +7592,15 @@ Dernière partie {1}
 저장 {1}개
 {1} partidas
 
-Drop a .silvex file here
-将 .silvex 文件拖到这里
-Перетащите сюда файл .silvex
-أفلت ملف ‎.silvex هنا
-Déposez un fichier .silvex ici
-.silvex फ़ाइल यहाँ छोड़ें
-.silvex ファイルをここにドロップ
-여기에 .silvex 파일을 놓으세요
-Suelta aquí un archivo .silvex
+Drop a .svx file here
+将 .svx 文件拖到这里
+Перетащите сюда файл .svx
+أفلت ملف ‎.svx هنا
+Déposez un fichier .svx ici
+.svx फ़ाइल यहाँ छोड़ें
+.svx ファイルをここにドロップ
+여기에 .svx 파일을 놓으세요
+Suelta aquí un archivo .svx
 
 Silvex also keeps a copy by itself after each game, the newest {1}.
 Silvex 还会在每次游戏后自动保留副本，最多保留最新 {1} 份。
@@ -7622,15 +7622,15 @@ Bon à savoir
 알아 두세요
 Conviene saber
 
-A .silvex file opens in Silvex only. It holds the saves of the game, and nothing about you, your Mac or the game's own files.
-.silvex 文件只能在 Silvex 中打开。它包含游戏存档，不含您、您的 Mac 或游戏自身文件的任何信息。
-Файл .silvex открывается только в Silvex. В нём сохранения игры и ничего о вас, вашем Mac или файлах самой игры.
-يُفتح ملف ‎.silvex في Silvex فقط. يحتوي على ملفات حفظ اللعبة، ولا شيء عنك أو عن جهاز Mac أو ملفات اللعبة نفسها.
-Un fichier .silvex ne s’ouvre que dans Silvex. Il contient les sauvegardes du jeu, et rien sur vous, votre Mac ou les fichiers du jeu.
-.silvex फ़ाइल केवल Silvex में खुलती है। इसमें गेम के सेव हैं, आपके, आपके Mac या गेम की फ़ाइलों के बारे में कुछ नहीं।
-.silvex ファイルは Silvex でのみ開けます。中身はゲームのセーブだけで、あなたや Mac、ゲーム本体の情報は含みません。
-.silvex 파일은 Silvex에서만 열립니다. 게임 저장만 들어 있고, 사용자나 Mac, 게임 파일에 대한 정보는 없습니다.
-Un archivo .silvex solo se abre en Silvex. Contiene las partidas del juego y nada sobre ti, tu Mac o los archivos del juego.
+A .svx file opens in Silvex only. It holds the saves of the game, and nothing about you, your Mac or the game's own files.
+.svx 文件只能在 Silvex 中打开。它包含游戏存档，不含您、您的 Mac 或游戏自身文件的任何信息。
+Файл .svx открывается только в Silvex. В нём сохранения игры и ничего о вас, вашем Mac или файлах самой игры.
+يُفتح ملف ‎.svx في Silvex فقط. يحتوي على ملفات حفظ اللعبة، ولا شيء عنك أو عن جهاز Mac أو ملفات اللعبة نفسها.
+Un fichier .svx ne s’ouvre que dans Silvex. Il contient les sauvegardes du jeu, et rien sur vous, votre Mac ou les fichiers du jeu.
+.svx फ़ाइल केवल Silvex में खुलती है। इसमें गेम के सेव हैं, आपके, आपके Mac या गेम की फ़ाइलों के बारे में कुछ नहीं।
+.svx ファイルは Silvex でのみ開けます。中身はゲームのセーブだけで、あなたや Mac、ゲーム本体の情報は含みません。
+.svx 파일은 Silvex에서만 열립니다. 게임 저장만 들어 있고, 사용자나 Mac, 게임 파일에 대한 정보는 없습니다.
+Un archivo .svx solo se abre en Silvex. Contiene las partidas del juego y nada sobre ti, tu Mac o los archivos del juego.
 
 Before you play with another save, Silvex keeps a copy of yours. Both of you need the same version of the game.
 在您使用其他存档之前，Silvex 会保留您的副本。双方需要相同版本的游戏。
@@ -7772,15 +7772,15 @@ Ce fichier est endommagé ou a été modifié. Demandez qu’on vous le renvoie.
 이 저장 파일은 손상되었거나 변경되었습니다. 다시 보내 달라고 하세요. 바뀐 것은 없습니다.
 Este archivo está dañado o fue modificado. Pide que te lo envíen de nuevo. No cambió nada.
 
-This is not a Silvex save file. Silvex opens files that end in .silvex.
-这不是 Silvex 存档文件。Silvex 打开以 .silvex 结尾的文件。
-Это не файл сохранения Silvex. Silvex открывает файлы с окончанием .silvex.
-هذا ليس ملف حفظ Silvex. يفتح Silvex الملفات المنتهية بـ ‎.silvex.
-Ce n’est pas une sauvegarde Silvex. Silvex ouvre les fichiers qui finissent par .silvex.
-यह Silvex सेव फ़ाइल नहीं है। Silvex .silvex वाली फ़ाइलें खोलता है।
-Silvex のセーブファイルではありません。Silvex は .silvex で終わるファイルを開きます。
-Silvex 저장 파일이 아닙니다. Silvex는 .silvex로 끝나는 파일을 엽니다.
-No es una partida de Silvex. Silvex abre archivos que terminan en .silvex.
+This is not a Silvex save file. Silvex opens files that end in .svx.
+这不是 Silvex 存档文件。Silvex 打开以 .svx 结尾的文件。
+Это не файл сохранения Silvex. Silvex открывает файлы с окончанием .svx.
+هذا ليس ملف حفظ Silvex. يفتح Silvex الملفات المنتهية بـ ‎.svx.
+Ce n’est pas une sauvegarde Silvex. Silvex ouvre les fichiers qui finissent par .svx.
+यह Silvex सेव फ़ाइल नहीं है। Silvex .svx वाली फ़ाइलें खोलता है।
+Silvex のセーブファイルではありません。Silvex は .svx で終わるファイルを開きます。
+Silvex 저장 파일이 아닙니다. Silvex는 .svx로 끝나는 파일을 엽니다.
+No es una partida de Silvex. Silvex abre archivos que terminan en .svx.
 
 This save file is from a newer Silvex. Update Silvex first.
 此存档文件来自更新版本的 Silvex。请先更新 Silvex。
@@ -8082,15 +8082,15 @@ Otra copia de Silvex está ejecutando un juego o una instalación. Ciérrala pri
 1440p와 4K에는 24GB 메모리와 M3 Pro 이상이 필요합니다
 1440p y 4K necesitan 24 GB de memoria y un M3 Pro o mejor
 
-Runs the game as on an Xbox Series X. Needs more memory and runs warmer
-以 Xbox Series X 的方式运行游戏。需要更多内存，发热也更多
-Запускает игру как на Xbox Series X. Нужно больше памяти, и Mac греется сильнее
-يشغّل اللعبة كما على Xbox Series X. يحتاج ذاكرة أكثر ويسخن أكثر
-Le jeu tourne comme sur une Xbox Series X. Demande plus de mémoire et chauffe plus
-गेम Xbox Series X की तरह चलता है। ज़्यादा मेमोरी लगती है और Mac ज़्यादा गर्म होता है
-Xbox Series X と同じ形で動かします。メモリを多く使い、熱くなります
-Xbox Series X처럼 게임을 실행합니다. 메모리를 더 쓰고 더 뜨거워집니다
-Ejecuta el juego como en una Xbox Series X. Necesita más memoria y calienta más
+Runs the game as on a Series X console. Needs more memory and runs warmer
+以 Series X 的方式运行游戏。需要更多内存，发热也更多
+Запускает игру как на Series X. Нужно больше памяти, и Mac греется сильнее
+يشغّل اللعبة كما على Series X. يحتاج ذاكرة أكثر ويسخن أكثر
+Le jeu tourne comme sur une Series X. Demande plus de mémoire et chauffe plus
+गेम Series X की तरह चलता है। ज़्यादा मेमोरी लगती है और Mac ज़्यादा गर्म होता है
+Series X と同じ形で動かします。メモリを多く使い、熱くなります
+Series X처럼 게임을 실행합니다. 메모리를 더 쓰고 더 뜨거워집니다
+Ejecuta el juego como en una Series X. Necesita más memoria y calienta más
 
 Upscaler mode
 放大模式

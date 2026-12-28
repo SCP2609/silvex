@@ -40,7 +40,7 @@ struct ControllerPanel: View {
                 Image(systemName:"gamecontroller.fill").font(.system(size:44)).foregroundStyle(monitor.connected.isEmpty ? AnyShapeStyle(Color.soft) : AnyShapeStyle(Color.signal))
                 VStack(alignment:.leading,spacing:4) {
                     Text(tr:monitor.connected.isEmpty ? "Connect a controller" : monitor.connected.joined(separator:", ")).font(.system(size:20,weight:.semibold)).lineLimit(1)
-                    Text(tr:monitor.connected.isEmpty ? "Pair DualSense, DualShock or Xbox over Bluetooth, or plug it in."
+                    Text(tr:monitor.connected.isEmpty ? "Pair your controller over Bluetooth, or plug it in."
                          : monitor.active.isEmpty ? "Press a button to test it." : monitor.active).font(.system(size:13)).foregroundStyle(Color.soft).lineLimit(1)
                 }
                 Spacer()

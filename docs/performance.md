@@ -6,7 +6,7 @@ This page describes the engine that comes with Silvex 1.1 and later. Version 2.5
 
 ## What limits the frame rate
 
-- **The game's own CPU work.** The game is made for an Xbox, and Rosetta translates it as it runs. Outdoors, the thread that draws waited for the game for about half of each frame *(measured)*. Less render scale alone does not fix that.
+- **The game's own CPU work.** The game is made for a console, and Rosetta translates it as it runs. Outdoors, the thread that draws waited for the game for about half of each frame *(measured)*. Less render scale alone does not fix that.
 - **Lighting.** Most graphics time goes to the game's lighting and other compute work, spread over dozens of passes. No single one is large *(measured)*.
 - **Heat, on a MacBook Air.** It has no fan. If the game renders all it can, the Mac slows down within minutes. Auto holds a MacBook Air to 20 rendered FPS in the game world for that reason. In the same story scene, 60 to 110 seconds after the first picture, a limit of 20 showed 29 to 39 FPS and a limit of 30 showed 24 to 29 *(measured, one run each)*. The intro and menus get no generated frames, so they run at 30.
 - **Memory.** The game uses about 11 GB *(measured)*. About half of that is the memory the game expects to find in the console, which Silvex cannot make smaller. Close other large apps on a 16 GB Mac.
@@ -237,7 +237,7 @@ Native 40 is 6, Quality 1080 is 8, Detail 1080 is 9 and Low Memory is 10. Those 
 | `SILVEX_TITLE` | Text | The name in the game window's title bar |
 | `SILVEX_AUDIO_CUSHION_MS` | 0, 10 to 100 | Sound buffer. 60 by default |
 
-With ray tracing on, the engine keeps a copy of the game's triangles. From engine 1.3-26 on, an M5 makes many of these copies in one step (by [Texasforever48](https://github.com/Texasforever48), pull request 10). For 90 shapes of 513 triangles on a MacBook Air M5, that took 18 µs of graphics time in place of 55, and 7 µs of processor time in place of 45, with the same result to the byte. That is a small part of a frame, and it has not been measured in a game. `WINMAC_RT_POS_TILES=0` turns it off.
+With ray tracing on, the engine keeps a copy of the game's triangles. From engine 1.3-26 on, an M5 makes many of these copies in one step. For 90 shapes of 513 triangles on a MacBook Air M5, that took 18 µs of graphics time in place of 55, and 7 µs of processor time in place of 45, with the same result to the byte. That is a small part of a frame, and it has not been measured in a game. `WINMAC_RT_POS_TILES=0` turns it off.
 
 For ray tracing with the sharpest picture, as **Sharp ray tracing** sets it:
 

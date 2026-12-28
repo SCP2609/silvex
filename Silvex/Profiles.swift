@@ -7,7 +7,7 @@ enum Output: Int, Codable, CaseIterable {
     var width: Int { rawValue * 16 / 9 }
     var dimensions: String { "\(width)x\(rawValue)" }
     var name: String { self == .uhd ? "4K" : "\(rawValue)p" }
-    /// Past 1080p the game runs as on an Xbox Series X, which has more memory for its pictures.
+    /// Past 1080p the game runs as on a Series X console, which has more memory for its pictures.
     var seriesX: Bool { self == .qhd || self == .uhd }
     var lower: Output { Self.allCases.last { $0.rawValue < rawValue } ?? self }
 }
@@ -353,7 +353,7 @@ struct InputSettings: Codable {
     var unified = false
     var rumble = false
     var prompts: String? // Which buttons the game draws. Nil follows the device used last.
-    static let pictures = [("auto","Automatic"),("xbox","Xbox"),("playstation","PlayStation"),("keyboard","Keyboard")]
+    static let pictures = [("auto","Automatic"),("xbox","A B X Y"),("playstation","PlayStation"),("keyboard","Keyboard")]
     var picture: String { enabled ? Self.pictures.first { $0.0 == prompts }?.0 ?? "auto" : "keyboard" }
     var zone = 15
     var gain = 100

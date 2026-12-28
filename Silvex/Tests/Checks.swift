@@ -900,7 +900,7 @@ import Foundation
         let dmg = kit.appendingPathComponent("a.dmg")
         precondition(try! Installer.job(toolkit:dmg,bundle:kit).environment == ["GPTK_DMG":dmg.path])
         precondition(Store.isOwn(engine.path) && !Store.isOwn(Installer.root.path) && !Store.isOwn(Installer.previous.path))
-        try Data().write(to:engine.appendingPathComponent(".winmac-root"))
+        try Data().write(to:engine.appendingPathComponent(".silvex-root"))
         let runner = tools.appendingPathComponent("repro-native.sh")
         try Data().write(to:runner); try fm.setAttributes([.posixPermissions:0o700],ofItemAtPath:runner.path)
         var library = Library()
@@ -1294,8 +1294,13 @@ import Foundation
         holds(now.contents.files.count == 6 && now.contents.files.keys.contains("\(set)/SARC0001~f3a9/v12/0") && SaveFiles.count(now.contents.files) == 2)
         try holds(text(mine,"SARC0001~f3a9") == "mine" && SaveFiles.titles(in:mine) == ["7952987A"])
         // To a file and to somebody else, who has saves of their own.
-        let sent = root.appendingPathComponent("From me.silvex")
+        let sent = root.appendingPathComponent("From me.svx")
         try SaveFiles.write(now.contents,info:SaveFiles.info(now.contents,saved:now.saved,name:"From me",origin:.copy),to:sent)
+        // One from before Silvex 2.5.1, with the ending it had then.
+        let older = root.appendingPathComponent("Older",isDirectory:true)
+        try fm.createDirectory(at:older,withIntermediateDirectories:true)
+        try fm.copyItem(at:sent,to:older.appendingPathComponent("From me.silvex")); try fm.copyItem(at:sent,to:older.appendingPathComponent("From me.svx"))
+        try holds(Set(SaveFiles.list(older).map(\.id)) == ["From me.silvex","From me.svx"] && SaveFiles.open(older.appendingPathComponent("From me.silvex")).contents == now.contents)
         let whole = try Data(contentsOf:sent)
         try holds(SaveFiles.describe(sent).saves == 2 && SaveFiles.open(sent).contents == now.contents && whole.range(of:Data("mine".utf8)) == nil && whole.range(of:Data("private".utf8)) == nil)
         for secret in [NSUserName(),NSHomeDirectory()] where secret.count > 2 { holds(whole.range(of:Data(secret.utf8)) == nil) }
@@ -1313,7 +1318,7 @@ import Foundation
         try holds(text(theirs,"SARC0007~aaaa") == "theirs" && text(theirs,"SARC0001~f3a9") == "theirs too" && SaveFiles.list(kept).count == 2)
         try holds(fm.contentsOfDirectory(atPath:theirs.appendingPathComponent("7952987A").path) == ["saves"])
         // Every single changed byte is noticed, and so is a file cut short. Nothing in the saves folder moves.
-        let untouched = try SaveFiles.read("7952987A",in:theirs)!.contents, bad = root.appendingPathComponent("bad.silvex")
+        let untouched = try SaveFiles.read("7952987A",in:theirs)!.contents, bad = root.appendingPathComponent("bad.svx")
         for at in stride(from:0,to:whole.count,by:max(1,whole.count/300)) {
             var other = whole; other[at] ^= 0x10; try other.write(to:bad)
             do { try SaveFiles.use(bad,in:theirs,folder:kept,keptName:"x"); preconditionFailure("Accepted a change at \(at)") } catch {}
@@ -1339,13 +1344,13 @@ import Foundation
         }
         let all = SaveFiles.list(auto)
         precondition(all.filter { $0.info.origin == .automatic }.count == 5,"\(all.map { ($0.id,$0.info.origin,$0.info.made) })")
-        holds( all.contains { $0.id == "My- best-one.silvex" } && all.contains { (try? SaveFiles.open($0.url).contents.files["\(set)/SARC0001~f3a9/v28/0"]) == Data("game 8".utf8) })
+        holds( all.contains { $0.id == "My- best-one.svx" } && all.contains { (try? SaveFiles.open($0.url).contents.files["\(set)/SARC0001~f3a9/v28/0"]) == Data("game 8".utf8) })
         // Silvex ended in the middle of a switch: the player's own saves go back.
         let place = mine.appendingPathComponent("7952987A")
         try fm.moveItem(at:place.appendingPathComponent("saves"),to:place.appendingPathComponent(".saves-old-X")); try fm.createDirectory(at:place.appendingPathComponent(".saves-new-Y"),withIntermediateDirectories:true)
         SaveFiles.repair(mine)
         try holds(text(mine,"SARC0001~f3a9") == "game 8" && Set(fm.contentsOfDirectory(atPath:place.path)) == ["saves","settings.ini"])
-        print("PASS · saves as .silvex files: whole, sealed, switched and switched back, nothing lost, nothing let out")
+        print("PASS · saves as .svx files, older .silvex files too: whole, sealed, switched and switched back, nothing lost, nothing let out")
     }
     static func modTests(_ base: URL) throws {
         let fm = FileManager.default, root = base.appendingPathComponent("mod test"), down = root.appendingPathComponent("downloads")

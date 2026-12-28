@@ -53,7 +53,7 @@ HELP = (
     ("ON FOOT", "WASD move   Shift sprint   Space jump"),
     ("CAMERA", "Trackpad or I J K L"),
     ("TRIGGERS", "U = LT     O = RT"),
-    ("XBOX", "Return = A    B / X / Y match"),
+    ("BUTTONS", "Return = A    B / X / Y match"),
     ("SETTINGS", "Fn + F10    Pointer release  Fn + F8"),
     ("DRIVE", "H drive   G toggle   F11 fullscreen"),
     ("METALFX", "Keep upscaler and FG at Default."),

@@ -57,14 +57,14 @@ struct SavesPage: View {
                     let shape = RoundedRectangle(cornerRadius:20,style:.continuous)
                     VStack(spacing:8) {
                         Image(systemName:"tray.and.arrow.down").font(.system(size:30,weight:.medium)).foregroundStyle(Color.accentBlue)
-                        Text(tr:"Drop a .silvex file here").font(.system(size:16,weight:.semibold))
+                        Text(tr:"Drop a .svx file here").font(.system(size:16,weight:.semibold))
                         Text(tr:"Silvex also keeps a copy by itself after each game, the newest \(SaveFiles.automaticCopies).").font(.system(size:13)).foregroundStyle(Color.soft).multilineTextAlignment(.center)
                     }.frame(maxWidth:.infinity,minHeight:150).padding(16).background(Color.paper.opacity(over ? 0.10:0.04),in:shape)
                         .overlay { shape.strokeBorder(over ? Color.accentBlue:Color.paper.opacity(0.18),style:StrokeStyle(lineWidth:1.5,dash:[7,6])) }.padding(.top,8)
                 } else { VStack(spacing:0) { ForEach(store.saveCopies) { row($0) } } }
                 if !store.saveNote.isEmpty { Text(tr:store.saveNote).font(.system(size:13,weight:.medium)).padding(.top,14) }
                 Heading("Good to know","info.circle.fill")
-                Note("A .silvex file opens in Silvex only. It holds the saves of the game, and nothing about you, your Mac or the game's own files.")
+                Note("A .svx file opens in Silvex only. It holds the saves of the game, and nothing about you, your Mac or the game's own files.")
                 Note("Before you play with another save, Silvex keeps a copy of yours. Both of you need the same version of the game.")
             }
         }

@@ -32,10 +32,10 @@ os.makedirs(stage)
 
 # 1. The patched source, so the licence and the exact code travel with the programs.
 for name in run("git", "-C", src, "ls-files", "-co", "--exclude-standard", "-z").decode().split("\0"):
-    if not name or not os.path.isfile(src + "/" + name) or name in ("winmac.toml",) or name.startswith(".silvex"): continue
+    if not name or not os.path.isfile(src + "/" + name) or name in ("winmac.toml",) or (name.startswith(".silvex") and name != ".silvex-root"): continue
     os.makedirs(os.path.dirname(stage + "/" + name), exist_ok=True)
     shutil.copy2(src + "/" + name, stage + "/" + name)
-shutil.copy2(src + "/winmac.example.toml", stage + "/winmac.toml")
+shutil.copy2(src + "/silvex.example.toml", stage + "/winmac.toml")
 open(stage + "/.silvex-next", "w").close()
 
 # 2. Wine, without headers, import libraries or anything from Apple.

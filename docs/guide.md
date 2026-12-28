@@ -17,7 +17,7 @@ Everything in detail. For the short version, see the [README](../README.md).
 **Graphics** also sets the resolution, render scale, sharpness, water, view distance, traffic and crowds. Changes apply the next time you play, except for the upscaler and extra sharpening. The two that matter most for smoothness:
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
-- **Resolution** offers 1440p and 4K on an M3 Pro or better with 24 GB of memory. The game then runs as on an Xbox Series X, which needs more memory and runs warmer. **Upscaler mode** sets how large it renders. We have not measured these two in a game yet.
+- **Resolution** offers 1440p and 4K on an M3 Pro or better with 24 GB of memory. The game then runs as on a Series X console, which needs more memory and runs warmer. **Upscaler mode** sets how large it renders. We have not measured these two in a game yet.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
 - **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with 3x and 4x, and off with 2x, where you can turn it on. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
 - **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
@@ -32,7 +32,7 @@ Also on that page:
 - **Steady play** makes the world lighter in small steps when the Mac gets hot or short of memory. It steps in at the first signs of heat, before the speed is gone, and stops when a step brings nothing. **Balanced** is the default on a Mac without a fan. It never goes above your own settings.
 - **Picture fixes** are steadier thin edges, smoother light, and reflections on car glass without blocks. They cost frames, so they are off unless you turn them on.
 - **How frames are made** chooses the method for generated frames. **Smart** is the default. The other three are there if you see trails or tearing. Before M5, all four are Apple's MetalFX.
-- **Screen effects** turns blur, dark corners and heat haze on or off. Motion blur is off by default, because it smears generated frames. **Richer trees and grass** and **Richer light and surfaces** go above the Xbox Series S picture, and cost frames.
+- **Screen effects** turns blur, dark corners and heat haze on or off. Motion blur is off by default, because it smears generated frames. **Richer trees and grass** and **Richer light and surfaces** go above the Series S picture, and cost frames.
 
 <p align="center"><img src="graphics-page.png" width="480" alt="The Graphics page with the preset picker and picture settings"></p>
 
@@ -70,7 +70,7 @@ Generated frames make motion smoother. They do not make controls faster: those f
 
 ## Controls
 
-Pair a DualSense, DualShock or Xbox controller in macOS, or use the keyboard and mouse:
+Pair a DualSense, DualShock or other controller in macOS, or use the keyboard and mouse:
 
 | Key | On foot | Driving |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ You can play on a phone, a TV or a handheld such as the AYN Odin 2 Portal, with 
 2. On the other device, open **Steam Link**, connect to the Mac and start Silvex from your library.
 3. Choose your game in Silvex and click **Play**.
 
-Steam gives the Mac a virtual Xbox 360 controller, which the engine used to leave out. We checked that the engine's controller library now accepts it, but **nobody has played this way yet**. Tell us how it goes. Streaming takes some graphics time of its own.
+Steam gives the Mac a virtual controller, which the engine used to leave out. We checked that the engine's controller library now accepts it, but **nobody has played this way yet**. Tell us how it goes. Streaming takes some graphics time of its own.
 
 ## Mods
 
@@ -132,7 +132,7 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 
 <p align="center"><img src="saves-page.png" width="480" alt="The Saves page with three save files"></p>
 
-**Saves** shows when the game last saved, and keeps copies as `.silvex` files:
+**Saves** shows when the game last saved, and keeps copies as `.svx` files (older `.silvex` files still open):
 
 - **Send to a Friend…** writes your progress to one file. Your friend double-clicks it, or drops it on the Saves page, and says yes.
 - Before another save takes the place of yours, Silvex keeps a copy of yours. **Play with This** brings it back.

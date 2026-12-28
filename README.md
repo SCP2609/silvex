@@ -2,7 +2,7 @@
 
 <h1 align="center">Silvex</h1>
 
-<p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
+<p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuxdev">@zidhuxdev</a></p>
 
 <p align="center">
 <a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.5.0"></a>
@@ -39,7 +39,7 @@ Silvex contains no game files or download links. Bring your own copy.
 - An Apple Silicon Mac with 16 GB of memory. M3 or newer is better
 - macOS 26.4 or newer. On macOS 15 to 26.3, Silvex builds an older engine on your Mac, which takes about an hour
 - 2 GB for the engine and 4 GB for shaders, plus your game
-- A compatible Xbox Series build that you are entitled to use
+- A compatible console build of the game that you are entitled to use
 
 Tested on one Mac only, a MacBook Air M5 with 16 GB. The game itself draws far fewer than 60 frames a second there. The rest are made frames: they look smoother, but do not make the game faster.
 
@@ -67,4 +67,4 @@ This builds the app without the ready-made engine. The DMG on the release page i
 
 ## License
 
-Made by [Sidharth S](https://github.com/zidhuship). [GPL-3.0-or-later](LICENSE), without warranty. With code by [Texasforever48](https://github.com/Texasforever48). The source of the Silvex Engine is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and [NOTICE](NOTICE) has its history and credits. Not affiliated with any game developer, publisher or platform holder.
+Made by [@zidhuxdev](https://github.com/zidhuxdev). [GPL-3.0-or-later](LICENSE), without warranty. The source of the Silvex Engine is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and [NOTICE](NOTICE) has its history and credits. Not affiliated with any game developer, publisher or platform holder.
