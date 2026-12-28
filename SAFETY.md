@@ -11,7 +11,21 @@ Scanned on 28 December 2026: **2 of 43 scanners show a warning** for `Silvex.dmg
 | Avira | TR/W64.Agent |
 | WithSecure | Trojan.TR/W64.Agent |
 
-This version leaves out one file that set off warnings in 2.4.0 (see below). At least one more file must set off Avira and WithSecure, and we have not found it yet.
+This version leaves out one file that set off warnings in 2.4.0 (see below). Later the same day we scanned most of the rest of the Engine in groups. Several more ordinary Wine files set off warnings:
+
+| File | What it is | Who warns |
+| --- | --- | --- |
+| `difxapi.dll` | A placeholder for Windows driver installs. In the Wine source it is 98 lines, and its functions only write a "not implemented" note. | Avira, WithSecure, Avast, AVG, Cynet |
+| `dsdmo.dll` | Sound effects such as echo and reverb | BitDefender and others that use the same warning name ("Yogi") |
+| At least one more, in a group of 109 files from `dswave.dll` to `msftedit.dll` | Not narrowed down yet | Avira, WithSecure, Avast, AVG, Cynet |
+
+We found the first two by splitting groups until only one file could be the cause. We did not scan those two by themselves. Both are exactly the files from our own Wine build.
+
+We are keeping these files. Sound effects need `dsdmo.dll`, and Wine lists `difxapi.dll` among its core libraries. Taking parts out of Wine to get a lower number could break games. We believe these are false alarms, but only the antivirus companies can confirm that.
+
+VirusTotal stopped us before the end: 261 of the Wine libraries, from `msvcrt.dll` to `xactengine3_6.dll`, have no result yet. In some of the scanned groups, several scanners ran out of time.
+
+A few single tools also get a warning from one scanner each: Microsoft for `find.exe` and `lodctr.exe`, and McAfee for `icacls.exe`. Those come from Wine too.
 
 Twenty other scanners ran out of time and gave no answer, Avast and AVG among them. So we do not know yet if those two still warn.
 
@@ -32,7 +46,7 @@ These are broad names, not a specific known virus. "Win64" and "W64" point to Wi
 
 It is a small tool that comes with Wine. Its source is 137 lines, and all it does is make a hard link, which is a second name for a file. We found no network code, no password access and nothing hidden in it, so we believe this is a false alarm. Only the antivirus companies can confirm that.
 
-Nothing in Silvex uses this tool, so version 2.4.1 leaves it out. It was not the only cause: Avira and WithSecure still warn about 2.4.1. We did not change any file to make it look different to scanners.
+Nothing in Silvex uses this tool, so version 2.4.1 leaves it out. It was not the only cause: Avira and WithSecure still warn about 2.4.1 (see above). We did not change any file to make it look different to scanners.
 
 Our own game loader (`winmac.exe`) got 0 of 66, and our Metal bridge (`winmac_metal.dll`) got 0 of 64. We did not scan every other file in the Engine by itself. In groups of files, a few other scanners showed a warning that they do not show for the disk image.
 
