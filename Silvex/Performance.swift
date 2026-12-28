@@ -168,7 +168,7 @@ struct RunReport: Codable, Identifiable {
         var config = start
         if config.extraDetail == true { config.extraDetail = nil }
         else if config.percent > 45 { config.scale = max(45,config.percent-10) }
-        else if config.output != .hd { config.output = config.output == .full ? .plus : .hd }
+        else if config.output != .hd { config.output = config.output.lower }
         else { return nil }
         return config == start ? nil : config
     }
@@ -193,7 +193,7 @@ struct RunReport: Codable, Identifiable {
             let candidate = Int((Double(config.percent)*sqrt(max(0,fps)/Benchmark.target)/5).rounded())*5
             config.scale = max(55,config.percent-10,min(config.percent-5,candidate))
         } else if config.output != .hd {
-            config.output = config.output == .full ? .plus : .hd
+            config.output = config.output.lower
         } else if config.base.temporal {
             config.preset = 1
             config.sharpness = nil
@@ -212,7 +212,7 @@ extension Store {
     var needsPerformanceUpdate:Bool { managed && !supportsTiming }
     var profileLabel:String {
         let config = library.graphics
-        if config == .forty { return "Steady 40" }
+        if config.title != config.base.name { return config.title }
         if config == profile(config.base) { return config.base.name }
         return config.custom ? "Custom" : config.base.name + " · saved"
     }

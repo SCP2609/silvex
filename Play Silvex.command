@@ -62,6 +62,9 @@ most_scale() {
   case "$1" in
     1920x1080) if (( $2 == 2 )); then print 62; else print 66; fi ;;
     1664x936) if (( $2 == 2 )); then print 71; else print 76; fi ;;
+    # The Series X profile sets more aside: up to 2560 x 1440 rendered.
+    2560x1440) print 100 ;;
+    3840x2160) print 66 ;;
     *) if (( $2 == 2 )); then print 92; else print 100; fi ;;
   esac
 }
@@ -160,7 +163,7 @@ preset() {
   export WINMAC_AUDIO_PRIORITY="${WINMAC_AUDIO_PRIORITY:-1}" WINMAC_APU_ASYNC="${WINMAC_APU_ASYNC:-1}" WINMAC_DSP_ASYNC="${WINMAC_DSP_ASYNC:-1}"
   # The window's picture is drawn at the output's own width, not at the display's points.
   if [[ "$output" == 1920x1080 ]]; then export SILVEX_DRAWABLE_WIDTH=1920; else unset SILVEX_DRAWABLE_WIDTH; fi
-  export SILVEX_TITLE='Silvex Game'
+  export SILVEX_TITLE='Silvex Launcher'
   # The borderless window of earlier engines does not count as full screen for macOS. Use its own where the
   # engine has it. Game Mode also needs an app macOS knows as a game, or Xcode's gamepolicyctl (below).
   if [[ "${SILVEX_FULLSCREEN:-0}" == 1 ]] &&
@@ -192,9 +195,11 @@ preset_next() {
   local output=1920x1080
   (( hd )) || output=1280x720
   case "${SILVEX_OUTPUT:-$output}" in
-    1280x720|1664x936|1920x1080) output="${SILVEX_OUTPUT:-$output}" ;;
+    1280x720|1664x936|1920x1080|2560x1440|3840x2160) output="${SILVEX_OUTPUT:-$output}" ;;
     *) fail 'Unsupported display size.' ;;
   esac
+  local series_x=0
+  [[ "$output" != 2560x1440 && "$output" != 3840x2160 ]] || series_x=1
   if [[ -n "${SILVEX_SCALE:-}" ]]; then
     [[ "$SILVEX_SCALE" == 3[3-9] || "$SILVEX_SCALE" == [4-9][0-9] || "$SILVEX_SCALE" == 100 ]] || fail 'Invalid render scale.'
     scale=$SILVEX_SCALE
@@ -301,16 +306,39 @@ preset_next() {
   else
     export WINMAC_METALFX_SHARPNESS=0.35
   fi
-  unset WINMAC_UPSCALER_MODE WINMAC_RENDER_SCALE WINMAC_RENDER_SIZE WINMAC_FRAME_RATE
-  if (( scale >= 44 && scale <= 66 )); then
-    export WINMAC_UPSCALER_MODE="$scale%"
+  unset WINMAC_UPSCALER_MODE WINMAC_RENDER_SCALE WINMAC_RENDER_SIZE WINMAC_FRAME_RATE WINMAC_VIRTUAL_4K_UI WINMAC_DSTORAGE_MEMCACHE_MB
+  if (( series_x )); then
+    # 1440p and 4K: the engine's own Series X profile (tools/macos/sets/m4max-seriesx.txt). What is set here wins over it.
+    export WINMAC_SET=m4max-seriesx WINMAC_CONSOLE=series-x WINMAC_VIRTUAL_4K_UI=0
+    if [[ "$output" == 2560x1440 ]]; then WINMAC_VIRTUAL_4K_UI=1; fi
+    # The way into MetalFX. FSR and the others take its place later, inside the engine: any other word here and
+    # the game renders at full size, which does not fit, and stops while it starts.
+    export WINMAC_UPSCALER=metalfx
+    case "${SILVEX_UPSCALER_MODE:-balanced}" in
+      balanced|quality|performance) export WINMAC_UPSCALER_MODE="${SILVEX_UPSCALER_MODE:-balanced}" ;;
+      *) fail 'Invalid upscaler mode.' ;;
+    esac
+    if [[ -n "${SILVEX_SCALE:-}" ]]; then
+      printf -v WINMAC_RENDER_SCALE '%d.%02d' $(( scale / 100 )) $(( scale % 100 ))
+      export WINMAC_RENDER_SCALE
+    fi
+    # The profile keeps 1024 MB of game files in memory, which suits 36 GB or more.
+    local cached=1024
+    if (( $(/usr/sbin/sysctl -n hw.memsize 2>/dev/null || print 0) < 36507222016 )); then cached=256; fi
+    export WINMAC_DSTORAGE_MEMCACHE_MB="${SILVEX_DSTORAGE_MEMCACHE_MB:-$cached}"
+    [[ "$WINMAC_DSTORAGE_MEMCACHE_MB" == <1-8192> ]] || fail 'Invalid file cache size.'
   else
-    printf -v WINMAC_RENDER_SCALE '%d.%02d' $(( scale / 100 )) $(( scale % 100 ))
-    export WINMAC_RENDER_SCALE
+    if (( scale >= 44 && scale <= 66 )); then
+      export WINMAC_UPSCALER_MODE="$scale%"
+    else
+      printf -v WINMAC_RENDER_SCALE '%d.%02d' $(( scale / 100 )) $(( scale % 100 ))
+      export WINMAC_RENDER_SCALE
+    fi
+    export WINMAC_SET=16gb WINMAC_CONSOLE=series-s
   fi
   # Hardware ray tracing. Off unless the player turns it on: it takes more graphics time and memory, and shaders of its own.
   [[ "${SILVEX_RAYS:-0}" == [01] ]] || fail 'Invalid ray tracing option.'
-  export WINMAC_SET=16gb WINMAC_CONSOLE=series-s WINMAC_GPU=metal RAYS="${SILVEX_RAYS:-0}" WINMAC_KEYMAP=pc WINMAC_KEYS="${SILVEX_TEST_KEYS:-}"
+  export WINMAC_GPU=metal RAYS="${SILVEX_RAYS:-0}" WINMAC_KEYMAP=pc WINMAC_KEYS="${SILVEX_TEST_KEYS:-}"
   export WINMAC_OUTPUT="$output" WINMAC_FIDELITYFX_METALFX=temporal
   export WINMAC_METALFX_FG=$(( fg > 1 )) WINMAC_FG_MULTIPLIER=$(( fg > 1 ? fg : 2 ))
   unset WINMAC_FRAME_RATE_START
@@ -401,11 +429,15 @@ preset_next() {
   # Text and the map stay whole in the frames 3x and 4x make.
   export WINMAC_FG_TEXT="${WINMAC_FG_TEXT:-1}"
   # The game is an app of its own, with Silvex's icon. macOS turns Game Mode on for it in full screen.
-  export SILVEX_TITLE='Silvex Game' WINMAC_APP=1 WINMAC_APP_NAME='Silvex Game' SILVEX_GAME_MODE="${SILVEX_FULLSCREEN:-0}"
+  export SILVEX_TITLE='Silvex Launcher' WINMAC_APP=1 WINMAC_APP_NAME='Silvex Launcher' SILVEX_GAME_MODE="${SILVEX_FULLSCREEN:-0}"
   if [[ -f "$here/Silvex.icns" ]]; then export WINMAC_APP_ICON="$here/Silvex.icns"; fi
   export WINMAC_SUPPORT_DIR="${WINMAC_SUPPORT_DIR:-$HOME/Library/Application Support/Silvex}"
   export WINMAC_SKIP_LAUNCHER_BUILD=1
-  print -r -- "$choice  output=$output  scale=$scale%  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water  rays=$RAYS"
+  if (( series_x )); then
+    print -r -- "$choice  console=series-x  set=$WINMAC_SET  output=$output  ui4k=$WINMAC_VIRTUAL_4K_UI  upscaler=$SILVEX_UPSCALER/$WINMAC_UPSCALER_MODE${WINMAC_RENDER_SCALE:+  scale=$scale%}  memcache=${WINMAC_DSTORAGE_MEMCACHE_MB}MB  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water  rays=$RAYS"
+  else
+    print -r -- "$choice  output=$output  scale=$scale%  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water  rays=$RAYS"
+  fi
 }
 
 # Physical buttons of the pad to the game's, kept in one marked block of the engine's own controls file.
@@ -585,6 +617,8 @@ every_shader() {
   mark="$cache/.every-shader-$(<"$engine/.silvex-prebuilt")" 2>/dev/null || return 0
   # Ray tracing uses shaders of its own, so they are made once as well.
   if [[ "${RAYS:-0}" == 1 ]]; then mark+=-rays; fi
+  # So does the Series X profile, which translates them another way.
+  if [[ "${WINMAC_CONSOLE:-}" == series-x ]]; then mark+=-x; fi
   [[ ! -e "$mark" ]] || return 0
   # About 4 GB on a new installation, and the game needs room of its own.
   if (( ${SILVEX_FREE_KB:-$(/bin/df -k "$engine" | /usr/bin/awk 'END {print $4}')} < 8000000 )); then

@@ -46,7 +46,7 @@ enum Report {
     /// What the engine tells about itself while all is well: memory, frames shown, settings in use. It was shown as the reason
     /// a game had stopped when it happened to come last, and explained nothing.
     static func isNews(_ line: String) -> Bool {
-        has(line,#"^(winmac_metal|engine_metal|metal_archive|msync)\b"#) && !isError(line)
+        has(line,#"^(winmac_metal|engine_metal|silvex_metal|metal_archive|msync)\b"#) && !isError(line)
     }
     /// The last line is what the script says itself. During setup an earlier error often says what caused it.
     static func reason(_ last: String, lines: [String], setup: Bool, code: Int32) -> String {
@@ -73,6 +73,8 @@ enum Report {
         for (name,new) in hidden where name.count > 2 {
             text = text.replacingOccurrences(of:name.replacingOccurrences(of:"/",with:"\\"),with:new).replacingOccurrences(of:name,with:new)
         }
+        // The same names as in the log: the engine's parts are called Silvex, and no game or company is named.
+        for (regex,new) in SessionLog.names { text = regex.stringByReplacingMatches(in:text,range:NSRange(text.startIndex...,in:text),withTemplate:new) }
         return text
     }
 }
@@ -91,6 +93,8 @@ enum Session {
         pipe.fileHandleForWriting.closeFile()
         var line = Data()
         var last = "", crashed = false, lines = [String]()
+        // What came right before a crash and its first lines. A game's own crash report pushes them out of the last lines.
+        var fall = [String](), after = 0
         // The engine's own log lines start with a time, sometimes after a colour code. They explain nothing to a player.
         func log(_ text: String) -> Bool {
             text.range(of:"^(\u{1B}\\[[0-9;]*m)*[0-9]{4}-[0-9]{2}-[0-9]{2}T",options:.regularExpression) != nil
@@ -102,7 +106,7 @@ enum Session {
             if let tick { queue(tick) }
             let step = ShaderLoad.read(text)
             if let step { load(step) }
-            if text.contains("unhandled exception") { crashed = true }
+            if text.contains("unhandled exception"), !crashed { crashed = true; fall = lines.suffix(30); after = 40 }
             if let value = Sample.read(text) { sample(value) }
             else if tick == nil && step == nil && !text.isEmpty && !log(text) && !Report.isNews(Report.bare(text)) {
                 last = String(Report.bare(text).prefix(600))
@@ -110,6 +114,7 @@ enum Session {
             // The end of the output, for “Copy Details”. Progress lines say nothing about a failure.
             if !text.isEmpty, tick == nil, step == nil, !text.hasPrefix("SX_PERCENT") {
                 lines.append(String(Report.bare(text).prefix(400)))
+                if after > 0 { after -= 1; fall.append(lines[lines.count-1]) }
                 if lines.count > 200 { lines.removeFirst(100) }
             }
         }
@@ -126,7 +131,7 @@ enum Session {
         if !line.isEmpty { consume(line) }
         task.waitUntilExit()
         if task.terminationStatus != 0 {
-            if crashed { throw Problem("The game stopped unexpectedly. If this keeps happening, choose Automatic in Graphics, then change one setting at a time.",lines:lines.suffix(100)) }
+            if crashed { throw Problem("The game stopped unexpectedly. If this keeps happening, choose Automatic in Graphics, then change one setting at a time.",lines:["The crash:"] + fall + ["","The end:"] + lines.suffix(100)) }
             throw Problem(Report.reason(last,lines:lines,setup:setup,code:task.terminationStatus),lines:lines.suffix(100))
         }
     }
@@ -285,7 +290,8 @@ enum Session {
         guard alert.runModal() == .alertFirstButtonReturn else { return }
         guard !locked else { return }
         do {
-            let new = try SharedSetup.find(field.stringValue)
+            var new = try SharedSetup.find(field.stringValue)
+            if !Graphics.supportsSeriesX { new.graphics = new.graphics.onSeriesS }
             guard confirm("Use these settings?",new.summary + "\nThey replace your graphics settings. You can undo this on the Graphics page.",button:"Use Settings") else { return }
             use(new)
         } catch { problem = error.localizedDescription }
@@ -988,7 +994,15 @@ enum Session {
         appsToQuit = Set(apps.filter(\.browser).map(\.id))
         openApps = apps
     }
+    /// Memory the app has finished with goes back to macOS, which on a 16 GB Mac the game needs.
+    private static var eased = Date()
+    private static func ease() {
+        guard Date().timeIntervalSince(eased) > 10 else { return }
+        eased = Date().addingTimeInterval(50)
+        DispatchQueue.global(qos:.utility).async { malloc_zone_pressure_relief(nil,0) }
+    }
     func refresh() {
+        Self.ease()
         guard seen || !tracking || missing || shaders.latest == nil else {
             // Behind the game: only what the log needs, and nothing that draws.
             if Date().timeIntervalSince(logSaved) > 20 {
@@ -1331,8 +1345,9 @@ enum Session {
                         }
                         self.verified = false
                         self.status = "Check your setup"
-                        self.problemLog = Report.text(error.localizedDescription,lines:(error as? Problem)?.lines ?? [],game:self.game?.path)
-                        self.problem = tr(error.localizedDescription) + (withMods ? "\n\n" + tr("Mods were on. Turn them off in Mods and play again, to see whether one of them is the cause.") : "")
+                        let files = self.game.map { GameFile.Contents(beside:URL(fileURLWithPath:$0.path)) }
+                        self.problemLog = Report.text(error.localizedDescription,lines:(files.map { [$0.summary] } ?? []) + ((error as? Problem)?.lines ?? []),game:self.game?.path)
+                        self.problem = tr(error.localizedDescription) + (files.flatMap(\.problem).map { "\n\n" + tr($0) } ?? "") + (withMods ? "\n\n" + tr("Mods were on. Turn them off in Mods and play again, to see whether one of them is the cause.") : "")
                     }
                 }
             }

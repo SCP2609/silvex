@@ -12,18 +12,19 @@ Everything in detail. For the short version, see the [README](../README.md).
 | 4 | **Low Memory** | 768 × 432 | 720p | Off | The lightest picture, for a Mac that struggles |
 | 5 | **Detail 1080** | 1264 × 720 | 1080p | 2x | Max and Ultra with 32 GB |
 
-**Automatic** picks one of these for your Mac, and is on for new games. Choosing a preset or moving any control turns it off, and **Automatic** (key 0) turns it back on. A blue arrow beside a control undoes that one change.
+**Automatic** picks one of these for your Mac, and is on for new games. On a MacBook Air M5 it picks a set of its own instead: 640 × 368 to 720p with 2x, sharpness 58, rich plants and rich light, and no background blur or dark corners. Choosing a preset or moving any control turns it off, and **Automatic** (key 0) turns it back on. A blue arrow beside a control undoes that one change.
 
 **Graphics** also sets the resolution, render scale, sharpness, water, view distance, traffic and crowds. Changes apply the next time you play, except for the upscaler and extra sharpening. The two that matter most for smoothness:
 
 - **Frame rate** is the most frames the game renders each second. **Auto** holds a MacBook Air to 20 in the game world, or 15 with 4x, so heat does not slow it down halfway through. The intro and menus run at 30.
+- **Resolution** offers 1440p and 4K on an M3 Pro or better with 24 GB of memory. The game then runs as on an Xbox Series X, which needs more memory and runs warmer. **Upscaler mode** sets how large it renders. We have not measured these two in a game yet.
 - **Render scale** stops at 66% for a 1080p output, or 62% with Ultra water. The game itself cannot start with a larger picture: it runs out of the memory it sets aside for it.
 - **Quick response** shows each real frame at once and predicts the pictures after it, in place of making them between two real frames, which holds the newer one back. It is on with 3x and 4x, and off with 2x, where you can turn it on. A prediction can be wrong for a moment, for example at the edge of something that turns. Turn it off if you prefer cleaner edges to quicker controls.
 - **Frame generation** is how many frames you see for each rendered one. 20 rendered at 2x shows up to 40, and at 3x up to 60. 3x and 4x can smear fast motion, and have not been tested in long play. Each made frame shows the moment it is on your screen for, and text and the map stay whole.
 
 Also on that page:
 
-- **Long session** is a lighter world and render without picture fixes. It is what Smooth 1080 starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
+- **Long session** is a lighter world and render without picture fixes. It is what the Smooth 1080 preset starts with on a MacBook Air M5, because it kept more real frames once that Mac was hot. Turn it off for a finer picture.
 - **MacBook Air M5** has four sets. **Steady 40** aims at 40 frames a second on screen, whatever the game renders: about 3x at 13 rendered frames, 4x at 10 and 5x at 8. It makes a third fewer pictures than 60 needs, renders 960 × 544, and turns on two helpers for the processor, which is what holds a warm MacBook Air back. On that Mac it is also on the Play page. **Performance** renders 864 × 480 in the lightest world, without screen effects. **Quality** renders 1120 × 624 with steady edges. **Best picture** renders 1264 × 720, the most the game can, with a longer view and steadier light, and aims at 40 on screen. It is the warmest of the four. [What is in it](performance.md#best-picture)
 - **Upscaler** is what builds the full picture from the smaller one the game renders. **MetalFX** is the default: on a MacBook Air M5 it was both the closest to the true picture and quicker than **FSR 3.1**. FSR 1, Bicubic and Bilinear use one frame only, so fine detail flickers. **Extra sharpening** is AMD's CAS on top of any of them. **Fine detail** gives back the thin lines and textures MetalFX leaves soft. It is on, and Sharpness sets how strong it is. These three also change while the game runs. **Upscaling quality** sets the render scale to AMD's four sizes.
 - **HDR** shows the game's own HDR picture. You see the switch when your screen can show more than plain white. A MacBook Air has a little room for it only below full brightness, so expect a small difference there. HDR is off by default: we have not tested it in a game. If the game stops at its start screen, turn it off.
@@ -90,7 +91,7 @@ Pair a DualSense, DualShock or Xbox controller in macOS, or use the keyboard and
 
 **Graphics → Show frame rate** starts with Silvex's own counter, in the right corner. **Metal HUD** shows Apple's figures there instead: every frame shown, graphics time, memory and a chart. **Off** shows no figures. The name **Silvex Launcher** stays in the left corner with all three.
 
-**Full screen** uses macOS's own, and the game runs as an app of its own, called Silvex Game. macOS decides whether to turn on Game Mode for it. That part has not been confirmed yet.
+**Full screen** uses macOS's own, and the game runs as an app of its own, called Silvex Launcher. macOS decides whether to turn on Game Mode for it. That part has not been confirmed yet.
 
 ### Steam Link
 
@@ -168,6 +169,7 @@ A new game compiles thousands of shaders on its first run, and new places can ad
 | **"Silvex can't be opened"** | Version 1.0 could fail like this after installing itself. Download the newest version and drag it to Applications |
 | **"Engine setup did not finish. Retry from Setup."** | A mistake in 2.0 on macOS older than 26.4: the engine was built, but Silvex looked for it in the wrong folder. Update to 2.0.1, which finds it without building it again |
 | **"The game folder is incomplete"** or **"The title's own DLLs are missing"** | The `.exe` is not beside the rest of the game's files. Put it back in its original folder and choose it there, or extract the whole game again |
+| **"The game folder is not complete"** | Some files on the game's own list are missing, or start with the wrong data. Copy or install the whole game again from your own original |
 | **Setup stopped** | Open **Setup**, finish any step without a tick, then click the button again. The message says what went wrong, and **Copy Details** copies it for the help group. Your saves stay in place |
 | **"Engine source changed"** | Setup never overwrites your edits. Move the engine folder aside, keep it for its saves, and set up again |
 | **The game is not accepted**, "is not the game itself" or "too small in memory" | You chose a launcher or an installer. Choose the large `.exe` in the same folder as the `.rpf` files. From 1.2.2 on you can also choose the whole game folder, and Silvex finds it |

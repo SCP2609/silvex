@@ -33,6 +33,7 @@ struct SharedSetup: Equatable {
             + 324 * (graphics.steadyForty.map { $0 ? 2 : 1 } ?? 0) + 972 * (graphics.quickResponse.map { $0 ? 2 : 1 } ?? 0)
             + 52488 * (graphics.fineDetail.map { $0 ? 2 : 1 } ?? 0) + 157464 * (graphics.hdr.map { $0 ? 2 : 1 } ?? 0)
             + 2916 * (graphics.extraSharp.map { $0 ? 2 : 1 } ?? 0) + 8748 * (graphics.upscaler.map { Upscaler.allCases.firstIndex(of:$0)! + 1 } ?? 0)
+            + 472392 * (graphics.upscalerMode.map { UpscalerMode.allCases.firstIndex(of:$0)! + 1 } ?? 0)
         if more > 0 { parts.append("D\(more)") }
         if let steadiness { parts.append("N\(Steadiness.allCases.firstIndex(of:steadiness)!)") }
         let text = parts.joined(separator:"-")
@@ -46,7 +47,7 @@ struct SharedSetup: Equatable {
         guard let start = text.range(of:#"SILVEX[0-9]+-"#,options:.regularExpression) else {
             throw Problem("No Silvex code was copied. Copy the message with the code first, then click Paste Code.")
         }
-        guard let found = text.range(of:#"SILVEX[0-9]+(-[A-Z][0-9]{1,6})+-[0-9A-F]{4}(?![0-9A-Z-])"#,options:.regularExpression,range:start.lowerBound..<text.endIndex),
+        guard let found = text.range(of:#"SILVEX[0-9]+(-[A-Z][0-9]{1,7})+-[0-9A-F]{4}(?![0-9A-Z-])"#,options:.regularExpression,range:start.lowerBound..<text.endIndex),
               found.lowerBound == start.lowerBound else { throw wrong }
         let whole = String(text[found]), body = String(whole.dropLast(5))
         guard check(body) == whole.suffix(4) else { throw wrong }
@@ -65,7 +66,8 @@ struct SharedSetup: Equatable {
         if let rate = take("R") { guard Graphics.rates.contains(rate) else { throw newer }; graphics.presentHz = rate }
         if let method = take("M") { guard FrameMethod.allCases.indices.contains(method) else { throw newer }; graphics.method = FrameMethod.allCases[method] }
         if var more = take("D") {
-            guard (1..<472392).contains(more) else { throw newer }
+            guard (1..<1889568).contains(more) else { throw newer }
+            graphics.upscalerMode = more >= 472392 ? UpscalerMode.allCases[more/472392 - 1] : nil; more %= 472392
             graphics.hdr = [nil,false,true][more / 157464]; more %= 157464
             graphics.fineDetail = [nil,false,true][more / 52488]; more %= 52488
             graphics.upscaler = more >= 8748 ? Upscaler.allCases[more/8748 - 1] : nil; more %= 8748
@@ -141,7 +143,10 @@ extension SharedSetup {
                 guard let from = start(g.preset,kind) else { return nil }
                 var out = Bits()
                 out.put(0,2); out.put(easy ? 1 : 0,1); out.put(g.preset - 1,4); out.put(kind,3)
-                if g.output != from.output { out.put(1,5); out.put(Output.allCases.firstIndex(of:g.output)!,2) }
+                if g.output != from.output {
+                    guard let outIdx = Output.allCases.firstIndex(of:g.output), outIdx < 3 else { return nil }
+                    out.put(1,5); out.put(outIdx,2)
+                }
                 for (id,path,count,range) in shortNumbers where g[keyPath:path] != from[keyPath:path] {
                     guard let value = g[keyPath:path], range.contains(value) else { return nil }
                     out.put(id,5); out.put(value - range.lowerBound,count)
@@ -168,6 +173,8 @@ extension SharedSetup {
                 }
                 // The numbers are used up. The output has a value to spare: after it come three bits more.
                 func spare(_ value: Int) { out.put(1,5); out.put(3,2); out.put(value,3) }
+                // If upscalerMode is set, fall back to the full SILVEX1 code (short code bits are full).
+                if g.upscalerMode != from.upscalerMode { return nil }
                 if g.upscaler != from.upscaler {
                     guard let up = g.upscaler else { return nil }
                     spare(Upscaler.allCases.firstIndex(of:up)!)
@@ -220,7 +227,7 @@ extension SharedSetup {
         while let id = bits.take(5), id != 0 {
             if id == 1 {
                 guard let i = bits.take(2) else { return nil }
-                if i < Output.allCases.count { found.graphics.output = Output.allCases[i]; continue }
+                if i < 3 { found.graphics.output = Output.allCases[i]; continue }
                 guard let extra = bits.take(3) else { return nil }
                 if extra == 7 {
                     guard let i = bits.take(2) else { return nil }

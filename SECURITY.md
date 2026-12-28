@@ -2,6 +2,12 @@
 
 Some antivirus scanners show a warning for the Silvex disk image. We looked into it, and we believe it is a false alarm. This page explains what sets it off, what we checked, and what we could not confirm.
 
+## Version 2.5.0
+
+**Not scanned yet.** Its Engine has the same Wine files as 2.4.1 with their symbol tables left out, which only programmers need. That gives nearly every one a new checksum, so the results below do not cover this version. Expect similar warnings. The checksum of the disk image is in `SHA256SUMS.txt` on the releases page.
+
+The app is signed ad hoc. That lets macOS notice if a file in it was changed. It does not say who made it, and Apple has not checked it.
+
 ## Version 2.4.1
 
 Scanned on 28 December 2026: **2 of 43 scanners show a warning** for `Silvex.dmg`. [See the current result](https://www.virustotal.com/gui/file/a0d502cdafdd5f75fec9a1380807a7e680e0f7b169a3948b9e6a770deaf9100d).

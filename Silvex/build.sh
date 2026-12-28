@@ -24,6 +24,8 @@ fi
 swiftc -O -parse-as-library -swift-version 5 -target arm64-apple-macos15.0 \
     -module-cache-path "$out/ModuleCache" \
     App.swift Language.swift AppInstall.swift Updates.swift Mods.swift ModsPage.swift SaveFiles.swift SavesPage.swift SelfUpdate.swift Profiles.swift Performance.swift PerformanceView.swift Controllers.swift Studio.swift Core.swift Running.swift Log.swift SteadyPlay.swift Share.swift Space.swift SpaceView.swift Installer.swift Shaders.swift Store.swift OpenApps.swift OpenAppsView.swift SetupProgress.swift ProgressViews.swift Artwork.swift Style.swift ShaderViews.swift Dashboard.swift Sidebar.swift HomePage.swift ControlsPage.swift SetupPage.swift GuideView.swift Earlier.swift EarlierView.swift -o "$bin"
+# Names of the code, for debuggers only.
+strip -x "$bin"
 "$bin" --artwork "$build/previews"
 iconutil -c icns "$build/previews/Silvex.iconset" -o "$res/Silvex.icns"
 plutil -lint "$app/Contents/Info.plist"
@@ -38,7 +40,7 @@ if [[ ${1:-} == --dmg ]]; then
     cp Disk/background.tiff "$build/disk/.background/"
     /usr/bin/python3 Disk/layout.py "$build/disk/.DS_Store"
     dmg="$build/Silvex.dmg"
-    hdiutil create -volname Silvex -srcfolder "$build/disk" -fs HFS+ -format UDZO "$dmg"
+    hdiutil create -volname Silvex -srcfolder "$build/disk" -fs HFS+ -format ULMO "$dmg"
     hdiutil verify "$dmg"
     (cd "$build" && shasum -a 256 "$(basename "$dmg")" > SHA256SUMS.txt)
 fi

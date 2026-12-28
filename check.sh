@@ -91,7 +91,7 @@ if [[ "${TEST_SPEED:-0}" == 1 ]]; then
   [[ "$WINMAC_METALFX_FG" == 0 && "$SILVEX_PRESENT_HZ" == 40 ]]
 fi
 [[ "$SILVEX_FG60" == "${EXPECT_FG60:-$WINMAC_METALFX_FG}" ]]
-[[ -z "${WINMAC_KEPT_MIPS_MB:-}" && "$SILVEX_TITLE" == 'Silvex Game' ]]
+[[ -z "${WINMAC_KEPT_MIPS_MB:-}" && "$SILVEX_TITLE" == 'Silvex Launcher' ]]
 echo "${WINMAC_STREAM_BUDGET:-title} ${SILVEX_PRESENT_HZ:-0}" > "$TEST_REPORT.low"
 [[ "$WINMAC_METALFX_FG" == 0 || "$SILVEX_FG60_REAL" == "${EXPECT_REAL:-$SILVEX_FG60_REAL}" ]]
 echo "$WINMAC_RENDER_SCALE $WINMAC_GRAPHICS_PRESET $WINMAC_FIDELITYFX_METALFX $WINMAC_METALFX_FG ${WINMAC_METALFX_SHARPNESS:-auto}" > "$TEST_REPORT"
@@ -173,7 +173,7 @@ cat > "$new/tools/macos/repro-native.sh" <<'STUB'
 set -eu
 if [[ "${WINMAC_PREWARM:-}" == pipelines ]]; then echo x >> "$TEST_REPORT.every"; echo 'a.rpf: 1 of 4 containers (25%), 1 s; all files so far: 0 cached'; echo 'a.rpf: 3 of 9 pipelines to make (33%), 1 s'; echo 'b.rpf: 1 of 2 containers (50%), 2 s; all files so far: 1 cached'; exit "${TEST_EVERY:-0}"; fi
 if [[ "${WINMAC_PREWARM:-}" == recent ]]; then echo ready > "$TEST_REPORT.recent"; exit 1; fi
-[[ "$#" == 1 && "$1" == */Test.exe && "$WINMAC_ONE_PAD$WINMAC_APP" == 11 && "$WINMAC_APP_NAME" == 'Silvex Game' && "$SILVEX_TITLE" == 'Silvex Game' ]]
+[[ "$#" == 1 && "$1" == */Test.exe && "$WINMAC_ONE_PAD$WINMAC_APP" == 11 && "$WINMAC_APP_NAME" == 'Silvex Launcher' && "$SILVEX_TITLE" == 'Silvex Launcher' ]]
 [[ "$RAYS$WINMAC_GPU$WINMAC_SET$WINMAC_CONSOLE" == "${EXPECT_RAYS:-0}metal16gbseries-s" && -z "$WINMAC_KEYS" && "$WINMAC_AUDIO_CUSHION_MS" == 60 ]]
 echo "$WINMAC_OUTPUT ${WINMAC_UPSCALER_MODE:-${WINMAC_RENDER_SCALE}} $WINMAC_METALFX_FG $WINMAC_FG_MULTIPLIER $WINMAC_DRAW_SCALE ${WINMAC_FRAME_RATE:-none}${WINMAC_FRAME_RATE_START:+ start $WINMAC_FRAME_RATE_START}" > "$TEST_REPORT"
 [[ "$WINMAC_METALFX_TEMPORAL_CLAMP" == 1 ]]

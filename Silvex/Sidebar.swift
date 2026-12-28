@@ -92,9 +92,7 @@ struct Sidebar: View {
             Button { Links.open(Links.help) } label: { HStack(spacing:7) { TelegramMark(); Text(tr:"Get help") }.frame(maxWidth:.infinity) }
                 .glassButton().help(tr("Ask in the Silvex group on Telegram")).frame(maxWidth:.infinity).padding(.top,20)
             Button { Links.open(Links.coffee) } label: { Label(tr("Buy me a coffee"),systemImage:"cup.and.saucer.fill").frame(maxWidth:.infinity) }
-                .glassButton().help(tr("buymeacoffee.com/zidhuxd")).frame(maxWidth:.infinity).padding(.top,8)
-            Button { Links.open(Links.maker) } label: { MakerLogo().frame(height:22).opacity(0.85).contentShape(Rectangle()) }
-                .buttonStyle(.plain).help(tr("github.com/zidhuship")).frame(maxWidth:.infinity).padding(.top,14).padding(.bottom,16)
+                .glassButton().help(tr("buymeacoffee.com/zidhuxd")).frame(maxWidth:.infinity).padding(.top,8).padding(.bottom,16)
         }.padding(.horizontal,10).frame(width:Self.width).frame(maxHeight:.infinity).liquidGlass(24)
     }
 }

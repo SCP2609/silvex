@@ -5,7 +5,7 @@
 <p align="center">A native game launcher for Apple Silicon Macs, by <a href="https://github.com/zidhuship">Sidharth S</a></p>
 
 <p align="center">
-<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.4.1"></a>
+<a href="https://github.com/zidhuship/silvex/releases/latest/download/Silvex.dmg"><img src="docs/download-silvex.svg" width="306" alt="Download Silvex 2.5.0"></a>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 
 <p align="center"><img src="docs/play-page.png" width="480" alt="The Play page with a game selected and Automatic graphics"></p>
 
-Silvex sets up the engine, tunes the picture for your Mac and starts the game you own. It uses its own engine, and it is open source.
+Silvex sets up the engine, tunes the picture for your Mac and starts the game you own. It runs on the **Silvex Engine**, which we develop and build ourselves. The launcher and the engine are both open source.
 
 - **Smoother motion** with 2x, 3x and 4x frame generation
 - **Sharp picture** with MetalFX or FSR, and finer detail on top
@@ -67,4 +67,4 @@ This builds the app without the ready-made engine. The DMG on the release page i
 
 ## License
 
-Made by [Sidharth S](https://github.com/zidhuship). [GPL-3.0-or-later](LICENSE), without warranty. With code by [Texasforever48](https://github.com/Texasforever48). Built with open source code credited in [NOTICE](NOTICE). Not affiliated with any game developer, publisher or platform holder.
+Made by [Sidharth S](https://github.com/zidhuship). [GPL-3.0-or-later](LICENSE), without warranty. With code by [Texasforever48](https://github.com/Texasforever48). The source of the Silvex Engine is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and [NOTICE](NOTICE) has its history and credits. Not affiliated with any game developer, publisher or platform holder.

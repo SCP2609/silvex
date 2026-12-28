@@ -8071,3 +8071,53 @@ Silvex की दूसरी कॉपी गेम या सेटअप च�
 別の Silvex がゲームかセットアップを実行中です。先にそちらを閉じてください。
 다른 Silvex가 게임이나 설치를 실행 중입니다. 먼저 닫아 주세요.
 Otra copia de Silvex está ejecutando un juego o una instalación. Ciérrala primero.
+
+1440p and 4K need 24 GB of memory and an M3 Pro or better
+1440p 和 4K 需要 24 GB 内存以及 M3 Pro 或更好的芯片
+Для 1440p и 4K нужны 24 ГБ памяти и M3 Pro или лучше
+تحتاج 1440p و4K إلى ذاكرة 24 GB وشريحة M3 Pro أو أفضل
+1440p et 4K demandent 24 Go de mémoire et une puce M3 Pro ou mieux
+1440p और 4K के लिए 24 GB मेमोरी और M3 Pro या बेहतर चिप चाहिए
+1440p と 4K には 24 GB のメモリと M3 Pro 以上が必要です
+1440p와 4K에는 24GB 메모리와 M3 Pro 이상이 필요합니다
+1440p y 4K necesitan 24 GB de memoria y un M3 Pro o mejor
+
+Runs the game as on an Xbox Series X. Needs more memory and runs warmer
+以 Xbox Series X 的方式运行游戏。需要更多内存，发热也更多
+Запускает игру как на Xbox Series X. Нужно больше памяти, и Mac греется сильнее
+يشغّل اللعبة كما على Xbox Series X. يحتاج ذاكرة أكثر ويسخن أكثر
+Le jeu tourne comme sur une Xbox Series X. Demande plus de mémoire et chauffe plus
+गेम Xbox Series X की तरह चलता है। ज़्यादा मेमोरी लगती है और Mac ज़्यादा गर्म होता है
+Xbox Series X と同じ形で動かします。メモリを多く使い、熱くなります
+Xbox Series X처럼 게임을 실행합니다. 메모리를 더 쓰고 더 뜨거워집니다
+Ejecuta el juego como en una Xbox Series X. Necesita más memoria y calienta más
+
+Upscaler mode
+放大模式
+Режим масштабирования
+وضع الترقية
+Mode de mise à l’échelle
+अपस्केलर मोड
+アップスケーラーのモード
+업스케일러 모드
+Modo de escalado
+
+How large the game renders before the picture is enlarged
+放大画面之前游戏渲染的大小
+Насколько крупно игра рисует кадр до увеличения
+حجم الصورة التي ترسمها اللعبة قبل تكبيرها
+Taille rendue par le jeu avant l’agrandissement de l’image
+तस्वीर बड़ी करने से पहले गेम उसे कितना बड़ा बनाता है
+拡大する前にゲームが描画する大きさ
+확대하기 전에 게임이 렌더링하는 크기
+El tamaño que dibuja el juego antes de ampliar la imagen
+
+The game folder is not complete: {1} of its files are missing or damaged. Copy or install the whole game again from your own original.
+游戏文件夹不完整：有 {1} 个文件缺失或损坏。请从您自己的正版游戏重新完整复制或安装。
+Папка игры неполная: отсутствует или повреждено файлов: {1}. Скопируйте или установите игру целиком заново из своего оригинала.
+مجلد اللعبة غير مكتمل: {1} من ملفاته مفقودة أو تالفة. انسخ اللعبة كاملة أو ثبّتها من جديد من نسختك الأصلية.
+Le dossier du jeu est incomplet : {1} de ses fichiers manquent ou sont endommagés. Copiez ou réinstallez le jeu entier depuis votre original.
+गेम फ़ोल्डर अधूरा है: इसकी {1} फ़ाइलें गायब या ख़राब हैं। अपनी मूल प्रति से पूरा गेम फिर से कॉपी या इंस्टॉल करें।
+ゲームフォルダが不完全です。{1} 個のファイルが見つからないか壊れています。お持ちの正規版からゲーム全体をもう一度コピーまたはインストールしてください。
+게임 폴더가 완전하지 않습니다. 파일 {1}개가 없거나 손상되었습니다. 가지고 있는 정품에서 게임 전체를 다시 복사하거나 설치하세요.
+La carpeta del juego está incompleta: faltan o están dañados {1} de sus archivos. Copia o instala de nuevo el juego completo desde tu original.

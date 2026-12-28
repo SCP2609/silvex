@@ -110,6 +110,44 @@ struct GameFile: Equatable {
     static func incomplete(_ names: String) -> String {
         "The game folder is incomplete. These files are missing beside the .exe: \(names)\n\nKeep the .exe in its original folder with all the other game files. If you moved it, put it back and choose it there. Otherwise extract or copy the whole game again."
     }
+    /// The game folder against the list of files that comes with the game itself. It only informs: a game that runs is never stopped by it.
+    struct Contents {
+        var listed = 0, absent = [String](), damaged = [String](), bytes: Int64 = 0
+        init(beside program: URL) {
+            let folder = program.deletingLastPathComponent(), fm = FileManager.default
+            let lists = ((try? fm.contentsOfDirectory(at:folder,includingPropertiesForKeys:nil)) ?? []).filter {
+                $0.lastPathComponent.lowercased().hasPrefix("layout_") && $0.pathExtension.lowercased() == "xml" }
+            // With two lists it is not known which one this copy follows.
+            guard lists.count == 1, let text = try? String(contentsOf:lists[0],encoding:.utf8),
+                  let entry = try? NSRegularExpression(pattern:#"<FileGroup\b[^>]*?\bDestinationPath="([^"]*)"[^>]*?\bInclude="([^"]*)""#) else { return }
+            var seen = Set<String>()
+            for match in entry.matches(in:text,range:NSRange(text.startIndex...,in:text)) {
+                guard let place = Range(match.range(at:1),in:text), let name = Range(match.range(at:2),in:text) else { continue }
+                let path = (text[place] + "/" + text[name]).split(whereSeparator:{ $0 == "\\" || $0 == "/" }).joined(separator:"/")
+                guard !path.isEmpty, !path.contains("*"), !path.split(separator:"/").contains(".."), seen.insert(path.lowercased()).inserted else { continue }
+                listed += 1
+                let file = folder.appendingPathComponent(path), kind = file.pathExtension.lowercased()
+                guard let size = (try? fm.attributesOfItem(atPath:file.path))?[.size] as? NSNumber else { absent.append(path); continue }
+                bytes += size.int64Value
+                // Both kinds of archive start with their own four letters. A copy that was cut short often starts with zeros.
+                let mark = ["rpf":"9FPR","ttpf":"RDS5"][kind]
+                if let mark, let handle = try? FileHandle(forReadingFrom:file) {
+                    defer { try? handle.close() }
+                    if (try? handle.read(upToCount:4)) != Data(mark.utf8) { damaged.append(path) }
+                }
+            }
+        }
+        var summary: String {
+            if listed == 0 { return "Game files: no list of them in the folder" }
+            func some(_ names: [String]) -> String { names.prefix(12).joined(separator:", ") + (names.count > 12 ? " and \(names.count-12) more" : "") }
+            return "Game files: \(listed-absent.count) of \(listed) listed, \(bytes) bytes"
+                + (absent.isEmpty ? "" : ". Missing: " + some(absent)) + (damaged.isEmpty ? "" : ". Damaged: " + some(damaged))
+        }
+        var problem: String? {
+            let count = absent.count + damaged.count
+            return count == 0 ? nil : "The game folder is not complete: \(count) of its files are missing or damaged. Copy or install the whole game again from your own original."
+        }
+    }
     /// The game's own libraries, which the engine cannot replace. Only those this program asks for count.
     private static let own = ["XboxBvhBuilder.dll","libHttpClient.GDK.dll","Bink2Scarlett.dll"]
     static func missing(beside program: URL, imports: Set<String>) -> [String] {

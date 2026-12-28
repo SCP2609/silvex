@@ -8,6 +8,7 @@ under Wine's lib folder must be one the open-source build makes, and none may eq
 or packing stops. <Wine build folder> is target/crossover of any checkout that built the same Wine.
 """
 import hashlib, os, shutil, subprocess, sys
+import slim
 
 src, out, crossover, sources = map(os.path.abspath, sys.argv[1:5])
 here = os.path.dirname(os.path.abspath(__file__))
@@ -107,6 +108,7 @@ for folder, _, files in os.walk(stage):
         if HOME in data:
             data = data.replace(HOME, NEUTRAL)
             with open(path, "r+b") as file: file.write(data)
+slim.slim_folder(stage + "/target")
 minimum = (0, 0)
 neutral = NEUTRAL.decode()
 for path in mach:
@@ -135,8 +137,7 @@ for folder, _, files in os.walk(stage):
 
 # 5. One archive, and the facts Silvex needs before unpacking it.
 archive = out + "/Engine.tar.xz"
-run("/usr/bin/tar", "--no-xattrs", "--no-mac-metadata", "--uid", "0", "--gid", "0", "--uname", "", "--gname", "",
-    "--options", "xz:compression-level=9,xz:threads=0", "-cJf", archive, "-C", stage, ".")
+slim.archive(stage, archive)
 digest = hashlib.sha256()
 with open(archive, "rb") as file:
     for block in iter(lambda: file.read(1 << 20), b""): digest.update(block)

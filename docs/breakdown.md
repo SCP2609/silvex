@@ -43,7 +43,7 @@ If you ran something from another site, that is not Silvex, and removing Silvex 
 
 ## The engine file
 
-`Engine.tar.xz` holds a Windows compatibility layer and its graphics bridge, built from open source projects. [NOTICE](../NOTICE) names every one of them with its license. The source of each engine version is on the [releases page](https://github.com/zidhuship/silvex/releases).
+`Engine.tar.xz` holds the Silvex Engine: our game loader and graphics bridge, together with Wine and a few open source libraries. [NOTICE](../NOTICE) names each of them with its license. The source is in the [engine branch](https://github.com/zidhuship/silvex/tree/engine), and the source of each released engine is on the [releases page](https://github.com/zidhuship/silvex/releases).
 
 Silvex compares the file with the checksum in `Engine.txt`, then unpacks it to `~/Library/Application Support/Silvex/Engines`. Apple's Game Porting Toolkit is not included, because only Apple may hand it out.
 

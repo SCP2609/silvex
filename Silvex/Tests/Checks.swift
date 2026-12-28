@@ -8,7 +8,7 @@ import Foundation
     }
     @MainActor static func main() throws {
         // The same Mac everywhere, a MacBook Air M5, wherever the tests run.
-        Hardware.fanless = true; FrameMethod.own = true; Graphics.easy = true; Graphics.rays = true
+        Hardware.fanless = true; FrameMethod.own = true; Graphics.easy = true; Graphics.rays = true; Graphics.airM5 = true
         let fm = FileManager.default
         let base = URL(fileURLWithPath:CommandLine.arguments[1]).resolvingSymlinksInPath()
         try installTests(base)
@@ -18,6 +18,7 @@ import Foundation
         try progressTests(base)
         try performanceTests(base)
         try restoreTests(base)
+        try seriesXTests()
         longSessionTests()
         try rayTests()
         try shortCodeTests()
@@ -171,6 +172,23 @@ import Foundation
         let logged = "\u{1B}[2m2026-12-23T22:15:18.948397Z\u{1B}[0m \u{1B}[32m INFO\u{1B}[0m HTTP connection blocked"
         let stopped = try ends("WinMac: unhandled exception 0x80000003 at game\n" + logged), refused = try ends("Choose the main .exe.\n" + logged)
         precondition(stopped.hasPrefix("The game stopped unexpectedly"))
+        // Copy Details keeps the crash itself, however much the game writes after it.
+        try Data(("echo before; echo 'unhandled exception 0xc0000005 at Win'Mac-image.dll; echo '#0 first'; for i in {1..300}; do echo later $i; done; exit 1\n").utf8).write(to:player)
+        do { try Session.run(try Job.make(lib,check:false,bundle:kit)) { _ in }; preconditionFailure() } catch {
+            let text = Report.text("Reason",lines:(error as! Problem).lines)
+            precondition(text.contains("before\nunhandled exception 0xc0000005 at silvex-image.dll\n#0 first\nlater 1") && text.contains("later 300") && !text.lowercased().contains("win"+"mac"),text)
+        }
+        try working.write(to:player)
+        // The game's own list of files: whole, one missing, one that is only zeros, and a path that leads out of the folder.
+        let shelf = kit.appendingPathComponent("shelf"), loose = shelf.appendingPathComponent("game.exe")
+        try FileManager.default.createDirectory(at:shelf.appendingPathComponent("pack"),withIntermediateDirectories:true)
+        precondition(GameFile.Contents(beside:loose).listed == 0 && GameFile.Contents(beside:loose).problem == nil)
+        try Data(#"<Package><FileGroup SourcePath=".\" DestinationPath="\" Include="A.rpf" /><FileGroup SourcePath=".\" DestinationPath="\pack\" Include="b.ttpf" /><FileGroup SourcePath="." DestinationPath="\..\" Include="c.rpf" /></Package>"#.utf8).write(to:shelf.appendingPathComponent("layout_x.xml"))
+        try Data("9FPR1".utf8).write(to:shelf.appendingPathComponent("A.rpf")); try Data("RDS5".utf8).write(to:shelf.appendingPathComponent("pack/b.ttpf"))
+        precondition(GameFile.Contents(beside:loose).summary == "Game files: 2 of 2 listed, 9 bytes" && GameFile.Contents(beside:loose).problem == nil)
+        try Data(count:8).write(to:shelf.appendingPathComponent("pack/b.ttpf")); try FileManager.default.removeItem(at:shelf.appendingPathComponent("A.rpf"))
+        let gaps = GameFile.Contents(beside:loose)
+        precondition(gaps.absent == ["A.rpf"] && gaps.damaged == ["pack/b.ttpf"] && gaps.problem!.contains(": 2 of its files"))
         precondition(refused == "Choose the main .exe.")
         let check = try Job.make(lib,check:true,bundle:kit)
         precondition(check.arguments == ["--check-runtime"])
@@ -484,7 +502,7 @@ import Foundation
         auto.graphics.water = 2
         precondition(!auto.automatic && auto.graphics.environment["SILVEX_WATER"] == "2" && auto.graphics.custom)
         auto.automatic = true
-        precondition(auto.graphics.water == nil && auto.graphics.environment["SILVEX_WATER"] == nil)
+        precondition(auto.graphics.waterLevel == 0 && auto.graphics.environment["SILVEX_WATER"] != "2")
         auto.games[1].graphics = Graphics(preset:9)
         auto.games[1].automatic = true
         auto.selected = auto.games[0].id
@@ -495,7 +513,7 @@ import Foundation
         var world = Graphics(preset:7)
         precondition(world.viewPercent == 50 && world.trafficPercent == 35 && world.waterLevel == 0 && Graphics(preset:8).waterLevel == 0 && Graphics(preset:9).waterLevel == 0)
         // No choice may ask for a picture the game cannot start with.
-        for output in Output.allCases { for level in 0...2 {
+        for output in Output.allCases where !output.seriesX { for level in 0...2 {
             var big = Graphics(preset:9,output:output,scale:100); big.water = level
             let pixels = Double(big.percent)/100*Double(output.width) * Double(big.percent)/100*Double(output.rawValue)
             precondition(pixels <= (level == 2 ? 1200*672:1280*720), "\(output) \(level) \(big.percent)")
@@ -523,6 +541,32 @@ import Foundation
         let quiet = try JSONDecoder().decode(Options.self,from:JSONEncoder().encode(Options()))
         precondition(quiet.appWarning == nil)
         print("PASS · automatic graphics with overrides, water, world, the last session and open apps")
+    }
+
+    static func seriesXTests() throws {
+        let able = Graphics.supportsSeriesX
+        defer { Graphics.supportsSeriesX = able }
+        Graphics.supportsSeriesX = true
+        var g = Graphics(preset:7,output:.full,scale:45)
+        g.show(.uhd)
+        precondition(g.scale == nil && g.percent == 58 && g.most == 66)
+        var env = g.environment
+        precondition(env["SILVEX_OUTPUT"] == "3840x2160" && env["SILVEX_UPSCALER_MODE"] == "balanced" && env["SILVEX_SCALE"] == nil)
+        g.scale = 100
+        precondition(g.environment["SILVEX_SCALE"] == "66")
+        g.output = .qhd
+        precondition(g.environment["SILVEX_SCALE"] == "100" && g.environment["SILVEX_OUTPUT"] == "2560x1440")
+        precondition(Output.uhd.lower == .qhd && Output.qhd.lower == .full && Output.full.lower == .plus && Output.plus.lower == .hd && Output.hd.lower == .hd)
+        g = Graphics(preset:7,output:.uhd); g.upscalerMode = .quality
+        let kept = try JSONDecoder().decode(Graphics.self,from:JSONEncoder().encode(g))
+        precondition(kept == g)
+        let old = try JSONDecoder().decode(Graphics.self,from:Data(#"{"preset":7,"output":1080,"scale":59}"#.utf8))
+        precondition(old.output == .full && old.scale == 59 && old.upscalerMode == nil)
+        // A choice from another Mac never starts Series X here.
+        Graphics.supportsSeriesX = false
+        env = g.environment
+        precondition(env["SILVEX_OUTPUT"] == "1920x1080" && env["SILVEX_UPSCALER_MODE"] == nil && Int(env["SILVEX_SCALE"]!)! <= 66)
+        print("PASS · 1440p and 4K: render limits, saved settings, Macs that cannot run them")
     }
 
     @MainActor static func restoreTests(_ base:URL) throws {
@@ -1027,7 +1071,7 @@ import Foundation
         log.add("win"+"mac_metal: frame generation makes no frame: no drawable for a made frame")
         log.add("engine: unhandled exception 0x80000003")
         let live = log.report()
-        precondition(live.contains("still running") && live.contains("22:15:18  INFO engine_gpu::metal opened <game folder>\\data.rpf"),live)
+        precondition(live.contains("still running") && live.contains("22:15:18  INFO silvex_gpu::metal opened <game folder>\\data.rpf"),live)
         log.finish("Failed: The game stopped at /Users/tester/x")
         log.add("too late")
         log.flush()
@@ -1037,7 +1081,7 @@ import Foundation
         }
         precondition(text.contains("5000x 22:15:19  WARN") && text.contains("Failed: The game stopped at ~/x after") && text.contains("unhandled exception 0x80000003"))
         precondition(text.contains("  8.0 rendered   48.0 shown  longest gap  200 ms  hot, GPU 60 %") && text.contains("(40 after the tenth left out)"))
-        precondition(text.contains("\n\nChanges\n") && text.contains(" s  engine_metal: frame generation makes no frame"))
+        precondition(text.contains("\n\nChanges\n") && text.contains(" s  silvex_metal: frame generation makes no frame"))
         precondition(text.utf8.count <= SessionLog.limit)
         let short = log.short()
         precondition(short.utf16.count <= SessionLog.message && short.hasPrefix("Game, ") && short.contains("Result: Failed") && short.hasSuffix(String(text.suffix(200))),short)
@@ -1095,7 +1139,7 @@ import Foundation
         g.steadyEdges = true; g.smoothLight = false; g.smoothGlass = true; g.screenBlur = false; g.darkCorners = false; g.heatHaze = true
         g.richPlants = true; g.richLight = false; g.fillScreen = false
         g.rayTracing = true; g.motionBlur = false; g.aimShade = true; g.fsr4 = true; g.scaling = .linear; g.steadyForty = true; g.quickResponse = false
-        g.upscaler = .bilinear; g.extraSharp = true; g.fineDetail = true; g.hdr = true
+        g.upscaler = .bilinear; g.upscalerMode = .quality; g.extraSharp = true; g.fineDetail = true; g.hdr = true
         // A setting added later must get a letter here too.
         precondition(Mirror(reflecting:g).children.allSatisfy { child in Mirror(reflecting:child.value).displayStyle != .optional || Mirror(reflecting:child.value).children.count == 1 },"Every setting is in this test")
         for mode in Steadiness.allCases.map(Optional.some) + [nil] {
@@ -1114,7 +1158,7 @@ import Foundation
         fails(code.replacingOccurrences(of:"S50",with:"S51"),"not complete"); fails(code + "7","not complete")
         // Right check, wrong contents: from a later version, or made by hand.
         func sealed(_ body: String) -> String { body + "-" + SHA256.hash(data:Data(body.utf8)).prefix(2).map { String(format:"%02X",$0) }.joined() }
-        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O2160","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D472392","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
+        for body in ["SILVEX2-P7-O1080","SILVEX1-P99-O1080","SILVEX1-P7-O4320","SILVEX1-P7-O1080-D0","SILVEX1-P7-O1080-D1889568","SILVEX1-P7-O1080-S500","SILVEX1-P7-O1080-G2","SILVEX1-P7-O1080-R61","SILVEX1-P7-O1080-M9","SILVEX1-P7-O1080-N7"] { fails(sealed(body),"newer Silvex") }
         fails(sealed("SILVEX1-P7-P6-O1080"),"not complete")
         print("PASS · settings as a code: every setting, broken codes and codes from later versions")
     }
@@ -1535,15 +1579,17 @@ import Foundation
                 g.upscaler = maybe(Upscaler.allCases.randomElement()!); g.extraSharp = maybe(Bool.random()); g.fineDetail = maybe(Bool.random()); g.hdr = maybe(Bool.random())
                 g.scaling = maybe(Scaling.allCases.randomElement()!)
                 let one = SharedSetup(graphics:g,steadiness:maybe(Steadiness.allCases.randomElement()!)), code = one.short
-                let typed = n % 2 == 0 ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"
+                let typed = n % 2 == 0 && !code.contains("-") ? " " + code.lowercased().prefix(3) + " " + code.lowercased().dropFirst(3) : "here is my code: \(code), enjoy"
                 let back = try SharedSetup.find(typed)
                 precondition(back == one,code)
-                // Another kind of Mac gets what the sender saw.
-                let seen = (g.frames,g.percent,g.sharpen,g.edges,g.light,g.glass)
-                Graphics.easy = !here
-                let there = try SharedSetup.find(code).graphics
-                precondition(there.frames == seen.0 && there.percent == seen.1 && there.sharpen == seen.2 && there.edges == seen.3 && there.light == seen.4 && there.glass == seen.5,code)
-                Graphics.easy = here
+                // Another kind of Mac gets what the sender saw (short codes encode sender Mac type).
+                if !code.contains("-") {
+                    let seen = (g.frames,g.percent,g.sharpen,g.edges,g.light,g.glass)
+                    Graphics.easy = !here
+                    let there = try SharedSetup.find(code).graphics
+                    precondition(there.frames == seen.0 && there.percent == seen.1 && there.sharpen == seen.2 && there.edges == seen.3 && there.light == seen.4 && there.glass == seen.5,code)
+                    Graphics.easy = here
+                }
             }
         }
         // A typing mistake is noticed nearly always, and the question before use shows the rest.
@@ -1587,6 +1633,22 @@ import Foundation
         precondition(Graphics.refined(.find(7)).longSession && !Graphics.refined(.find(7),linked:true).longSession)
         Graphics.easy = false
         precondition(Graphics.refined(.find(7)) == Graphics(preset:7))
+        // Automatic on a MacBook Air M5 is the maker's own set. Every other Mac keeps what it had.
+        let air = Graphics.airM5
+        defer { Graphics.airM5 = air }
+        Graphics.easy = true; Graphics.airM5 = true
+        try holds(SharedSetup.find("5G10H8DT418SKA5PY1M") == SharedSetup(graphics:.home) && SharedSetup(graphics:.home).short == "5G10H8DT418SKA5PY1M")
+        let home = Graphics.home
+        holds(home.render == "640 × 368" && home.output == .hd && home.frames == 2 && home.title == "MacBook Air M5" && home.resolvedRate(fanless:true) == 20)
+        if Graphics.auto().preset == 7 {
+            var lib = Library(games:[Game(name:"A",path:"/a/a.exe",preset:8,graphics:Graphics(preset:8)),Game(name:"B",path:"/b/b.exe",preset:8,graphics:Graphics(preset:8))])
+            lib.defaultAutomatic = true; lib.games[0].automatic = true; lib.selected = lib.games[1].id
+            lib.refreshAutomatic()
+            holds(lib.defaultGraphics == home && lib.games[0].graphics == home && lib.games[1].graphics == Graphics(preset:8))
+            holds(Graphics.chosen(linked:true) == Graphics.refined(.find(7),linked:true))
+            Graphics.airM5 = false; lib.refreshAutomatic()
+            holds(lib.games[0].graphics == Graphics.refined(.find(7)) && lib.games[0].graphics != home && home.title == "Smooth 1080")
+        }
         print("PASS · ray tracing: opt-in, its own picture, only where the GPU has it. A Mac without a fan starts light")
     }
     /// A helper that left its parent and runs from elsewhere is found by the folder it works in. Older ones are not touched.

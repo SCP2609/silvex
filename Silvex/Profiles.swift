@@ -3,10 +3,32 @@ import Foundation
 import Metal
 
 enum Output: Int, Codable, CaseIterable {
-    case hd = 720, plus = 936, full = 1080
+    case hd = 720, plus = 936, full = 1080, qhd = 1440, uhd = 2160
     var width: Int { rawValue * 16 / 9 }
     var dimensions: String { "\(width)x\(rawValue)" }
-    var name: String { "\(rawValue)p" }
+    var name: String { self == .uhd ? "4K" : "\(rawValue)p" }
+    /// Past 1080p the game runs as on an Xbox Series X, which has more memory for its pictures.
+    var seriesX: Bool { self == .qhd || self == .uhd }
+    var lower: Output { Self.allCases.last { $0.rawValue < rawValue } ?? self }
+}
+
+/// How large the game renders at 1440p and 4K, unless Render scale says otherwise.
+enum UpscalerMode: String, Codable, CaseIterable {
+    case quality, balanced, performance
+    var name: String {
+        switch self {
+        case .performance: return "Performance"
+        case .balanced: return "Balanced"
+        case .quality: return "Quality"
+        }
+    }
+    var scalePercent: Int {
+        switch self {
+        case .performance: return 50
+        case .balanced: return 58
+        case .quality: return 67
+        }
+    }
 }
 
 /// How the frame between two rendered ones is made.
@@ -65,6 +87,13 @@ struct Graphics: Codable, Equatable {
     // What builds the full picture from the rendered one. Nil is MetalFX.
     var upscaler: Upscaler?
     var upscales: Upscaler { upscaler ?? .metalfx }
+    // How large the game renders at 1440p and 4K. Nil is Balanced.
+    var upscalerMode: UpscalerMode?
+    var mode: UpscalerMode { upscalerMode ?? .balanced }
+    /// 1440p and 4K need an M3 Pro or better with 24 GB. The engine's Series X profile was measured on an M4 Max and an M5 Pro.
+    static var supportsSeriesX = Hardware.memory >= 24
+        && ["Pro", "Max", "Ultra"].contains(where: Hardware.chip.contains)
+        && (MTLCreateSystemDefaultDevice()?.supportsFamily(.apple9) == true)
     // AMD's CAS sharpening on the finished picture, before the made frames. Off unless turned on.
     var extraSharp: Bool?
     // The detail MetalFX leaves soft, given back after it in place of plain sharpening. On unless turned off.
@@ -140,6 +169,20 @@ struct Graphics: Codable, Equatable {
         g.smoothLight = true; g.steadyForty = true
         return g
     }
+    /// What Automatic picks on a MacBook Air M5, and on no other Mac: the set its maker plays with, code 5G10H8DT418SKA5PY1M.
+    static var home: Self {
+        var g = Graphics(preset:7,output:.hd,scale:50,sharpness:58,generation:true,multiplier:2,water:0)
+        g.screenBlur = false; g.darkCorners = false; g.richPlants = true; g.richLight = true
+        return g
+    }
+    static var airM5 = Hardware.fanless && Hardware.chip.hasSuffix(" M5")
+    /// Silvex's choice for this Mac. A game linked from another folder has an engine of its own, which may not know all of the set.
+    static func chosen(linked: Bool = false) -> Self {
+        let choice = auto()
+        return airM5 && choice.preset == 7 && !linked ? home : refined(choice.base,linked:linked)
+    }
+    /// The name of the set, or of the preset it started from.
+    var title: String { self == .forty ? "Steady 40" : self == .best ? "Best picture" : Self.airM5 && self == .home ? "MacBook Air M5" : base.name }
     /// What the set was in earlier builds of 2.4.0.
     static var earlierForty: [Self] { var g = air(fine:false); g.steadyForty = true; return [g] }
     /// Forty shown a second, the lightest world to have the most real frames under them, and a third fewer pictures to make
@@ -162,7 +205,7 @@ struct Graphics: Codable, Equatable {
     var edges: Bool { steadyEdges ?? finished }
     var light: Bool { smoothLight ?? finished }
     var glass: Bool { smoothGlass ?? finished }
-    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil || upscaler != nil || extraSharp == true || fineDetail == false || hdr == true }
+    var touched: Bool { method != nil || edges != finished || light != finished || glass != finished || [screenBlur,darkCorners,heatHaze].contains(false) || richPlants == true || richLight == true || fillScreen == false || scaling != nil || fsr4 == true || rayTracing == true || motionBlur == true || aimShade == true || steadyForty == true || quickResponse != nil || upscaler != nil || upscalerMode != nil || extraSharp == true || fineDetail == false || hdr == true }
     static let rates = [15,20,24,30,40,60]
     // The most frames the game renders each second. 0 leaves it to the preset.
     var pacing: Int { presentHz.flatMap { Self.rates.contains($0) ? $0 : nil } ?? 0 }
@@ -185,12 +228,14 @@ struct Graphics: Codable, Equatable {
     /// Balanced on a Mac without a fan. The CPU holds the frame back there, so a finer picture costs nothing measurable:
     /// 50 % with less sharpening keeps hair and leaves free of speckles.
     var finer: Bool { finished && base.id == 7 }
-    var percent: Int { min(most, max(frames > 2 ? 45 : 33, scale ?? (finer ? 50 : base.scale))) }
+    var percent: Int { min(most, max(frames > 2 ? 45 : 33, scale ?? (output.seriesX ? mode.scalePercent : finer ? 50 : base.scale))) }
     /// 3x and 4x need a picture of 43 % of the output's height or more, which 45 % is the first to reach at 1080p.
     /// The game stops itself at the start when the picture it renders does not fit the memory it sets aside.
-    /// Measured: about 1280 × 720 fits, and 1184 × 672 with Ultra water. The launcher holds the same limits.
+    /// Measured: about 1280 × 720 fits on Series S, and 1184 × 672 with Ultra water. Series X: 2560 × 1440, the engine's own limit.
     var most: Int {
         switch output {
+        case .uhd: return 66
+        case .qhd: return 100
         case .full: return waterLevel == 2 ? 62 : 66
         case .plus: return waterLevel == 2 ? 71 : 76
         case .hd: return waterLevel == 2 ? 92 : 100
@@ -230,9 +275,28 @@ struct Graphics: Codable, Equatable {
         let id = Preset.recommend(chip:chip, memory:memory, modern:modern)
         return Graphics(preset:id)
     }
+    /// A render scale chosen for 1080p says nothing about 4K, and the other way round.
+    mutating func show(_ size: Output) {
+        if size.seriesX != output.seriesX { scale = nil; upscalerMode = nil }
+        output = size
+    }
+    /// The same settings where 1440p and 4K cannot run: 1080p in their place.
+    var onSeriesS: Graphics {
+        guard output.seriesX else { return self }
+        var g = self
+        g.output = .full; g.upscalerMode = nil
+        return g
+    }
     var environment: [String:String] {
-        var env = ["SILVEX_OUTPUT":output.dimensions, "SILVEX_SCALE":String(percent),
-                   "SILVEX_FG":fg ? "1":"0"]
+        // The saved choice may come from another Mac.
+        if output.seriesX && !Self.supportsSeriesX { return onSeriesS.environment }
+        var env = ["SILVEX_OUTPUT":output.dimensions, "SILVEX_FG":fg ? "1":"0"]
+        if output.seriesX {
+            env["SILVEX_UPSCALER_MODE"] = mode.rawValue
+            if scale != nil { env["SILVEX_SCALE"] = String(percent) }
+        } else {
+            env["SILVEX_SCALE"] = String(percent)
+        }
         if fg { env["SILVEX_FG_MULTIPLIER"] = String(frames) }
         if fg && frames == 4 && fillScreen == false { env["WINMAC_METALFX_FG_FILL"] = "0" }
         if holdsForty { env["WINMAC_FG_TARGET"] = "40" }
@@ -270,7 +334,7 @@ struct Graphics: Codable, Equatable {
         var result = self
         if extraDetail == true { result.extraDetail = false }
         else if percent > 60 { result.scale = max(60,percent-10) }
-        else if output != .hd { result.output = output == .full ? .plus : .hd }
+        else if output != .hd { result.output = output.lower }
         else if percent > 55 { result.scale = max(55,percent-5) }
         return result
     }
@@ -383,7 +447,7 @@ extension Library {
         if defaultAutomatic == true {
             let choice = Graphics.auto()
             defaultPreset = choice.preset
-            defaultGraphics = Graphics.refined(choice.base)
+            defaultGraphics = Graphics.chosen()
         }
         let chosen = selected
         for id in games.filter({ $0.automatic == true }).map(\.id) {
@@ -395,8 +459,8 @@ extension Library {
     var suggestedGraphics: Graphics {
         let choice = Graphics.auto()
         guard current?.supportsTuning != false else { return Graphics(preset:choice.preset) }
-        if choice.base.full { return Graphics.refined(choice.base, linked:current?.linked == true) }
-        var config = Graphics.refined(choice.base, linked:current?.linked == true)
+        var config = Graphics.chosen(linked:current?.linked == true)
+        if choice.base.full { return config }
         if !engine.isEmpty && URL(fileURLWithPath:engine).standardizedFileURL.path != Installer.root.standardizedFileURL.path &&
             !FileManager.default.fileExists(atPath:engine+"/.silvex-timing") {
             config.presentHz = nil

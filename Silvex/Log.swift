@@ -31,11 +31,11 @@ final class SessionLog: @unchecked Sendable {
         ((try? FileManager.default.contentsOfDirectory(at:folder,includingPropertiesForKeys:nil,options:.skipsHiddenFiles)) ?? [])
             .filter { $0.pathExtension == "txt" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
-    private static let names: [(NSRegularExpression,String)] = [
+    static let names: [(NSRegularExpression,String)] = [
         (#"[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"#,"<email>"),
         // Written in pieces, so that no product or company name is in this file either.
         ("\\bg"+#"ta[ ._-]*(vi|6)?(?![a-z0-9])|gra"#+#"nd[ ._-]*the"#+#"ft[ ._-]*auto([ ._-]*(vi|6))?|rock"#+#"star([ ._-]*games)?|ta"#+#"ke[ ._-]?tw"#+#"o([ ._-]*interactive)?"#,"game"),
-        ("win"+"mac","engine")
+        ("win"+"mac","silvex")
     ].map { (try! NSRegularExpression(pattern:$0.0,options:.caseInsensitive),$0.1) }
 
     // MARK: Writing

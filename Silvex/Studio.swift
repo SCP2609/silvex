@@ -47,7 +47,7 @@ struct GraphicsPanel: View {
         let g = store.library.graphics
         guard store.library.automatic else { return "You chose this. Pick Automatic to let Silvex decide again." }
         let cooling = Hardware.fanless ? "no fan" : "a fan"
-        return "Silvex chose \(g.base.name) for \(Hardware.chip), \(Hardware.memory) GB and \(cooling). Change anything below to override it."
+        return "Silvex chose \(g.title) for \(Hardware.chip), \(Hardware.memory) GB and \(cooling). Change anything below to override it."
     }
     /// A switch for something that is on, or off, unless the player says otherwise.
     private func option(_ title:String,_ detail:String,_ path:WritableKeyPath<Graphics,Bool?>,usual:Bool = true) -> some View {
@@ -68,11 +68,25 @@ struct GraphicsPanel: View {
         option("Darker while aiming","Darkens the picture when you aim or move fast",\.aimShade,usual:false)
     }
     @ViewBuilder private var picture:some View {
-        let config = store.library.graphics
+        let seriesX = store.modernEngine && store.game?.linked != true && Graphics.supportsSeriesX
+        let config = seriesX ? store.library.graphics : store.library.graphics.onSeriesS
         let base = store.profile(config.base)
         Heading("Picture","sparkles.tv")
-        Row(title:"Resolution",detail:config.upscaler == nil ? "What MetalFX builds from each frame" : nil,reset:undo(config.output != base.output) { $0.output = base.output }) {
-            GlassPicker(tune.output,Output.allCases.map { ($0,$0.name) })
+        Row(title:"Resolution",detail:!Graphics.supportsSeriesX ? "1440p and 4K need 24 GB of memory and an M3 Pro or better"
+                : config.output.seriesX ? "Runs the game as on an Xbox Series X. Needs more memory and runs warmer"
+                : config.upscaler == nil ? "What MetalFX builds from each frame" : nil,
+            reset:undo(config.output != base.output) { $0.show(base.output) }) {
+            GlassPicker(Binding(get:{config.output},set:{ var next = config; next.show($0); store.library.graphics = next }),
+                        Output.allCases.filter { seriesX || !$0.seriesX }.map { ($0,$0.name) })
+        }
+        if config.output.seriesX {
+            Row(title:"Upscaler mode",detail:"How large the game renders before the picture is enlarged",reset:undo(config.upscalerMode != nil) { $0.upscalerMode = nil }) {
+                GlassPicker(choices:UpscalerMode.allCases.map { ($0,$0.name) },selected:Binding<UpscalerMode?>(get:{ config.scale == nil ? config.mode : nil },set:{
+                    var next = config
+                    next.scale = nil; next.upscalerMode = $0 == .balanced ? nil : $0
+                    store.library.graphics = next
+                }),height:26)
+            }
         }
         Adjustment(name:"Render scale",detail:config.percent == config.most ? "The most the game can render":"Higher is sharper and slower",value:Binding(get:{config.percent},set:{store.library.graphics.scale=$0}),
                    range:33...config.most,step:config.most % 5 == 0 ? 5:1,reset:undo(config.percent != base.percent) { $0.scale = base.scale })
@@ -88,7 +102,7 @@ struct GraphicsPanel: View {
                 GlassPicker(Binding(get:{config.enlarged},set:{store.library.graphics.scaling = $0 == .edge ? nil : $0}),Scaling.allCases.map { ($0,$0.name) })
             }
         }
-        if config.base.temporal {
+        if config.base.temporal && !config.output.seriesX {
             Row(title:"Upscaling quality",detail:"The sizes AMD names for FSR. The same as moving Render scale") {
                 GlassPicker(choices:config.qualities.map { ($0.0,$0.1) },selected:Binding<Int?>(get:{ config.qualities.first { $0.0 == config.percent }?.0 },set:{ store.library.graphics.scale = $0 }),height:26)
             }

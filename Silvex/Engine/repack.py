@@ -3,11 +3,12 @@
 """Make the next engine from the last one when Wine did not change:
 repack.py <last Engine.tar.xz> <engine checkout with target/metal built> <output folder> <version>
 
-Wine and everything else built stay byte for byte as they were packed before (pack.py makes those). When a Rust file changed,
+Wine and everything else built stay as they were packed before (pack.py makes those), but for symbol tables, which are left out. When a Rust file changed,
 winmac.exe and winmac have to be built again as well. It stops when a Wine patch changed, because Wine would then be older than
 its source.
 """
 import hashlib, os, re, shutil, subprocess, sys
+import slim
 
 last, src, out = map(os.path.abspath, sys.argv[1:4])
 version = sys.argv[4]
@@ -74,6 +75,8 @@ subprocess.run([strip, "--strip-debug", dll], check=True)
 assert mark.startswith(b"Wine ") and read(dll)[0x40:0x60] == mark, "Lost Wine's mark"
 if rust: subprocess.run([strip, "--strip-debug", stage + "/target/" + programs[0]], check=True)
 
+slim.slim_folder(stage + "/target")
+
 # 3. No path of this Mac, a signature for each changed program, one time for all.
 for name in changed + ["target/" + n for n in BUILT + programs]:
     path = stage + "/" + name
@@ -101,8 +104,7 @@ for folder, _, files in os.walk(stage):
 
 # 4. One archive, unpacked again and compared.
 archive = out + "/Engine.tar.xz"
-run("/usr/bin/tar", "--no-xattrs", "--no-mac-metadata", "--uid", "0", "--gid", "0", "--uname", "", "--gname", "",
-    "--options", "xz:compression-level=9,xz:threads=0", "-cJf", archive, "-C", stage, ".")
+slim.archive(stage, archive)
 names = [n for n in run("/usr/bin/tar", "-tJf", archive).decode().split("\n") if n and not n.endswith("/")]
 assert len(names) == count, "%d files packed of %d" % (len(names), count)
 with open(out + "/Engine.txt", "w") as file:
