@@ -96,9 +96,12 @@ struct Game: Codable, Identifiable {
     var saves = ""
     var graphics: Graphics?
     var previous: Graphics?
+    /// Whether Silvex chose the graphics of that run and of the one being played.
+    var previousAutomatic, pendingAutomatic: Bool?
     var automaticBackup: Bool?
     var pendingProfile: Graphics?
     var beforeOptimization: Graphics?
+    var beforeOptimizationAutomatic: Bool?
     var results: [RunReport]?
     // True while Silvex keeps choosing the graphics for this Mac. The choice itself is in `graphics`.
     var automatic: Bool?

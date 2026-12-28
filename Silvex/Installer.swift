@@ -369,6 +369,7 @@ extension Store {
             let title = packed ? (engineUpdate != nil ? "Update the engine?" : managed ? "Repair the engine?" : outdated ? "Update the engine?" : play ? "Install the engine and play?" : "Install the engine?") : needsMetalUpdate ? "Update the engine for shader loading?" : needsPerformanceUpdate ? "Update the engine for frame timing?" : needsAudioUpdate ? "Update the engine for smoother audio?" : needsSmoothUpdate ? "Update the engine for 60 Hz frame generation?" : needsSteadyUpdate ? "Update the engine for steadier frames?" : (play ? "Download the engine and play?" : managed ? "Set up the engine?" : "Download the engine?")
             let action = packed ? (engineUpdate != nil ? "Update" : managed ? "Repair" : outdated ? "Update" : play ? "Install & Play" : "Install") : needsMetalUpdate || needsPerformanceUpdate || needsAudioUpdate || needsSmoothUpdate || needsSteadyUpdate ? (play ? "Update & Play" : "Update Engine") : (play ? "Download & Play" : managed ? "Install" : "Download")
             guard asked || confirm(title,detail+notice,button:action) else { return }
+            let lease = try PlayLease()
             page = .setup
             busy = packed ? "Installing the engine…" : "Setting up the engine…"
             installing = true
@@ -390,7 +391,7 @@ extension Store {
             status = ""
             setupFailure = nil
             DispatchQueue.global(qos:.userInitiated).async {
-                let result = Result {
+                let result = withExtendedLifetime(lease) { Result {
                     try Session.run(job,setup:true,output:{ line in
                         self.log.add(line)
                         if line.hasPrefix("SX_ACTION "), let item = Requirement(rawValue:String(line.dropFirst(10))) {
@@ -406,7 +407,7 @@ extension Store {
                         let names = left.map { ($0 as NSString).lastPathComponent.replacingOccurrences(of:"winmac_",with:"") }.joined(separator:", ")
                         throw Problem("Setup ran to the end, but parts of the engine are missing: \(names)")
                     }
-                }
+                } }
                 monitor.stop()
                 DispatchQueue.main.async {
                     guard self.setupID == runID else { return }

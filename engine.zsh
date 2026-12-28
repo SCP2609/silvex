@@ -127,7 +127,9 @@ step "Starting Wine for the first time"
 log=$(mktemp)
 fresh=1
 [[ ! -d "$prefix" ]] || fresh=0
-"$root/tools/macos/winmac.sh" --version > "$log" 2>&1 &
+# Asking for the version would also gather the saves of every Wine folder on this Mac, in a folder beside Silvex's. Play
+# brings in what belongs to the player.
+WINMAC_SUPPORT_DIR="${parent:h}" WINMAC_SAVES_FOLDER=0 "$root/tools/macos/winmac.sh" --version > "$log" 2>&1 &
 job=$!
 trap 'kill -TERM $job 2>/dev/null; /bin/rm -f -- "$log"' EXIT
 trap 'exit 1' INT TERM HUP

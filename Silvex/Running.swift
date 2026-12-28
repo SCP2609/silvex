@@ -2,6 +2,19 @@
 import Darwin
 import Foundation
 
+/// Held while a game or setup runs, so that two copies of Silvex never work on the same saves and engine at once.
+/// macOS lets go of it when Silvex ends, however it ends.
+final class PlayLease: @unchecked Sendable {
+    private let file: Int32
+    init(directory: URL = Library.directory) throws {
+        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+        file = open(directory.appendingPathComponent("play.lock").path,O_CREAT | O_EXLOCK | O_WRONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC,0o600)
+        // A disk that knows no locks is no reason to keep anyone from playing.
+        if file < 0, errno == EWOULDBLOCK { throw Problem("Another copy of Silvex is running a game or setup. Close it first.") }
+    }
+    deinit { if file >= 0 { close(file) } }
+}
+
 /// The game or setup Silvex started, and how to end all of it.
 enum Running {
     private static let lock = NSLock()

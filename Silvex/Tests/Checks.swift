@@ -17,6 +17,7 @@ import Foundation
         try logTests(base)
         try progressTests(base)
         try performanceTests(base)
+        try restoreTests(base)
         longSessionTests()
         try rayTests()
         try shortCodeTests()
@@ -524,6 +525,45 @@ import Foundation
         print("PASS · automatic graphics with overrides, water, world, the last session and open apps")
     }
 
+    @MainActor static func restoreTests(_ base:URL) throws {
+        var lib = Library()
+        lib.games = [Game(name:"One",path:"/Example/one.exe")]
+        lib.selected = lib.games[0].id
+        lib.automatic = true
+        let chosen = lib.graphics
+        lib.beginProfile()
+        lib.graphics.water = 1 // changed while the game runs: that run was still Silvex's choice
+        lib.endProfile(success:true)
+        lib.graphics = Graphics.refined(.find(6))
+        lib.restorePrevious()
+        precondition(lib.automatic && lib.graphics == chosen)
+        // After an update Automatic may mean other graphics. The ones that worked come back, not the new ones.
+        var other = chosen; other.scale = chosen.percent == 70 ? 65 : 70
+        lib.edit { $0.previous = other; $0.previousAutomatic = true }
+        lib.restorePrevious()
+        precondition(!lib.automatic && lib.graphics == other)
+        lib.beginProfile(); lib.endProfile(success:true)
+        lib.automatic = true
+        lib.beginProfile(); lib.endProfile(success:false)
+        lib.restorePrevious()
+        precondition(!lib.automatic && lib.graphics == other && lib.current?.pendingAutomatic == nil)
+        // Libraries of earlier versions have none of this and open as before.
+        let old = try JSONDecoder().decode(Game.self,from:Data(#"{"id":"7B0C2C1E-4F6A-4B0E-9E9B-1D2F3A4B5C6D","name":"A","path":"/a","preset":7,"saves":""}"#.utf8))
+        precondition(old.previousAutomatic == nil)
+        // A shared code can name a method this Mac does not have.
+        let own = FrameMethod.own
+        defer { FrameMethod.own = own }
+        var shared = Graphics(preset:7); shared.method = .fast
+        FrameMethod.own = false
+        precondition(shared.making == .metalfx && shared.environment["SILVEX_FG_METHOD"] == "metalfx" && shared.method == .fast)
+        FrameMethod.own = true
+        precondition(shared.making == .fast && shared.environment["SILVEX_FG_METHOD"] == "fast")
+        let room = base.appendingPathComponent("lease")
+        try withExtendedLifetime(PlayLease(directory:room)) { reject { _ = try PlayLease(directory:room) } }
+        _ = try PlayLease(directory:room)
+        print("PASS · the last good run comes back as it was chosen, one copy of Silvex at a time")
+    }
+
     @MainActor static func performanceTests(_ base:URL) throws {
         precondition(Preset.visible.map(\.id) == [6,7,8,10,9] && Preset.visible.map(\.position) == [1,2,3,4,5])
         let low = Graphics(preset:10)
@@ -598,6 +638,12 @@ import Foundation
         let air = Graphics(preset:7,presentHz:20,multiplier:2)
         let held = try capped(19.5,air), slow = try capped(12,air)
         precondition(held.limit == 20 && held.reached && held.next(linked:false) == nil && held.observation.hasPrefix("Held its limit of 20"))
+        var plain = Graphics(preset:7,generation:false,presentHz:20)
+        plain.steadyEdges = true
+        var alone = Benchmark()
+        for n in 0...60 { alone.record(Sample(real:19.5,total:19.5,duration:1,time:Double(n)),settled:true,constrained:false,gpu:70) }
+        let without = RunReport(alone,profile:plain)!
+        precondition(without.limit == 20 && without.reached && without.observation == "Held its limit of 20 rendered FPS.")
         precondition(!slow.reached && slow.next(linked:false)?.fg == true && slow.next(linked:false) != air)
         var step:Graphics? = air, steps = 0
         while let now = step { precondition(now.fg); step = try capped(12,now).next(linked:false); steps += 1; precondition(steps < 12) }

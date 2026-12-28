@@ -152,7 +152,8 @@ struct Graphics: Codable, Equatable {
         g.steadyForty = true
         return g
     }
-    var making: FrameMethod { method ?? .flow }
+    /// A method from a shared code or another Mac stays saved, but only a Mac that has it uses it.
+    var making: FrameMethod { FrameMethod.own ? method ?? .flow : .metalfx }
     /// An M5 without a fan holds about 12 rendered frames once it is warm. Four frames shown for each look smoother there
     /// than two, and a limit of 15 fills a 60 Hz screen exactly and leaves the sound its time.
     static var easy = Hardware.fanless && FrameMethod.own
@@ -236,7 +237,7 @@ struct Graphics: Codable, Equatable {
         if fg && frames == 4 && fillScreen == false { env["WINMAC_METALFX_FG_FILL"] = "0" }
         if holdsForty { env["WINMAC_FG_TARGET"] = "40" }
         if isQuick { env["WINMAC_FG_AHEAD"] = "1" }
-        if fg, let method { env["SILVEX_FG_METHOD"] = method.rawValue }
+        if fg, method != nil { env["SILVEX_FG_METHOD"] = making.rawValue }
         for (name,on) in [("STEADY_EDGES",edges),("SMOOTH_LIGHT",light),("SMOOTH_GLASS",glass)] where on {
             env["SILVEX_\(name)"] = "1"
         }
@@ -404,12 +405,20 @@ extension Library {
     }
     mutating func beginProfile() {
         let active = graphics
-        edit { $0.pendingProfile = active }
+        edit { $0.pendingProfile = active; $0.pendingAutomatic = $0.automatic }
+    }
+    /// Back to what the last good run used. Automatic comes back only while it still means the same graphics: after an
+    /// update it can mean others, and those may be the ones that did not work.
+    mutating func restorePrevious() {
+        guard let saved = current?.previous else { return }
+        if current?.previousAutomatic == true, suggestedGraphics == saved { automatic = true } else { graphics = saved }
+        edit { $0.pendingProfile = nil; $0.pendingAutomatic = nil }
     }
     mutating func endProfile(success:Bool) {
         edit {
-            if success { $0.previous = $0.pendingProfile }
+            if success { $0.previous = $0.pendingProfile; $0.previousAutomatic = $0.pendingAutomatic }
             $0.pendingProfile = nil
+            $0.pendingAutomatic = nil
         }
     }
 }

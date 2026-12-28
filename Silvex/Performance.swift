@@ -142,9 +142,9 @@ struct RunReport: Codable, Identifiable {
         pressure = run.pressureLevel
     }
     var generated:Bool { displayed > fps + 0.0001 }
-    /// With frame generation, the frames the game may render each second when that is less than the target.
-    /// Such a run is measured against its own limit: it could never reach 35.
-    var limit:Int? { profile.fg ? profile.resolvedRate().flatMap { Double($0) < Benchmark.target ? $0 : nil } : nil }
+    /// The frames the game may render each second when that is less than the target. Such a run is measured against its
+    /// own limit: it could never reach 35. Without frame generation, 30 leads to a test at 40 instead.
+    var limit:Int? { profile.fg || (1..<30).contains(profile.pacing) ? profile.resolvedRate().flatMap { Double($0) < Benchmark.target ? $0 : nil } : nil }
     var goal:Double { limit.map { Double($0)*0.9 } ?? Benchmark.target }
     var reached:Bool { fps >= goal }
     var cleanTarget:Bool { reached && !profile.fg && !generated }
@@ -152,7 +152,7 @@ struct RunReport: Codable, Identifiable {
         if hot { return "High thermal pressure. Let the Mac cool before comparing runs." }
         if memory { return "Memory pressure detected. Close unused apps before retesting." }
         if let limit, shaderTime == 0, gap <= 180 {
-            return reached ? "Held its limit of \(limit) rendered FPS. Frame generation adds the rest." : "Below its limit of \(limit) rendered FPS. Try a lower render scale and retest."
+            return reached ? "Held its limit of \(limit) rendered FPS." + (generated ? " Frame generation adds the rest." : "") : "Below its limit of \(limit) rendered FPS. Try a lower render scale and retest."
         }
         if limit == nil, profile.pacing == 30 { return "Try experimental 40 FPS pacing to test the 35 FPS target." }
         if limit == nil, generated || profile.fg { return "Repeat with frame generation off to verify the rendered target." }
@@ -212,6 +212,7 @@ extension Store {
     var needsPerformanceUpdate:Bool { managed && !supportsTiming }
     var profileLabel:String {
         let config = library.graphics
+        if config == .forty { return "Steady 40" }
         if config == profile(config.base) { return config.base.name }
         return config.custom ? "Custom" : config.base.name + " · saved"
     }
@@ -229,7 +230,7 @@ extension Store {
         return picks.first { library.graphics == ($0 == 40 ? .forty : profile(.find($0))) }
     }
     func pick(_ id:Int) {
-        guard !locked else { return }
+        guard !locked, game?.supportsTuning != false else { return }
         if id == 0 { library.automatic = true } else if id == 40 { library.graphics = .forty } else { chooseProfile(.find(id)) }
     }
     func chooseProfile(_ preset:Preset) {
@@ -254,7 +255,7 @@ extension Store {
         guard !locked, canTune, config != library.graphics else { return }
         let old = library.graphics
         var next = library
-        next.edit { $0.beforeOptimization = old }
+        next.edit { $0.beforeOptimization = old; $0.beforeOptimizationAutomatic = $0.automatic }
         next.graphics = config
         library = next
         status = "Graphics saved for next launch"
@@ -262,8 +263,8 @@ extension Store {
     func undoPerformance() {
         guard !locked, let old = game?.beforeOptimization else { return }
         var next = library
-        next.graphics = old
-        next.edit { $0.beforeOptimization = nil }
+        if game?.beforeOptimizationAutomatic == true { next.automatic = true } else { next.graphics = old }
+        next.edit { $0.beforeOptimization = nil; $0.beforeOptimizationAutomatic = nil }
         library = next
         status = "Previous graphics restored"
     }

@@ -8031,3 +8031,43 @@ L'image HDR du jeu. Un MacBook Air ne l'affiche que si la luminosité de l'écra
 ゲーム本来の HDR 映像。MacBook Air では画面の明るさが最大未満のときだけ表示されます
 게임 자체의 HDR 화면. MacBook Air에서는 화면 밝기가 최대보다 낮을 때만 표시됩니다
 La imagen HDR del propio juego. Un MacBook Air la muestra solo con el brillo de la pantalla por debajo del máximo
+
+Aims at 40 frames a second on screen
+目标是屏幕每秒 40 帧
+Стремится к 40 кадрам в секунду на экране
+يستهدف 40 إطارًا في الثانية على الشاشة
+Vise 40 images par seconde à l’écran
+स्क्रीन पर 40 फ़्रेम प्रति सेकंड का लक्ष्य
+画面で毎秒 40 フレームを目指します
+화면에서 초당 40프레임을 목표로 합니다
+Apunta a 40 fotogramas por segundo en pantalla
+
+This run used other graphics. Test again to compare.
+此结果使用的是其他画面设置。请重新测试后再比较。
+Этот тест сделан с другой графикой. Повторите его для сравнения.
+هذا الاختبار استخدم إعدادات رسوم أخرى. أعد الاختبار للمقارنة.
+Ce test utilisait d’autres graphismes. Recommencez pour comparer.
+यह टेस्ट दूसरी ग्राफ़िक्स सेटिंग का है। तुलना के लिए फिर टेस्ट करें।
+これは別のグラフィック設定の結果です。比べるにはもう一度テストしてください。
+다른 그래픽 설정의 결과입니다. 비교하려면 다시 테스트하세요.
+Esta prueba usó otros gráficos. Repítela para comparar.
+
+Held its limit of {1} rendered FPS.
+保持了 {1} FPS 的渲染上限。
+Держит свой предел в {1} FPS.
+حافظ على حدّه البالغ {1} FPS.
+Tient sa limite de {1} FPS rendus.
+{1} FPS की अपनी सीमा बनाए रखी।
+描画 {1} FPS の制限を保ちました。
+렌더링 {1} FPS 제한을 유지했습니다.
+Mantuvo su límite de {1} FPS renderizados.
+
+Another copy of Silvex is running a game or setup. Close it first.
+另一个 Silvex 正在运行游戏或安装。请先关闭它。
+Другая копия Silvex запустила игру или установку. Сначала закройте её.
+نسخة أخرى من Silvex تشغّل لعبة أو إعدادًا. أغلقها أولًا.
+Une autre copie de Silvex fait tourner un jeu ou une installation. Fermez-la d’abord.
+Silvex की दूसरी कॉपी गेम या सेटअप चला रही है। पहले उसे बंद करें।
+別の Silvex がゲームかセットアップを実行中です。先にそちらを閉じてください。
+다른 Silvex가 게임이나 설치를 실행 중입니다. 먼저 닫아 주세요.
+Otra copia de Silvex está ejecutando un juego o una instalación. Ciérrala primero.

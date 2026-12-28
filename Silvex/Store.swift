@@ -250,9 +250,8 @@ enum Session {
         } catch { problem = error.localizedDescription }
     }
     func restoreProfile() {
-        guard !locked, let saved = game?.previous else { return }
-        library.graphics = saved
-        library.edit { $0.pendingProfile = nil }
+        guard !locked, game?.previous != nil else { return }
+        library.restorePrevious()
         recovery = false
         status = "Restored last successful profile"
     }
@@ -1249,6 +1248,7 @@ enum Session {
                 guard confirm("Play \(game.name)?",warning,button:"Play") else { return }
                 confirmed.insert(game.id)
             }
+            let lease = check ? nil : try PlayLease()
             let backupGame = check ? nil : game.flatMap { $0.automaticBackup == true ? $0 : nil }
             let saves = saveFolder
             if !check {
@@ -1273,7 +1273,7 @@ enum Session {
             sample = nil
             status = ""
             DispatchQueue.global(qos:.userInitiated).async {
-                let result = Result {
+                let result = withExtendedLifetime(lease) { Result {
                     if let backupGame {
                         // A copy that cannot be made is worth a message, but never keeps the player out of the game.
                         let failure: Error?
@@ -1300,7 +1300,7 @@ enum Session {
                     }) { value in
                         DispatchQueue.main.async { self.handleSample(value) }
                     }
-                }
+                } }
                 DispatchQueue.main.async {
                     let started = self.tracking
                     if !check { self.mods.endGame(); self.keepAfterGame(began) }

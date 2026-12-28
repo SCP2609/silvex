@@ -34,7 +34,10 @@ struct PerformanceView: View {
         }
         if store.missing { return "Shader data is unavailable. Check the engine in Setup." }
         if live { return store.sample == nil ? "Waiting for the first frames." : "Start the test, then go back to the game and play a route you can repeat." }
-        if let last = latest { return last.engine == store.engineBuild ? last.observation : "This run is from an older engine. Test again to compare." }
+        if let last = latest {
+            if last.engine != store.engineBuild { return "This run is from an older engine. Test again to compare." }
+            return last.profile == current ? last.observation : "This run used other graphics. Test again to compare."
+        }
         return "Play first, then start a test here and go back to the game."
     }
     private func outcome(_ run:RunReport) -> String {

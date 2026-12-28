@@ -67,4 +67,4 @@ This builds the app without the ready-made engine. The DMG on the release page i
 
 ## License
 
-Made by [Sidharth S](https://github.com/zidhuship). [GPL-3.0-or-later](LICENSE), without warranty. Built with open source code credited in [NOTICE](NOTICE). Not affiliated with any game developer, publisher or platform holder.
+Made by [Sidharth S](https://github.com/zidhuship). [GPL-3.0-or-later](LICENSE), without warranty. With code by [Texasforever48](https://github.com/Texasforever48). Built with open source code credited in [NOTICE](NOTICE). Not affiliated with any game developer, publisher or platform holder.
