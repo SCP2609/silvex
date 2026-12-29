@@ -236,7 +236,19 @@ preset_next() {
     *) fail 'Invalid water setting.' ;;
   esac
   water=${SILVEX_WATER:-$water}
-  local most=$(most_scale "$output" $water); if (( scale > most )); then scale=$most; fi
+  case "${SILVEX_ADV_WINMAC_WATER_WAVES:-}" in
+    '') ;;
+    [123]) export WINMAC_WATER_WAVES=$SILVEX_ADV_WINMAC_WATER_WAVES ;;
+    *) fail 'Invalid advanced wave setting.' ;;
+  esac
+  case "${SILVEX_ADV_WINMAC_WATER_TESSELLATION:-}" in
+    '') ;;
+    [12]) export WINMAC_WATER_TESSELLATION=$SILVEX_ADV_WINMAC_WATER_TESSELLATION ;;
+    *) fail 'Invalid advanced water geometry.' ;;
+  esac
+  local water_limit=$water
+  if [[ "${WINMAC_WATER_WAVES:-0}" == 3 || "${WINMAC_WATER_TESSELLATION:-0}" == 2 ]]; then water_limit=2; fi
+  local most=$(most_scale "$output" $water_limit); if (( scale > most )); then scale=$most; fi
   # The game reads the water the GPU made: heights, currents and calm areas. Without the last five kinds,
   # rivers and pools push swimmers, cars and boats to one side. The first 1.3 engine cannot copy them.
   [[ -f "$engine/.silvex-prebuilt" && "$(<"$engine/.silvex-prebuilt")" == 1.3-1 ]] ||
@@ -296,7 +308,7 @@ preset_next() {
          if (( fg == 4 )); then rate=15; else rate=20; fi
        fi
        if [[ "$choice" == 10 ]]; then rate=30; fi ;;
-    15|20|24|30|40|60) ;;
+    15|20|24|30|40|60|90|120) ;;
     *) fail 'Invalid frame rate.' ;;
   esac
   if [[ -n "${SILVEX_SHARP:-}" ]]; then
@@ -341,6 +353,8 @@ preset_next() {
   export WINMAC_GPU=metal RAYS="${SILVEX_RAYS:-0}" WINMAC_KEYMAP=pc WINMAC_KEYS="${SILVEX_TEST_KEYS:-}"
   export WINMAC_OUTPUT="$output" WINMAC_FIDELITYFX_METALFX=temporal
   export WINMAC_METALFX_FG=$(( fg > 1 )) WINMAC_FG_MULTIPLIER=$(( fg > 1 ? fg : 2 ))
+  # A slow frame does not turn into a long stall: real-frame pacing eases off and the made frame is left out.
+  if (( fg > 1 )); then export WINMAC_METALFX_FG_HITCH_SKIP="${WINMAC_METALFX_FG_HITCH_SKIP:-1}"; fi
   unset WINMAC_FRAME_RATE_START
   if (( rate )); then export WINMAC_FRAME_RATE="$rate"; fi
   # The intro and menus come before any generated frames, so a limit of 20 made them stutter. They cost
@@ -400,9 +414,28 @@ preset_next() {
   export WINMAC_AUDIO_CUSHION_MS="$cushion"
   # The sound is mixed by its own real-time thread, not by whichever job thread is free: on a warm Mac those are slow.
   export WINMAC_MIXER_DIRECT="${WINMAC_MIXER_DIRECT:-1}"
+  # Less work for the processor, which is the limit on base chips such as the M4. The engine compares the game's
+  # code first and leaves a build it does not know as it is. 0 turns any one of them off.
+  export WINMAC_MIXER_FILTER="${WINMAC_MIXER_FILTER:-1}" WINMAC_PATH_TABLE="${WINMAC_PATH_TABLE:-1}"
+  export WINMAC_METAL_SYNC_SCRATCH="${WINMAC_METAL_SYNC_SCRATCH:-1}" WINMAC_PACKET_REUSE="${WINMAC_PACKET_REUSE:-1}"
+  export WINMAC_METAL_SINGLE_CLAMP="${WINMAC_METAL_SINGLE_CLAMP:-1}" WINMAC_METAL_TEX_HEAP_CACHE="${WINMAC_METAL_TEX_HEAP_CACHE:-1}"
+  export WINMAC_DSTORAGE_ZLIB="${WINMAC_DSTORAGE_ZLIB:-1}" WINMAC_DSTORAGE_BATCH="${WINMAC_DSTORAGE_BATCH:-1}" WINMAC_MIP_BANDS="${WINMAC_MIP_BANDS:-1}"
+  # Fewer long frames and less memory pressure on 16 GB Macs. Measured on Apple family 9 (M4): frames over 100 ms
+  # fell from 3.5 to 0.0 in a session and reaping moved off the submit thread.
+  export WINMAC_DEPTH_TWIN_POOL="${WINMAC_DEPTH_TWIN_POOL:-1}" WINMAC_METAL_EVICT_IDLE_WRAPS="${WINMAC_METAL_EVICT_IDLE_WRAPS:-1}" WINMAC_METAL_ASYNC_REAP="${WINMAC_METAL_ASYNC_REAP:-1}"
+  # Many of these are on in the engine's own launcher on every Mac since 20 Dec 2026; the launcher sets them itself so
+  # an older engine or a different switch set cannot drop them.
   # Less work for each frame: the lamps that get a new shadow follow the graphics time (3 at least, 12 as the game has
   # it, and all of them while a frame takes under 28 ms), and two chores of the engine take less of the processor.
   export WINMAC_LAMP_SHADOWS="${WINMAC_LAMP_SHADOWS:-3/33.3}" WINMAC_METAL_FAST_SLOTS="${WINMAC_METAL_FAST_SLOTS:-1}" WINMAC_METAL_SWEEP_SPREAD="${WINMAC_METAL_SWEEP_SPREAD:-1}"
+  # Engine switches its own launcher leaves off. Clamped indirect dispatches stay in one compute encoder (1,000 small
+  # ones: 2.1 instead of 27 ms of GPU time on a 10-core M5), the wind's pressure is smoothed 4 times a frame instead
+  # of 10, 27 wave64 programs run their two halves apart, and a long submission goes to the graphics chip in parts so
+  # it starts sooner. Turn any one off with 0; the wind and the halves change the picture a little.
+  export WINMAC_MTL4_CLAMP_BARRIER="${WINMAC_MTL4_CLAMP_BARRIER:-1}"
+  export WINMAC_WIND_STEPS="${WINMAC_WIND_STEPS:-4}"
+  export WINMAC_HALVES_LOCAL_FOR="${WINMAC_HALVES_LOCAL_FOR:-known}"
+  export WINMAC_MTL4_EARLY_COMMIT="${WINMAC_MTL4_EARLY_COMMIT:-2}"
   # 3x and 4x show their frames from a thread of their own. A window has three pictures to draw into, so the engine
   # stood still in every frame until the screen had shown an earlier one, and the graphics chip idled with it.
   export WINMAC_METALFX_FG_LINE="${WINMAC_METALFX_FG_LINE:-1}"
@@ -417,13 +450,33 @@ preset_next() {
   if [[ "${WINMAC_FG_TARGET:-}" == 40 ]]; then
     export WINMAC_HOT_CODE="${WINMAC_HOT_CODE:-1}" WINMAC_METAL_THREAD_PRIORITY="${WINMAC_METAL_THREAD_PRIORITY:-1}"
   fi
-  # A MacBook Air has four fast cores. The game's 13 job threads took all of them, and the few threads that every frame
-  # passes through waited. They now go first. In the engine's own test on a MacBook Air M5: 73 ms a frame, not 81.
+  # A base chip (M1 to M5, Air or desktop such as Mac mini) has four fast cores. The game's 13 job threads took all of
+  # them, and the few threads that every frame passes through waited. They now go first. In the engine's own test on a
+  # MacBook Air M5: 73 ms a frame, not 81. hw.perflevel0.physicalcpu counts the fast cores on every Apple Silicon Mac.
   if [[ -z "${WINMAC_THREAD_ORDER:-}" ]]; then
-    case "$(/usr/sbin/sysctl -n hw.model 2>/dev/null) $(/usr/sbin/system_profiler SPHardwareDataType 2>/dev/null)" in
-      *MacBookAir*|*'Model Name: MacBook Air'*) export WINMAC_THREAD_ORDER=1 ;;
+    case "$(/usr/sbin/sysctl -n hw.perflevel0.physicalcpu 2>/dev/null || print 0) $(/usr/sbin/sysctl -n hw.model 2>/dev/null)" in
+      '4 '*|*MacBookAir*)
+        export WINMAC_THREAD_ORDER=1
+        # Here the processor often holds the frame back (gpu_ms is far under frame_ms in the log): the waiting loops
+        # pause and the threads a frame waits for stay on the fast cores. Both cost nothing where the GPU leads.
+        export WINMAC_HOT_CODE="${WINMAC_HOT_CODE:-1}" WINMAC_METAL_THREAD_PRIORITY="${WINMAC_METAL_THREAD_PRIORITY:-1}" ;;
     esac
   fi
+  # Native ARM64 Wine 12 (engine's tools/macos/setup-arm64.sh): Wine, WinMac and the Metal bridge are ARM64 code and
+  # do not go through Rosetta 2; only the game's own x86-64 code is translated (FEX now, Apple CrossArchitecture when
+  # GPTK 4.0 beta 4 is staged). Off unless asked for. Its prefix is separate from the Rosetta one; nothing is shared
+  # but the shader cache.
+  case "${SILVEX_WINE_ARM64:-0}" in
+    0) ;;
+    1) [[ -x "$engine/target/wine-arm64/bin/wine" && -f "$engine/target/arm64ec-pc-windows-msvc/release/winmac.exe" &&
+          -f "$engine/target/metal-arm64/aarch64-unix/winmac_metal.so" ]] ||
+         fail 'Native ARM64 Wine is not installed in this engine. Run tools/macos/setup-arm64.sh in its folder.'
+       [[ -d "$engine/target/wineprefix-arm64-play" || -d "$engine/target/wineprefix-arm64-play-crossarch" ]] ||
+         fail 'Native ARM64 Wine has no prefix yet. Run tools/macos/setup-arm64.sh in the engine folder.'
+       export WINMAC_WINE_ARM64=1
+       export WINMAC_MSC_LIB="${WINMAC_MSC_LIB:-$engine/target/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib}" ;;
+    *) fail 'Invalid Wine runtime.' ;;
+  esac
   # Made frames after the newest real one, which then waits for nothing, in place of between two.
   case "${WINMAC_FG_AHEAD:-0}" in 0|1) ;; *) fail 'Invalid response setting.' ;; esac
   # Text and the map stay whole in the frames 3x and 4x make.
@@ -433,6 +486,21 @@ preset_next() {
   if [[ -f "$here/Silvex.icns" ]]; then export WINMAC_APP_ICON="$here/Silvex.icns"; fi
   export WINMAC_SUPPORT_DIR="${WINMAC_SUPPORT_DIR:-$HOME/Library/Application Support/Silvex}"
   export WINMAC_SKIP_LAUNCHER_BUILD=1
+  # Individual quality settings take precedence over the Plants, Lighting and Water presets.
+  local key override
+  for key in TREE_QUALITY IMPOSTER_QUALITY GRASS_SHADOWS SEE_THROUGH_SHADOWS LONG_SHADOWS \
+             LIGHTING_QUALITY TIMECYCLE_QUALITY POM_QUALITY; do
+    override=SILVEX_ADV_WINMAC_$key
+    value=${(P)override:-}
+    [[ -n "$value" ]] || continue
+    case "$key:$value" in
+      LONG_SHADOWS:[01]) ;;
+      LONG_SHADOWS:*) fail 'Invalid advanced graphics setting.' ;;
+      *:[123]) ;;
+      *) fail 'Invalid advanced graphics setting.' ;;
+    esac
+    export "WINMAC_$key=$value"
+  done
   if (( series_x )); then
     print -r -- "$choice  console=series-x  set=$WINMAC_SET  output=$output  ui4k=$WINMAC_VIRTUAL_4K_UI  upscaler=$SILVEX_UPSCALER/$WINMAC_UPSCALER_MODE${WINMAC_RENDER_SCALE:+  scale=$scale%}  memcache=${WINMAC_DSTORAGE_MEMCACHE_MB}MB  FG=${fg}x $method  rate=${rate}  draw=$draw  traffic=$traffic  crowd=$crowd  water=$water  rays=$RAYS"
   else

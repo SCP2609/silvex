@@ -74,9 +74,12 @@ struct Options: Codable {
     var input: InputSettings?
     // The question about other open apps before a game starts. Asked unless turned off.
     var appWarning: Bool?
-    // What Silvex may change while the game runs. Not chosen: balanced on a Mac without a fan, else off.
+    // What Silvex may change while the game runs. Not chosen: balanced on a Mac without a fan, and on a 16 GB Mac,
+    // where the game fills memory and macOS then compresses or swaps it; else off.
     var steadiness: Steadiness?
-    var steady: Steadiness { steadiness ?? (Hardware.fanless ? .balanced : .off) }
+    var graphicsMode: GraphicsMode?
+    var graphicsOverrides: [String:String]?
+    var steady: Steadiness { steadiness ?? (Hardware.fanless || Hardware.memory <= 16 ? .balanced : .off) }
     var environment: [String: String] {
         var env = ["WINMAC_MOUSE_SENS":String(min(3.0, max(0.25, sensitivity))),
          "WINMAC_MOUSE_PAD":mouse ? "1":"0", "WINMAC_STEER_RAMP":smoothing ? "1":"0",
@@ -295,6 +298,9 @@ struct Job {
         env["SILVEX_FULLSCREEN"] = library.options.fullscreen == true ? "1" : "0"
         if check { return Job(script:script, arguments:["--check-runtime"], environment:env) }
         guard let game else { throw Problem("Add a game first.") }
+        if game.supportsTuning && fm.fileExists(atPath:root.appendingPathComponent(".silvex-next").path) {
+            env.merge(GraphicsControl.environment(mode:library.options.graphicsMode, values:library.options.graphicsOverrides)) { _,new in new }
+        }
         env["SILVEX_SAVED_ID"] = "1"
         env["SILVEX_SHADER_STATUS"] = "1"
         env["SILVEX_MODS"] = mods?.path

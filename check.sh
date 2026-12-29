@@ -10,6 +10,10 @@ tmp=$(mktemp -d "${TMPDIR:-/tmp}/wasd-check.XXXXXXXX")
 tmp=$(cd "$tmp" && pwd -P)
 trap 'rm -rf -- "$tmp"' EXIT
 export WINMAC_ROOT="$tmp/WinMac-16GB"
+# The launcher turns these on by itself on a Mac with four fast cores. Fix them here so the expected lines hold on any Mac.
+export WINMAC_THREAD_ORDER=0 WINMAC_HOT_CODE=0 WINMAC_METAL_THREAD_PRIORITY=0
+# The launcher gives these engine switches a default of its own. Clear any from the caller's shell.
+unset WINMAC_MTL4_CLAMP_BARRIER WINMAC_WIND_STEPS WINMAC_HALVES_LOCAL_FOR WINMAC_MTL4_EARLY_COMMIT
 git clone --quiet --no-hardlinks --no-checkout -- "$source_dir" "$WINMAC_ROOT"
 git -C "$WINMAC_ROOT" checkout --quiet --detach "$pin"
 if "$launcher" --check >/dev/null 2>&1; then
@@ -178,6 +182,7 @@ if [[ "${WINMAC_PREWARM:-}" == recent ]]; then echo ready > "$TEST_REPORT.recent
 echo "$WINMAC_OUTPUT ${WINMAC_UPSCALER_MODE:-${WINMAC_RENDER_SCALE}} $WINMAC_METALFX_FG $WINMAC_FG_MULTIPLIER $WINMAC_DRAW_SCALE ${WINMAC_FRAME_RATE:-none}${WINMAC_FRAME_RATE_START:+ start $WINMAC_FRAME_RATE_START}" > "$TEST_REPORT"
 [[ "$WINMAC_METALFX_TEMPORAL_CLAMP" == 1 ]]
 [[ "$WINMAC_MOTION_BLUR$WINMAC_AIM_VIGNETTE" == "${EXPECT_BLUR:-00}" ]]
+[[ "$WINMAC_MTL4_CLAMP_BARRIER,$WINMAC_WIND_STEPS,$WINMAC_HALVES_LOCAL_FOR,$WINMAC_MTL4_EARLY_COMMIT" == "${EXPECT_ENGINE_EXTRA:-1,4,known,2}" ]] || { echo "Engine extras failed" >&2; exit 1; }
 echo "${WINMAC_METAL_DRAWABLE:-panel}" > "$TEST_REPORT.screen"
 echo "${WINMAC_METAL_PRESENT_FILTER:-none} ${WINMAC_FSR4:-0}" > "$TEST_REPORT.scaling"
 echo "$SILVEX_UPSCALER $SILVEX_CAS ${WINMAC_RENDER_SCALE:-}" > "$TEST_REPORT.upscaler"
@@ -185,6 +190,7 @@ printf '%s\n' "${WINMAC_MODS_DIR:-none} ${WINMAC_MODS:-none} ${SDL_GAMECONTROLLE
 echo "${WINMAC_WATER_WAVES:-0} ${WINMAC_WATER_TESSELLATION:-0} $WINMAC_DRAW_SCALE $WINMAC_TRAFFIC_DENSITY $WINMAC_CROWD_DENSITY" > "$TEST_REPORT.world"
 echo "${WINMAC_TEXTURE_BACK:-none}" > "$TEST_REPORT.water"
 echo "$WINMAC_METALFX_FG_SETTLE$WINMAC_METALFX_FG_PROJECT${WINMAC_METALFX_FG_FLOW_DIV:--} ${WINMAC_METALFX_CALM:-0}${WINMAC_METALFX_CALM_EDGES:-0}${WINMAC_METALFX_RIM:-0} ${WINMAC_AMBIENT_NOISE_MOVES:-0}${WINMAC_METAL_AMBIENT_SMOOTH:-0}${WINMAC_METALFX_SOFT_LIGHT:-0} ${WINMAC_GLASS_SMOOTH:-1} $WINMAC_DEPTH_OF_FIELD$WINMAC_VIGNETTE$WINMAC_DARK_EDGES$WINMAC_HEAT_HAZE ${WINMAC_TREE_QUALITY:-0}${WINMAC_LIGHTING_QUALITY:-0} $WINMAC_MTL4_PRESENT_WHEN_DONE" > "$TEST_REPORT.look"
+printf '%s|%s\n' "${WINMAC_WINE_ARM64:-0}" "${WINMAC_MSC_LIB:-none}" > "$TEST_REPORT.wine"
 STUB
 chmod +x "$new"/tools/macos/*.sh "$new/target/wine-cx/bin/wine" "$new/target/release/winmac"
 next() { WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" "$@"; }
@@ -223,6 +229,8 @@ every 0 >/dev/null; every 0 > "$tmp/every.txt"
 EXPECT_RAYS=1 SILVEX_RAYS=1 every 0 >/dev/null; EXPECT_RAYS=1 SILVEX_RAYS=1 every 0 >/dev/null; every 0 >/dev/null
 [[ $(grep -c x "$TEST_REPORT.every") == 3 && -e "$tmp/Metal Cache/.every-shader-1.3-8-rays" ]]
 EXPECT_BLUR=11 SILVEX_MOTION_BLUR=1 SILVEX_AIM_SHADE=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
+# The engine switches the launcher adds are the player's to change.
+EXPECT_ENGINE_EXTRA=0,0,0,0 WINMAC_MTL4_CLAMP_BARRIER=0 WINMAC_WIND_STEPS=0 WINMAC_HALVES_LOCAL_FOR=0 WINMAC_MTL4_EARLY_COMMIT=0 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
 /bin/rm -f "$new/.silvex-prebuilt"
 for bad in SILVEX_SCREEN_SCALE=2 SILVEX_PRESENT_HZ=35 SILVEX_FG=2 SILVEX_SCALE=101 SILVEX_OUTPUT=4k; do
   if env "$bad" WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo "$bad accepted" >&2; exit 1; fi
@@ -243,6 +251,15 @@ SILVEX_FSR4=1 next 7 "$tmp/Local Folder/Test.exe" > "$tmp/fsr.txt"; grep -q 'FSR
 mkdir -p "$new/target/metal-fsr4/x86_64-unix"; echo x | tee "$new/target/metal-fsr4/fsr4-root" > "$new/target/metal-fsr4/x86_64-unix/winmac_metal.so"
 SILVEX_FSR4=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null; [[ $(cat "$TEST_REPORT.scaling") == "edge 1" ]]
 rm -r "$new/target/metal-fsr4"
+# Native ARM64 Wine: off unless asked for, only where it is installed, and pointed at the converter that can load there.
+[[ $(cat "$TEST_REPORT.wine") == '0|none' ]]
+if SILVEX_WINE_ARM64=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo 'ARM64 Wine accepted without it' >&2; exit 1; fi
+mkdir -p "$new/target/wine-arm64/bin" "$new/target/arm64ec-pc-windows-msvc/release" "$new/target/metal-arm64/aarch64-unix" "$new/target/wineprefix-arm64-play"
+touch "$new/target/arm64ec-pc-windows-msvc/release/winmac.exe" "$new/target/metal-arm64/aarch64-unix/winmac_metal.so"
+printf '#!/bin/sh\n' > "$new/target/wine-arm64/bin/wine"; chmod +x "$new/target/wine-arm64/bin/wine"
+SILVEX_WINE_ARM64=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
+[[ $(cat "$TEST_REPORT.wine") == "1|$new/target/wine-cx/lib/external/D3DMetal.framework/Versions/A/Resources/libmetalirconverter.dylib" ]]
+if SILVEX_WINE_ARM64=2 next 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo 'Bad Wine runtime accepted' >&2; exit 1; fi
 # Water and world: the preset's own, then the player's.
 while read -r id set expected; do
   env ${set//,/ } WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" "$id" "$tmp/Local Folder/Test.exe" >/dev/null
@@ -255,6 +272,13 @@ done <<'WORLD'
 7 SILVEX_WATER=2,SILVEX_DRAW=120,SILVEX_TRAFFIC=0,SILVEX_CROWD=5 3 2 1.20 0.00 0.05
 7 SILVEX_LIGHT_WORLD=1,SILVEX_CROWD=100 0 0 0.40 0.20 1.00
 WORLD
+SILVEX_WATER=2 SILVEX_ADV_WINMAC_WATER_WAVES=1 SILVEX_ADV_WINMAC_WATER_TESSELLATION=1 next 7 "$tmp/Local Folder/Test.exe" >/dev/null
+[[ $(cat "$TEST_REPORT.world") == '1 1 0.50 0.35 0.35' ]]
+SILVEX_SCALE=66 SILVEX_ADV_WINMAC_WATER_WAVES=3 next 7 "$tmp/Local Folder/Test.exe" > "$tmp/advanced-water.txt"
+grep -q 'output=1920x1080  scale=62%' "$tmp/advanced-water.txt"
+if SILVEX_ADV_WINMAC_WATER_TESSELLATION=3 next 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then
+  echo 'Invalid advanced water geometry accepted' >&2; exit 1
+fi
 for bad in SILVEX_WATER=3 SILVEX_DRAW=10 SILVEX_DRAW=151 SILVEX_TRAFFIC=x SILVEX_CROWD=-1 SILVEX_CROWD=050; do
   if env "$bad" WINMAC_SUPPORT_DIR="$tmp/support" WINMAC_ROOT="$new" SILVEX_SAVED_ID=1 "$launcher" 7 "$tmp/Local Folder/Test.exe" >/dev/null 2>&1; then echo "$bad accepted" >&2; exit 1; fi
 done

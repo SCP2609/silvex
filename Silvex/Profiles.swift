@@ -195,6 +195,24 @@ struct Graphics: Codable, Equatable {
         g.steadyForty = true
         return g
     }
+    /// A Mac with a fan and a chip before the M5 (M3, M4 and earlier, with the ray-tracing hardware). Silvex's own
+    /// frame making and 3x and 4x need the GPU of an M5 or newer, and on a 4K screen MetalFX interpolation cost more
+    /// than it gave: on a Mac mini M4 with 16 GB, 936p and 832 × 464, 2x showed 46 frames a second at 97 % GPU in
+    /// place of 56 rendered at 33 % GPU with it off. So these sets aim at 60 rendered frames with frame generation off.
+    static var m4Ready: Bool { !FrameMethod.own && !Hardware.fanless }
+    /// One set for such a Mac: the lightest render for 60 rendered frames, or a finer 1080p picture. Both turn off the
+    /// effects that soften the picture (background blur, heat haze) and keep the standard 50/35/35 world.
+    static func m4(fine: Bool) -> Self {
+        var g = Graphics(preset:7)
+        g.output = .full
+        g.scale = fine ? 58 : 50
+        g.sharpness = fine ? 35 : 30
+        g.generation = false
+        g.presentHz = 60
+        g.screenBlur = false; g.heatHaze = false
+        if !fine { g.darkCorners = false }
+        return g
+    }
     /// A method from a shared code or another Mac stays saved, but only a Mac that has it uses it.
     var making: FrameMethod { FrameMethod.own ? method ?? .flow : .metalfx }
     /// An M5 without a fan holds about 12 rendered frames once it is warm. Four frames shown for each look smoother there
@@ -342,6 +360,98 @@ struct Graphics: Codable, Equatable {
 
 extension Graphics {
     init(preset: Int) { self.init(preset:preset, output:Preset.find(preset).full ? .full : .hd) }
+}
+
+enum GraphicsMode: String, Codable, CaseIterable {
+    case standard, advanced, developer
+    var name: String { rawValue.capitalized }
+}
+
+struct GraphicsControl: Identifiable {
+    enum Group: String, CaseIterable {
+        case quality = "Geometry and lighting", display = "Display and HDR", fixes = "Picture corrections"
+        case motion = "Generated frames", metal = "Metal execution", diagnostics = "Graphics diagnostics"
+        var developer: Bool { self == .metal || self == .diagnostics }
+    }
+
+    let group: Group
+    let id: String
+    let title: String
+    let detail: String
+    let choices: [(String,String)]
+    let afterPreset: Bool
+
+    init(_ group: Group, _ id: String, _ title: String, _ detail: String,
+         _ choices: [(String,String)] = [("0","Off"),("1","On")], afterPreset: Bool = false) {
+        self.group = group; self.id = "WINMAC_" + id; self.title = title; self.detail = detail
+        self.choices = choices; self.afterPreset = afterPreset
+    }
+
+    private static func levels(_ values: ClosedRange<Int>) -> [(String,String)] {
+        values.map { (String($0), "Level \($0)") }
+    }
+
+    static let all: [Self] = [
+        .init(.quality,"METAL_TEX_MIP_DROP","Texture mip levels to skip","Zero keeps the largest textures. Higher values save memory and soften surfaces.",[("0","None"),("1","1 level"),("2","2 levels"),("3","3 levels")]),
+        .init(.quality,"TREE_QUALITY","Tree detail","Minimum level for tree geometry",levels(1...3),afterPreset:true),
+        .init(.quality,"TREE_TESSELLATION","Tree tessellation","Rounder trunks and branches"),
+        .init(.quality,"IMPOSTER_QUALITY","Distant tree detail","Minimum level for the flat stand-ins used by distant trees",levels(1...3),afterPreset:true),
+        .init(.quality,"GRASS_SHADOWS","Grass shadows","Minimum shadow detail for grass",levels(1...3),afterPreset:true),
+        .init(.quality,"SEE_THROUGH_SHADOWS","Foliage and fence shadows","Minimum shadow detail for surfaces with holes",levels(1...3),afterPreset:true),
+        .init(.quality,"LONG_SHADOWS","Long-distance shadows","Allow shadows cast from farther away",afterPreset:true),
+        .init(.quality,"LAMP_SHADOWS","Lamp shadow updates","Minimum lamps updated per frame with a 33.3 ms target. Game limit turns off adaptation.",[("0","Game limit"),("3/33.3","At least 3"),("6/33.3","At least 6"),("9/33.3","At least 9"),("12/33.3","At least 12")]),
+        .init(.quality,"LIGHTING_QUALITY","Lighting quality","Minimum lighting detail",levels(1...3),afterPreset:true),
+        .init(.quality,"TIMECYCLE_QUALITY","Time-of-day effects","Minimum detail for lighting effects that follow the clock",levels(1...3),afterPreset:true),
+        .init(.quality,"POM_QUALITY","Parallax detail","Minimum depth detail for brick, pavement and other surfaces",levels(1...3),afterPreset:true),
+        .init(.quality,"WATER_WAVES","Water simulation","Minimum wave detail. Level 3 applies the Ultra water render-scale limit.",levels(1...3),afterPreset:true),
+        .init(.quality,"WATER_TESSELLATION","Water geometry","Minimum water mesh detail. Level 2 applies the Ultra water render-scale limit.",levels(1...2),afterPreset:true),
+        .init(.display,"GAMMA","Game gamma","SDR brightness curve. The game's standard setting is 2.4.",[("11","2.2"),("15","2.4"),("19","2.6"),("23","2.8")]),
+        .init(.display,"METAL_DISPLAY_SYNC","Display sync","Wait for screen refresh where the display path supports it"),
+        .init(.display,"HDR_CAP","HDR highlight cap","Limit values outside the display range with HDR on"),
+        .init(.display,"HDR_TONE_MAP","HDR tone mapping","Apply the engine's HDR tone curve with HDR on"),
+        .init(.display,"HDR_HUD","HDR interface brightness","Separate interface brightness from scene brightness with HDR on",[("0","Off"),("1","Automatic"),("100","100 nits"),("160","160 nits"),("200","200 nits"),("300","300 nits"),("400","400 nits")]),
+        .init(.display,"METALFX_AUTO_EXPOSURE","MetalFX auto exposure","Let temporal MetalFX estimate exposure"),
+        .init(.display,"METALFX_TEMPORAL_CLAMP","Temporal input clamp","Clamp negative and non-finite colors before temporal upscaling"),
+        .init(.fixes,"CONSERVATIVE_HIZ","Stable occlusion","Reduce false occlusion around gaps in distant geometry"),
+        .init(.fixes,"WIRE_OVERLAY","Overhead wire detail","Keep thin overhead wires clearer"),
+        .init(.fixes,"WATER_FIX","Water speckle fix","Correct rendering artifacts on the water surface"),
+        .init(.fixes,"FOG_FIX","Fog patch fix","Correct broken fog patches"),
+        .init(.fixes,"RAIN_RANGE_FIX","Rain fog stability","Reduce abrupt distance changes in rain fog"),
+        .init(.fixes,"DEPTH_TWIN_GROUPS","Indoor shadow stability","Keep related lamp-shadow depth surfaces together"),
+        .init(.fixes,"METAL_MESH_N00","Missing ground fix","Restore meshes whose indirect arguments contain zero Y and Z"),
+        .init(.fixes,"METAL_INIT_PROBE_RAYS","Reflection speckle fix","Initialize reflection probe ray buffers"),
+        .init(.motion,"METALFX_FG_SPACING","Even frame spacing","Space generated frames more evenly"),
+        .init(.motion,"METALFX_FG_PRESERVE","Vehicle edge motion","Keep original movement at vehicle edges"),
+        .init(.motion,"METALFX_FG_GUARD","Generated frame seams","Reduce seams in generated frames",[("0","Off"),("1","On"),("old","Legacy")]),
+        .init(.motion,"METALFX_FG_EDGE","Generated frame edges","Repair edges in the generated picture"),
+        .init(.motion,"METALFX_FG_HITCH_SKIP","Skip generation during hitches","Avoid generating a frame from an unusually late render"),
+        .init(.metal,"MTL4_EARLY_COMMIT","Early command submission","Split long Metal 4 submissions at eligible boundaries",[("0","Off"),("0.25","0.25 ms"),("0.5","0.5 ms"),("1","1 ms"),("2","2 ms"),("4","4 ms"),("8","8 ms")]),
+        .init(.metal,"METAL_SUBMIT","Direct submit path","Bypass the merge window for eligible command batches"),
+        .init(.metal,"METAL_SERIAL_COMPUTE","Compute ordering","Choose automatic barriers. Concurrency changes can affect stability and rendering.",[("1","Serial"),("0","Concurrent"),("direct","Direct only"),("pipeline","Pipeline changes")]),
+        .init(.metal,"MTL4_BLIT_COALESCE","GPU copy barriers","Coalesce synchronization for independent copies",[("0","Off"),("1","Conservative"),("2","Range-aware")]),
+        .init(.metal,"MTL4_CLAMP_BARRIER","Indirect dispatch barriers","Synchronize clamped arguments within the Metal 4 compute encoder"),
+        .init(.metal,"MTL4_FX","Inline MetalFX","Encode Apple upscaling directly in Metal 4 where available"),
+        .init(.metal,"PACKET_REUSE","Submission packet reuse","Reuse command packet storage"),
+        .init(.metal,"METAL_ASYNC_REAP","Asynchronous resource cleanup","Move eligible resource cleanup off the submit thread"),
+        .init(.metal,"METAL_FAST_SLOTS","Fast resource slots","Use the fast lookup path for resource slots"),
+        .init(.metal,"SHADOW_26","Faster shadow blur","Share samples between nearby pixels in a shadow softening pass"),
+        .init(.metal,"METALFX_FG_LINE","Frame generation thread","Run eligible generated-frame presentation on a separate thread"),
+        .init(.diagnostics,"METAL_GPU_TIMES","GPU timestamps","Higher levels may add encoder boundaries and change measured FPS.",[("1","Summary"),("2","Pipeline"),("3","Detailed"),("4","Extended")]),
+        .init(.diagnostics,"METAL_CPU_TIMES","Metal CPU timings","Log CPU time spent in bridge operations",[("1","On")]),
+        .init(.diagnostics,"METAL_STATS","Queue statistics","Log frame pacing, uploads and descriptor work"),
+        .init(.diagnostics,"INSTRUMENT","Engine counter interval","How often the engine logs dispatch, draw and CPU counters",[("0","Off"),("60","60 frames"),("100","100 frames"),("300","300 frames"),("600","600 frames")])
+    ]
+
+    static func environment(mode: GraphicsMode?, values: [String:String]?) -> [String:String] {
+        guard let mode, mode != .standard, let values else { return [:] }
+        var env: [String:String] = [:]
+        for control in all where !control.group.developer || mode == .developer {
+            guard let value = values[control.id], control.choices.contains(where:{ $0.0 == value }) else { continue }
+            let key = control.afterPreset ? "SILVEX_ADV_" + control.id : control.id
+            env[key] = value
+        }
+        return env
+    }
 }
 
 struct InputSettings: Codable {

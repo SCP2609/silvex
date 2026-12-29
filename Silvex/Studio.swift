@@ -132,6 +132,15 @@ struct GraphicsPanel: View {
             }
         }
     }
+    /// The sets for a Mac before the M5 with a fan: 60 rendered frames with frame generation off.
+    @ViewBuilder private var m4:some View {
+        if Graphics.m4Ready && store.modernEngine {
+            let now = store.library.graphics, fast = Graphics.m4(fine:false), fine = Graphics.m4(fine:true)
+            Row(title:Hardware.chip,detail:now == fast ? "60 rendered frames a second, frame generation off, 1080p from a 960 × 544 render" : now == fine ? "A finer 1080p picture at 60, frame generation off. A little slower" : "Two sets for this Mac: 60 frames a second without the graphics cost of frame generation") {
+                GlassPicker(choices:[(1,"60 FPS"),(2,"Quality")],selected:Binding<Int?>(get:{ now == fast ? 1 : now == fine ? 2 : nil },set:{ store.library.graphics = $0 == 1 ? fast : fine }),height:26)
+            }.disabled(store.locked || !store.canTune).padding(.top,8)
+        }
+    }
     /// The sets for this kind of Mac, one click each.
     @ViewBuilder private var air:some View {
         if Graphics.easy && store.modernEngine {
@@ -251,6 +260,7 @@ struct GraphicsPanel: View {
                 Text(tr:!store.canTune && store.game != nil ? "This linked game uses its own presets." : why).font(.system(size:12)).foregroundStyle(Color.soft).padding(.leading,4)
             }.padding(.top,16)
             Inspector(config:store.library.graphics,modern:store.modernEngine).padding(.top,18)
+            m4
             air
             Row(title:"Share settings",detail:"Your code is \(store.setupCode). Enter it in Silvex on another Mac for the same graphics",reset:store.canUndoShared && !store.locked ? { store.undoShared() } : nil) {
                 Button(tr(copied ? "Copied" : "Copy Code")) {
@@ -259,11 +269,81 @@ struct GraphicsPanel: View {
                 }.glassButton()
                 Button(tr("Enter Code…")) { store.enterSetup() }.glassButton().disabled(store.locked)
             }.disabled(store.game != nil && !store.canTune).padding(.top,8)
+            if store.modernEngine && store.canTune {
+                GraphicsOverrides(store:store).disabled(store.locked)
+            }
             Group { picture }.disabled(store.locked || !store.canTune)
             upscaling.disabled(!store.canTune || (store.locked && !store.tracking))
             Group { if store.modernEngine { light; fixes }; water; world; motion }.disabled(store.locked || !store.canTune)
             window
         }
+    }
+}
+
+struct GraphicsOverrides: View {
+    @ObservedObject var store: Store
+    @State private var search = ""
+    @State private var expanded: Set<GraphicsControl.Group> = []
+
+    private var mode: GraphicsMode { store.library.options.graphicsMode ?? .standard }
+    private var values: [String:String] { store.library.options.graphicsOverrides ?? [:] }
+
+    var body: some View {
+        Heading("Advanced graphics","slider.horizontal.3")
+        Row(title:"Settings mode",detail:"Engine overrides apply on the next launch and are saved separately from presets.") {
+            GlassPicker(Binding(get:{mode},set:{store.library.options.graphicsMode = $0 == .standard ? nil : $0}),
+                        GraphicsMode.allCases.map { ($0,$0.name) })
+        }
+        if mode != .standard {
+            Row(title:"Find a setting",detail:"Search by name or engine variable.") {
+                TextField(tr("Search settings"),text:$search).textFieldStyle(.roundedBorder).frame(width:190)
+            }
+            if !values.isEmpty {
+                Row(title:"Reset engine overrides",detail:"Restore all advanced and developer settings to their defaults.") {
+                    Button(tr("Reset All")) { store.library.options.graphicsOverrides = nil }.glassButton()
+                }
+            }
+            let controls = matchingControls
+            if controls.isEmpty {
+                Text(tr:"No matching graphics settings.").foregroundStyle(Color.soft)
+            }
+            ForEach(GraphicsControl.Group.allCases, id:\.self) { group in
+                let rows = controls.filter { $0.group == group }
+                if !rows.isEmpty {
+                    DisclosureGroup(tr(group.rawValue),isExpanded:Binding(
+                        get:{ !query.isEmpty || expanded.contains(group) },
+                        set:{ if $0 { expanded.insert(group) } else { expanded.remove(group) } })) {
+                        ForEach(rows) { control in setting(control) }
+                    }
+                }
+            }
+        }
+    }
+
+    private var query: String { search.trimmingCharacters(in:.whitespacesAndNewlines) }
+
+    private var matchingControls: [GraphicsControl] {
+        GraphicsControl.all.filter { control in
+            (!control.group.developer || mode == .developer) && (query.isEmpty ||
+                [control.title,control.detail,control.id,control.group.rawValue].contains { $0.localizedCaseInsensitiveContains(query) })
+        }
+    }
+
+    private func setting(_ control: GraphicsControl) -> some View {
+        let current = values[control.id].flatMap { value in control.choices.contains { $0.0 == value } ? value : nil } ?? ""
+        let detail = mode == .developer ? "\(control.detail) · \(control.id)" : control.detail
+        return Row(title:control.title,detail:detail,reset:current.isEmpty ? nil : { set("", for:control) }) {
+            Picker(tr(control.title),selection:Binding(get:{current},set:{set($0,for:control)})) {
+                Text(tr:"Default").tag("")
+                ForEach(control.choices, id:\.0) { choice in Text(tr:choice.1).tag(choice.0) }
+            }.pickerStyle(.menu).frame(width:148)
+        }
+    }
+
+    private func set(_ value: String, for control: GraphicsControl) {
+        var updated = values
+        updated[control.id] = value.isEmpty ? nil : value
+        store.library.options.graphicsOverrides = updated.isEmpty ? nil : updated
     }
 }
 

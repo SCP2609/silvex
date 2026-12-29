@@ -13,6 +13,8 @@ extension Graphics {
         case 4: return Graphics(preset:4,scale:80,sharpness:40)
         case 5: return Graphics(preset:5,scale:100,sharpness:30)
         case 7:
+            // A Mac before the M5 with a fan keeps 60 rendered frames with frame generation off. See Graphics.m4.
+            if Graphics.m4Ready && !linked { return Graphics.m4(fine:false) }
             // A Mac without a fan starts with the set that kept more real frames once it was hot. See playLong.
             var config = Graphics(preset:7)
             if Graphics.easy && !linked { config.playLong(true) }

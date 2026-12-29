@@ -3,6 +3,20 @@ import CryptoKit
 import Foundation
 
 @main struct Checks {
+    /// A Mac before the M5 with a fan keeps 60 rendered frames and no frame generation.
+    static func m4Tests() {
+        Graphics.easy = false; FrameMethod.own = false; Hardware.fanless = false
+        let fast = Graphics.refined(.find(7)), fine = Graphics.m4(fine:true)
+        precondition(Graphics.m4Ready && fast == Graphics.m4(fine:false))
+        precondition(!fast.fg && !fast.generation! && fast.pacing == 60 && fast.output == .full && fast.percent == 50 && fast.sharpen == 30)
+        precondition(fast.environment["SILVEX_FG"] == "0" && fast.environment["SILVEX_OUTPUT"] == "1920x1080" && fast.environment["SILVEX_SHARP"] == "30")
+        precondition(fast.environment["SILVEX_SCREEN_BLUR"] == "0" && fast.environment["SILVEX_HEAT_HAZE"] == "0" && fast.environment["SILVEX_DARK_CORNERS"] == "0")
+        precondition(fine.percent == 58 && fine.sharpen == 35 && fine.pacing == 60 && !fine.fg && fine.environment["SILVEX_DARK_CORNERS"] == nil)
+        precondition(Graphics.auto(chip:"Apple M4",memory:16,modern:true).base.id == 7)
+        Hardware.fanless = true; FrameMethod.own = true; Graphics.easy = true
+        precondition(!Graphics.m4Ready && Graphics.refined(.find(7)).longSession)
+        print("PASS · before M5 with a fan: 60 rendered frames, frame generation off, 1080p")
+    }
     static func reject(_ work: () throws -> Void) {
         do { try work(); fatalError("Invalid input was accepted") } catch { }
     }
@@ -23,6 +37,7 @@ import Foundation
         try rayTests()
         try shortCodeTests()
         try airTests()
+        m4Tests()
         try sweepTests(base)
         steadyTests()
         try counterTests()
@@ -143,12 +158,39 @@ import Foundation
         try lib.save(to:settings)
         let old = try Library.load(from:settings)
         precondition(old.options.fullscreen == nil)
+        precondition(old.options.graphicsMode == nil && old.options.graphicsOverrides == nil)
+        let overrides = ["WINMAC_TREE_QUALITY":"2","WINMAC_WATER_WAVES":"99","WINMAC_METAL_SUBMIT":"1","PATH":"invalid"]
+        let advanced = GraphicsControl.environment(mode:.advanced,values:overrides)
+        precondition(advanced == ["SILVEX_ADV_WINMAC_TREE_QUALITY":"2"])
+        precondition(GraphicsControl.environment(mode:.developer,values:overrides) == advanced.merging(["WINMAC_METAL_SUBMIT":"1"]) { _,new in new })
+        precondition(GraphicsControl.environment(mode:.standard,values:overrides).isEmpty)
+        lib.options.graphicsMode = .developer
+        lib.options.graphicsOverrides = overrides
+        try lib.save(to:settings)
+        let savedOverrides = try Library.load(from:settings).options
+        precondition(savedOverrides.graphicsMode == .developer && savedOverrides.graphicsOverrides == overrides)
+        lib.options.graphicsMode = nil
+        lib.options.graphicsOverrides = nil
         lib.options.fullscreen=true
         try lib.save(to:settings)
         lib = try Library.load(from:settings)
         let kit = base.appendingPathComponent("resources")
         try fm.createDirectory(at:kit,withIntermediateDirectories:false)
         try fm.copyItem(at:script,to:kit.appendingPathComponent("Play Silvex.command"))
+        lib.options.graphicsMode = .developer
+        lib.options.graphicsOverrides = overrides
+        let legacyJob = try Job.make(lib,check:false,bundle:kit)
+        precondition(legacyJob.environment["WINMAC_METAL_SUBMIT"] == nil)
+        let modernMarker = backend.appendingPathComponent(".silvex-next")
+        try Data().write(to:modernMarker)
+        let tuningJob = try Job.make(lib,check:false,bundle:kit)
+        precondition(tuningJob.environment["WINMAC_METAL_SUBMIT"] == "1")
+        precondition(tuningJob.environment["SILVEX_ADV_WINMAC_TREE_QUALITY"] == "2")
+        let tuningCheck = try Job.make(lib,check:true,bundle:kit)
+        precondition(tuningCheck.environment["WINMAC_METAL_SUBMIT"] == nil)
+        try fm.removeItem(at:modernMarker)
+        lib.options.graphicsMode = nil
+        lib.options.graphicsOverrides = nil
         for preset in Preset.all {
             lib.choose(preset.id)
             let job = try Job.make(lib,check:false,bundle:kit)
