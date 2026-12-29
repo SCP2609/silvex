@@ -969,7 +969,10 @@ pub(crate) fn holds(queue: usize) -> bool {
 
 const MAX_MERGED_WORDS: usize = 56_000;
 
-fn merge_window(work: &VecDeque<SubmitJob>, wider: bool) -> usize {
+fn merge_window(work: &VecDeque<SubmitJob>, wider: bool, merge_batches: bool) -> usize {
+    if !merge_batches {
+        return 0;
+    }
     if wider && work.len() >= 2
         && matches!(work.front(), Some(SubmitJob::Batch { words, .. }) if !words.is_empty())
     {
@@ -985,6 +988,7 @@ fn workers() {
     STARTED.get_or_init(|| {
         let _ = std::thread::Builder::new().name("winmac metal submit".into()).spawn(|| {
             let wider = std::env::var("WINMAC_PACKET_WINDOW").as_deref() == Ok("1");
+            let merge_batches = std::env::var("WINMAC_METAL_BATCH_MERGE").as_deref() != Ok("0");
             let Some(m) = super::metal() else { return };
             super::bridge::promote_frame_thread("submit");
             let mut scratch = Vec::new();
@@ -1004,7 +1008,7 @@ fn workers() {
                     if matches!(first, SubmitJob::Uploads { coalesce_hint: true, .. }) && q.is_empty() {
                         q = SUBMIT_CV.wait_timeout(q, Duration::from_millis(1)).unwrap_or_else(|e| e.into_inner()).0;
                     }
-                    let limit = merge_window(&q, wider);
+                    let limit = merge_window(&q, wider, merge_batches);
                     // Coalesce an Uploads job with an immediately-following non-empty Batch,
                     // and coalesce back-to-back queued non-empty Batches within the window so
                     // steady-state CB count stays low while an idle queue still commits immediately.
@@ -1247,14 +1251,15 @@ mod tests {
             SubmitJob::Batch { seq: 1, words, keep_bytes: Vec::new(), owed: Owed::default() }
         };
         let mut queue = VecDeque::from([batch(1)]);
-        assert_eq!(merge_window(&queue, true), MAX_MERGED_WORDS);
+        assert_eq!(merge_window(&queue, true, true), MAX_MERGED_WORDS);
+        assert_eq!(merge_window(&queue, true, false), 0);
         queue.push_back(batch(1));
-        assert_eq!(merge_window(&queue, false), MAX_MERGED_WORDS);
-        assert_eq!(merge_window(&queue, true), 88_000);
+        assert_eq!(merge_window(&queue, false, true), MAX_MERGED_WORDS);
+        assert_eq!(merge_window(&queue, true, true), 88_000);
         queue.push_front(batch(0));
-        assert_eq!(merge_window(&queue, true), MAX_MERGED_WORDS);
+        assert_eq!(merge_window(&queue, true, true), MAX_MERGED_WORDS);
         queue.push_front(SubmitJob::Signal { fence: 0, value: 1, pending_id: 0 });
-        assert_eq!(merge_window(&queue, true), MAX_MERGED_WORDS);
+        assert_eq!(merge_window(&queue, true, true), MAX_MERGED_WORDS);
     }
 
     #[test]
