@@ -426,7 +426,7 @@ struct GraphicsControl: Identifiable {
         .init(.motion,"METALFX_FG_EDGE","Generated frame edges","Repair edges in the generated picture"),
         .init(.motion,"METALFX_FG_HITCH_SKIP","Skip generation during hitches","Avoid generating a frame from an unusually late render"),
         .init(.metal,"MTL4_EARLY_COMMIT","Early command submission","Split long Metal 4 submissions at eligible boundaries",[("0","Off"),("0.25","0.25 ms"),("0.5","0.5 ms"),("1","1 ms"),("2","2 ms"),("4","4 ms"),("8","8 ms")]),
-        .init(.metal,"METAL_SUBMIT","Direct submit path","Bypass the merge window for eligible command batches"),
+        .init(.metal,"METAL_BATCH_MERGE","Merge command batches","Coalesce adjacent Metal command batches before submission"),
         .init(.metal,"METAL_SERIAL_COMPUTE","Compute ordering","Choose automatic barriers. Concurrency changes can affect stability and rendering.",[("1","Serial"),("0","Concurrent"),("direct","Direct only"),("pipeline","Pipeline changes")]),
         .init(.metal,"MTL4_BLIT_COALESCE","GPU copy barriers","Coalesce synchronization for independent copies",[("0","Off"),("1","Conservative"),("2","Range-aware")]),
         .init(.metal,"MTL4_CLAMP_BARRIER","Indirect dispatch barriers","Synchronize clamped arguments within the Metal 4 compute encoder"),

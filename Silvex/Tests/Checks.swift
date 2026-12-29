@@ -159,10 +159,10 @@ import Foundation
         let old = try Library.load(from:settings)
         precondition(old.options.fullscreen == nil)
         precondition(old.options.graphicsMode == nil && old.options.graphicsOverrides == nil)
-        let overrides = ["WINMAC_TREE_QUALITY":"2","WINMAC_WATER_WAVES":"99","WINMAC_METAL_SUBMIT":"1","PATH":"invalid"]
+        let overrides = ["WINMAC_TREE_QUALITY":"2","WINMAC_WATER_WAVES":"99","WINMAC_METAL_BATCH_MERGE":"0","PATH":"invalid"]
         let advanced = GraphicsControl.environment(mode:.advanced,values:overrides)
         precondition(advanced == ["SILVEX_ADV_WINMAC_TREE_QUALITY":"2"])
-        precondition(GraphicsControl.environment(mode:.developer,values:overrides) == advanced.merging(["WINMAC_METAL_SUBMIT":"1"]) { _,new in new })
+        precondition(GraphicsControl.environment(mode:.developer,values:overrides) == advanced.merging(["WINMAC_METAL_BATCH_MERGE":"0"]) { _,new in new })
         precondition(GraphicsControl.environment(mode:.standard,values:overrides).isEmpty)
         lib.options.graphicsMode = .developer
         lib.options.graphicsOverrides = overrides
@@ -180,14 +180,14 @@ import Foundation
         lib.options.graphicsMode = .developer
         lib.options.graphicsOverrides = overrides
         let legacyJob = try Job.make(lib,check:false,bundle:kit)
-        precondition(legacyJob.environment["WINMAC_METAL_SUBMIT"] == nil)
+        precondition(legacyJob.environment["WINMAC_METAL_BATCH_MERGE"] == nil)
         let modernMarker = backend.appendingPathComponent(".silvex-next")
         try Data().write(to:modernMarker)
         let tuningJob = try Job.make(lib,check:false,bundle:kit)
-        precondition(tuningJob.environment["WINMAC_METAL_SUBMIT"] == "1")
+        precondition(tuningJob.environment["WINMAC_METAL_BATCH_MERGE"] == "0")
         precondition(tuningJob.environment["SILVEX_ADV_WINMAC_TREE_QUALITY"] == "2")
         let tuningCheck = try Job.make(lib,check:true,bundle:kit)
-        precondition(tuningCheck.environment["WINMAC_METAL_SUBMIT"] == nil)
+        precondition(tuningCheck.environment["WINMAC_METAL_BATCH_MERGE"] == nil)
         try fm.removeItem(at:modernMarker)
         lib.options.graphicsMode = nil
         lib.options.graphicsOverrides = nil
